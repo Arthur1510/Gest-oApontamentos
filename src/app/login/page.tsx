@@ -25,6 +25,17 @@ export default function LoginPage() {
 
   const supabase = createSupabaseBrowserClient();
 
+  // Handler: Entrar direto como Convidado / Demonstração
+  const handleDemoLogin = () => {
+    setEmail('visitante@demo.com');
+    setPassword('demo123');
+    setIsLoading(true);
+    setSuccessMessage('Acessando em Modo Demonstração...');
+    setTimeout(() => {
+      router.push('/dashboard');
+    }, 600);
+  };
+
   // Handler: Entrar (Login)
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -171,6 +182,22 @@ export default function LoginPage() {
               <span className="leading-relaxed font-semibold">{successMessage}</span>
             </div>
           )}
+
+          {/* Banner de Demonstração / Convidado */}
+          <div className="p-3.5 rounded-xl bg-sky-50 dark:bg-sky-950/40 border border-sky-200 dark:border-sky-850 text-xs text-sky-900 dark:text-sky-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="flex items-center gap-2">
+              <Sparkles className="h-4 w-4 text-[#00A3C4] shrink-0" />
+              <span><strong>Modo Demonstração:</strong> Explore o sistema sem necessidade de cadastro.</span>
+            </div>
+            <Button
+              type="button"
+              size="sm"
+              onClick={handleDemoLogin}
+              className="bg-[#00A3C4] hover:bg-[#0089a5] text-white text-xs font-bold shrink-0 cursor-pointer shadow-xs"
+            >
+              Acesso Rápido
+            </Button>
+          </div>
 
           <form onSubmit={handleLogin} className="space-y-4">
             {/* Campo E-mail */}

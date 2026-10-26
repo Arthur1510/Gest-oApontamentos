@@ -9,6 +9,9 @@ const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 
 // Função auxiliar para verificar se o Supabase foi devidamente configurado
 export const isSupabaseConfigured = (): boolean => {
+  if (process.env.NEXT_PUBLIC_USE_MOCK_DATA === 'true') {
+    return false;
+  }
   return Boolean(
     supabaseUrl &&
       supabaseAnonKey &&
@@ -18,7 +21,7 @@ export const isSupabaseConfigured = (): boolean => {
 };
 
 export const isForceMockMode = (): boolean => {
-  return !isSupabaseConfigured();
+  return process.env.NEXT_PUBLIC_USE_MOCK_DATA === 'true' || !isSupabaseConfigured();
 };
 
 // Instância única do cliente Supabase (ou null se não configurado)
@@ -29,7 +32,14 @@ export const supabase = isSupabaseConfigured()
 // Função utilitária para fazer upload de imagens diretamente para o bucket 'clashes' com otimização WebP
 export const uploadImageToClashesBucket = async (fileOrDataUrl: File | string): Promise<string> => {
   if (!isSupabaseConfigured() || !supabase) {
-    throw new Error('Supabase não está configurado. Configure as variáveis NEXT_PUBLIC_SUPABASE_URL e NEXT_PUBLIC_SUPABASE_ANON_KEY no arquivo .env.local.');
+    if (typeof fileOrDataUrl === 'string') {
+      return fileOrDataUrl;
+    }
+    return new Promise((resolve) => {
+      const reader = new FileReader();
+      reader.onloadend = () => resolve(reader.result as string);
+      reader.readAsDataURL(fileOrDataUrl);
+    });
   }
 
   let fileToUpload: File;
@@ -137,8 +147,8 @@ export const MOCK_PROJETOS: Projeto[] = [
   {
     id: 'proj-4',
     created_at: new Date(Date.now() - 3600000 * 24 * 10).toISOString(),
-    nome: 'ALTAMIRA 47',
-    descricao: 'Empreendimento Residencial WCC - Compatibilização externa via Relatório de Solução de Conflitos (RSC).',
+    nome: 'Edifício Aurora 47',
+    descricao: 'Empreendimento Residencial Contemporâneo - Compatibilização de projetos BIM e Relatório de Solução de Conflitos (RSC).',
     status: 'Ativo',
     pavimentos: [
       'Térreo',
@@ -267,7 +277,7 @@ export const MOCK_APONTAMENTOS: Apontamento[] = [
   },
 ];
 
-// Mock data de Conflitos RSC extraídos fielmente de ALTAMIRA 47
+// Mock data de Conflitos RSC demonstrativos
 export const MOCK_CONFLITOS_ARCIS: ConflitoArcis[] = [
   {
     id: 'arcis-mock-1',
@@ -290,9 +300,9 @@ export const MOCK_CONFLITOS_ARCIS: ConflitoArcis[] = [
     imagens: ['https://images.unsplash.com/photo-1541888946425-d0fbb186a5b3?auto=format&fit=crop&w=800&q=80'],
     data_criacao_arcis: '2026-06-22',
     data_ultima_alteracao: '2026-06-22',
-    numero_relatorio: 'RSC_ALTAMIRA_47',
+    numero_relatorio: 'RSC_AURORA_47',
     projetos: {
-      nome: 'ALTAMIRA 47',
+      nome: 'Edifício Aurora 47',
       pavimentos: [
         'Térreo',
         '1º PAV - Lazer e Vagas',
@@ -325,9 +335,9 @@ export const MOCK_CONFLITOS_ARCIS: ConflitoArcis[] = [
     imagens: ['https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=800&q=80'],
     data_criacao_arcis: '2026-06-22',
     data_ultima_alteracao: '2026-06-22',
-    numero_relatorio: 'RSC_ALTAMIRA_47',
+    numero_relatorio: 'RSC_AURORA_47',
     projetos: {
-      nome: 'ALTAMIRA 47',
+      nome: 'Edifício Aurora 47',
       pavimentos: [
         'Térreo',
         '1º PAV - Lazer e Vagas',
@@ -372,9 +382,9 @@ export const MOCK_CONFLITOS_ARCIS: ConflitoArcis[] = [
     imagens: ['https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=800&q=80'],
     data_criacao_arcis: '2026-06-22',
     data_ultima_alteracao: '2026-06-22',
-    numero_relatorio: 'RSC_ALTAMIRA_47',
+    numero_relatorio: 'RSC_AURORA_47',
     projetos: {
-      nome: 'ALTAMIRA 47',
+      nome: 'Edifício Aurora 47',
       pavimentos: [
         'Térreo',
         '1º PAV - Lazer e Vagas',
@@ -407,9 +417,9 @@ export const MOCK_CONFLITOS_ARCIS: ConflitoArcis[] = [
     imagens: ['https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=800&q=80'],
     data_criacao_arcis: '2026-06-23',
     data_ultima_alteracao: '2026-06-23',
-    numero_relatorio: 'RSC_ALTAMIRA_47',
+    numero_relatorio: 'RSC_AURORA_47',
     projetos: {
-      nome: 'ALTAMIRA 47',
+      nome: 'Edifício Aurora 47',
       pavimentos: [
         'Térreo',
         '1º PAV - Lazer e Vagas',

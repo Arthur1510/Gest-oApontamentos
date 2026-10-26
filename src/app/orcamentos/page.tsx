@@ -70,6 +70,15 @@ import {
   saveFornecedorSupabase,
   deleteFornecedorSupabase,
 } from '@/lib/supabase/orcamento-service';
+import {
+  MOCK_OBRAS,
+  MOCK_DISCIPLINAS,
+  MOCK_SUBDISCIPLINAS,
+  MOCK_FORNECEDORES,
+  MOCK_ORCAMENTOS,
+  MOCK_CONTRATOS,
+  MOCK_MEDICOES,
+} from '@/lib/orcamento-mock-data';
 
 const STORAGE_KEY_ORCAMENTOS = 'wcc_orcamentos_data_v2';
 const STORAGE_KEY_CONTRATOS = 'wcc_contratos_data_v2';
@@ -278,6 +287,39 @@ export default function OrcamentosPage() {
           setIsLoading(false);
         }
       } else {
+        // Fallback para Modo Demonstração com dados Mock locais
+        if (!localObrasSalvos || localObrasSalvos.length === 0) {
+          setObras(MOCK_OBRAS);
+          localStorage.setItem(STORAGE_KEY_OBRAS, JSON.stringify(MOCK_OBRAS));
+        }
+        if (!localFornecedoresSalvos || localFornecedoresSalvos.length === 0) {
+          setFornecedores(MOCK_FORNECEDORES);
+          localStorage.setItem(STORAGE_KEY_FORNECEDORES, JSON.stringify(MOCK_FORNECEDORES));
+        }
+        if (!localDisciplinasSalvos || localDisciplinasSalvos.length === 0) {
+          setDisciplinas(MOCK_DISCIPLINAS);
+          localStorage.setItem(STORAGE_KEY_DISCIPLINAS, JSON.stringify(MOCK_DISCIPLINAS));
+        }
+        if (!localSubdisciplinasSalvos || localSubdisciplinasSalvos.length === 0) {
+          setSubdisciplinas(MOCK_SUBDISCIPLINAS);
+          localStorage.setItem(STORAGE_KEY_SUBDISCIPLINAS, JSON.stringify(MOCK_SUBDISCIPLINAS));
+        }
+        if (
+          (!localContratosSalvos || localContratosSalvos.length === 0) &&
+          (!localMedicoesSalvos || localMedicoesSalvos.length === 0) &&
+          (!localOrcamentosSalvos || localOrcamentosSalvos.length === 0)
+        ) {
+          const obrasBase = (localObrasSalvos && localObrasSalvos.length > 0) ? localObrasSalvos : MOCK_OBRAS;
+          const recalcCt = recalculateContratos(MOCK_CONTRATOS, MOCK_MEDICOES, MOCK_ORCAMENTOS, obrasBase);
+          const recalcOrc = recalculateOrcamentos(MOCK_ORCAMENTOS, recalcCt, obrasBase);
+
+          setContratos(recalcCt);
+          localStorage.setItem(STORAGE_KEY_CONTRATOS, JSON.stringify(recalcCt));
+          setMedicoes(MOCK_MEDICOES);
+          localStorage.setItem(STORAGE_KEY_MEDICOES, JSON.stringify(MOCK_MEDICOES));
+          setOrcamentos(recalcOrc);
+          localStorage.setItem(STORAGE_KEY_ORCAMENTOS, JSON.stringify(recalcOrc));
+        }
         setIsLoading(false);
       }
     };

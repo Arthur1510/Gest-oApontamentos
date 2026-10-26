@@ -37,6 +37,8 @@ export function Navigation() {
         return () => {
           authListener.subscription.unsubscribe();
         };
+      } else {
+        setUserEmail('visitante@demo.com');
       }
     };
 
