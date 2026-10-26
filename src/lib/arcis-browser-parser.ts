@@ -7,6 +7,7 @@ import {
   cleanArcisPdfText,
   cleanDescriptionText,
   cleanFieldText,
+  extractDescriptionFromPdfItems,
 } from '@/lib/arcis-utils';
 import { uploadImageToClashesBucket, isSupabaseConfigured } from '@/lib/supabase/client';
 
@@ -180,7 +181,7 @@ export async function parseArcisPdfClientSide(
   const coverText = cleanArcisPdfText(coverRaw);
 
   const clienteMatch = coverText.match(/(WCC\s+CONSTRUTORA|[A-Z0-9\s]{3,30}(?:CONSTRUTORA|ENGENHARIA|INCORPORADORA))/i);
-  const cliente = clienteMatch ? clienteMatch[1].trim() : 'WCC CONSTRUTORA';
+  const cliente = clienteMatch ? clienteMatch[1].replace(/^RSC\s*/i, '').trim() : 'WCC CONSTRUTORA';
 
   const obraMatch = coverText.match(/(?:WCC\s+CONSTRUTORA\s*\n\s*|Relatório\s+Serviços\s+de\s+Compatibilização\s+)([^\n\r]+?)(?=\s*(?:Total\s+de|\n|\r|$))/i);
   const empreendimento = obraMatch ? obraMatch[1].trim() : 'ALTAMIRA 47';
@@ -228,8 +229,9 @@ export async function parseArcisPdfClientSide(
     const pavimentoRaw = getField('Pavimento', ['Local Edificação', 'Localização', 'Descrição']);
     const localEdificacao = getField('Local Edificação', ['Localização', 'Descrição']);
     const localizacao = getField('Localização', ['Descrição', 'Relatório Serviços']) || localEdificacao || '';
+    const descricaoFromCoords = extractDescriptionFromPdfItems(textContent.items);
     const descricaoRaw = getField('Descrição', ['Relatório Serviços', 'Grupo ARCIS']);
-    const descricao = cleanDescriptionText(descricaoRaw);
+    const descricao = descricaoFromCoords || cleanDescriptionText(descricaoRaw);
 
     const pavimentosList = pavimentoRaw
       ? pavimentoRaw.split(/,|\n/).map((p) => cleanFieldText(p)).filter(Boolean)

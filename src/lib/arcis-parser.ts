@@ -8,6 +8,7 @@ import {
   cleanArcisPdfText,
   cleanDescriptionText,
   cleanFieldText,
+  extractDescriptionFromPdfItems,
 } from '@/lib/arcis-utils';
 
 // Inicializador seguro do worker do PDF.js para ambientes Browser e Node.js (Vercel / Local)
@@ -51,6 +52,7 @@ export interface ExtractedPdfPage {
   text: string;
   imageFile?: File | null;
   imageUrl?: string | null;
+  textItems?: any[];
 }
 
 /**
@@ -338,7 +340,7 @@ async function extractPdfPages(buffer: Buffer | Uint8Array | ArrayBuffer): Promi
         }
       }
 
-      pages.push({ text: pageText, imageFile, imageUrl });
+      pages.push({ text: pageText, imageFile, imageUrl, textItems: textContent.items });
     }
 
     if (pages.length > 0) {
@@ -381,7 +383,7 @@ export async function parseArcisPdfBuffer(buffer: Buffer | Uint8Array | ArrayBuf
   
   // Extrair Cliente (ex: WCC CONSTRUTORA)
   const clienteMatch = coverText.match(/(WCC\s+CONSTRUTORA|[A-Z0-9\s]{3,30}(?:CONSTRUTORA|ENGENHARIA|INCORPORADORA))/i);
-  const cliente = clienteMatch ? clienteMatch[1].trim() : 'WCC CONSTRUTORA';
+  const cliente = clienteMatch ? clienteMatch[1].replace(/^RSC\s*/i, '').trim() : 'WCC CONSTRUTORA';
 
   // Extrair Empreendimento (ex: ALTAMIRA 47)
   const obraMatch = coverText.match(/(?:WCC\s+CONSTRUTORA\s*\n\s*|Relatório\s+Serviços\s+de\s+Compatibilização\s+)([^\n\r]+?)(?=\s*(?:Total\s+de|\n|\r|$))/i);
@@ -426,8 +428,9 @@ export async function parseArcisPdfBuffer(buffer: Buffer | Uint8Array | ArrayBuf
     const pavimentoRaw = getField('Pavimento', ['Local Edificação', 'Localização', 'Descrição']);
     const localEdificacao = getField('Local Edificação', ['Localização', 'Descrição']);
     const localizacao = getField('Localização', ['Descrição', 'Relatório Serviços']) || localEdificacao || '';
+    const descricaoFromCoords = extractDescriptionFromPdfItems(pages[i].textItems || []);
     const descricaoRaw = getField('Descrição', ['Relatório Serviços', 'Grupo ARCIS']);
-    const descricao = cleanDescriptionText(descricaoRaw);
+    const descricao = descricaoFromCoords || cleanDescriptionText(descricaoRaw);
 
     const pavimentosList = pavimentoRaw
       ? pavimentoRaw
@@ -493,4 +496,5 @@ export {
   cleanArcisPdfText,
   cleanDescriptionText,
   cleanFieldText,
+  extractDescriptionFromPdfItems,
 } from '@/lib/arcis-utils';

@@ -172,9 +172,15 @@ export function cleanArcisPdfText(text: string): string {
     .replace(/\b(\d+)\s+(\d+)\s*(cm|mm)\b/g, '$1$2$3')
     .replace(/(\d+,\d+)\s+%/g, '$1%');
 
-  // 3. Palavras técnicas essenciais com quebras internas (DEVEM rodar ANTES das regras genéricas de prefixo!)
-  // Evita falsas junções do tipo "LAJ ES PROXIMO" -> "LAJ ESPROXIMO" ou "LAJ ES NAS" -> "LAJ ESNAS"
+  // 3. Palavras técnicas essenciais e vocabulário de engenharia (DEVEM rodar ANTES das regras genéricas de prefixo!)
   res = res
+    .replace(/\b(pis|PIS)\s+(cina|cinas|cinagem|CINA|CINAS|CINAGEM)\b/gu, '$1$2')
+    .replace(/\b(pis|PIS)\s+(o|os|O|OS)\b/gu, '$1$2')
+    .replace(/\b(reser|RESER)\s+(vat[oó]rio[s]?|va[s]?|vado[s]?|vada[s]?|vando|var|VAT[OÓ]RIO[S]?|VA[S]?|VADO[S]?|VADA[S]?|VANDO|VAR)\b/gu, '$1$2')
+    .replace(/\b(res|RES)\s+(ervat[oó]rio[s]?|ERVAT[OÓ]RIO[S]?)\b/gu, '$1$2')
+    .replace(/\b(confor|CONFOR)\s+(me|midade|midades|memente|ME|MIDADE|MIDADES|MEMENTE)\b/gu, '$1$2')
+    .replace(/\b(corrim|CORRIM)\s+(ão|ãos|ões|ÃO|ÃOS|ÕES)\b/gu, '$1$2')
+    .replace(/\b(somat|SOMAT)\s+(ório|órios|ÓRIO|ÓRIOS)\b/gu, '$1$2')
     .replace(/\b(laj|LAJ)\s+(e|es|E|ES)\b/gu, '$1$2')
     .replace(/\b(sej|SEJ)\s+(a|am|A|AM)\b/gu, '$1$2')
     .replace(/\b(mes|MES)\s+(mo|ma|mos|mas|MO|MA|MOS|MAS)\b/gu, '$1$2')
@@ -196,13 +202,31 @@ export function cleanArcisPdfText(text: string): string {
     .replace(/\b(repres|REPRES)\s+(enta[\p{L}]*|ENTA[\p{L}]*)\b/gu, '$1$2')
     .replace(/\b(nas|NAS)\s+(ce|cem|cer|cendo|ceu|CE|CEM|CER|CENDO|CEU)\b/gu, '$1$2')
     .replace(/\b(funcio|FUNCIO)\s+(nal|nais|namento|namentos|nar|NAL|NAIS|NAMENTO|NAMENTOS|NAR)\b/gu, '$1$2')
-    .replace(/\b(muret|MURET)\s+(a|as|A|AS)\b/gu, '$1$2');
+    .replace(/\b(muret|MURET)\s+(a|as|A|AS)\b/gu, '$1$2')
+    .replace(/\b(enclaus|ENCLAUS)\s+(urado|urada|urados|uradas|URADO|URADA|URADOS|URADAS)\b/gu, '$1$2')
+    .replace(/\b(penthous|PENTHOUS)\s+(e|E)\b/gu, '$1$2')
+    .replace(/\b(requis|REQUIS)\s+(ito|ita|itos|itas|ITO|ITA|ITOS|ITAS)\b/gu, '$1$2')
+    .replace(/\b(pres|PRES)\s+(ente|entes|ENTE|ENTES)\b/gu, '$1$2')
+    .replace(/\b(apres|APRES)\s+(enta|entam|ente|entem|entado|entada|entados|entadas|entar|ENTA|ENTAM|ENTE|ENTEM|ENTADO|ENTADA|ENTADOS|ENTADAS|ENTAR)\b/gu, '$1$2')
+    .replace(/\b(legis|LEGIS)\s+(lação|lações|LAÇÃO|LAÇÕES)\b/gu, '$1$2')
+    .replace(/\b(cas|CAS)\s+(o|os|O|OS)\b/gu, '$1$2')
+    .replace(/\b(avis|AVIS)\s+(o|os|O|OS)\b/gu, '$1$2')
+    .replace(/\b(us|US)\s+(o|os|O|OS)\b/gu, '$1$2')
+    .replace(/\b(is|IS)\s+(tência|tências|tente|tentes|TÊNCIA|TÊNCIAS|TENTE|TENTES)\b/gu, '$1$2')
+    .replace(/\b(exis|EXIS)\s+(tência|tências|tente|tentes|tir|tem|te|TÊNCIA|TÊNCIAS|TENTE|TENTES|TIR|TEM|TE)\b/gu, '$1$2')
+    .replace(/\b(consis|CONSIS)\s+(tência|tências|tente|tentes|TÊNCIA|TÊNCIAS|TENTE|TENTES)\b/gu, '$1$2')
+    .replace(/\b(inconsis|INCONSIS)\s+(tência|tências|tente|tentes|TÊNCIA|TÊNCIAS|TENTE|TENTES)\b/gu, '$1$2')
+    .replace(/\b(assis|ASSIS)\s+(tência|tências|tente|tentes|tir|TÊNCIA|TÊNCIAS|TENTE|TENTES|TIR)\b/gu, '$1$2')
+    .replace(/\b(res|RES)\s+(peitado|peitada|peitados|peitadas|peitar|peito|PEITADO|PEITADA|PEITADOS|PEITADAS|PEITAR|PEITO)\b/gu, '$1$2');
 
   // 4. Junção de palavras de raiz quebrada com duplo SS
   res = res
-    .replace(/(?:^|(?<=[\s\p{P}]))(des|DES)\s*([sS])\s*(a|e|as|es|A|E|AS|ES)(?=$|[\s\p{P}])/gu, '$1$2$3')
-    .replace(/(?:^|(?<=[\s\p{P}]))(es|ES)\s*([sS])\s*(a|e|as|es|te|ta|tes|tas|A|E|AS|ES|TE|TA|TES|TAS)(?=$|[\s\p{P}])/gu, '$1$2$3')
-    .replace(/(?:^|(?<=[\s\p{P}]))(aces|ACES)\s*([sS])\s*(o|os|ível|íveis|O|OS|ÍVEL|ÍVEIS)(?=$|[\s\p{P}])/gu, '$1$2$3')
+    .replace(/(?:^|(?<=[\s\p{P}]))(des|DES)\s+([sS])\s+(a|e|as|es|A|E|AS|ES)(?=$|[\s\p{P}])/gu, '$1$2$3')
+    .replace(/(?:^|(?<=[\s\p{P}]))(es|ES)\s+([sS])\s+(a|e|as|es|te|ta|tes|tas|A|E|AS|ES|TE|TA|TES|TAS)(?=$|[\s\p{P}])/gu, '$1$2$3')
+    .replace(/(?:^|(?<=[\s\p{P}]))(aces|ACES)\s+([sS])\s+(o|os|O|OS|ível|íveis|ÍVEL|ÍVEIS)(?=$|[\s\p{P}])/gu, '$1$2$3')
+    .replace(/(?:^|(?<=[\s\p{P}]))(dess|DESS)\s+(a|as|e|es|A|AS|E|ES)(?=$|[\s\p{P}])/gu, '$1$2')
+    .replace(/(?:^|(?<=[\s\p{P}]))(ess|ESS)\s+(a|as|e|es|A|AS|E|ES)(?=$|[\s\p{P}])/gu, '$1$2')
+    .replace(/(?:^|(?<=[\s\p{P}]))(aces|ACES)\s+(sos|so|SOS|SO)(?=$|[\s\p{P}])/gu, '$1$2')
     .replace(/(?:^|(?<=[\s\p{P}]))(pas|PAS)\s*([sS])\s*(o|os|agem|agens|ar|ou|am|O|OS|AGEM|AGENS|AR|OU|AM)(?=$|[\s\p{P}])/gu, '$1$2$3')
     .replace(/(?:^|(?<=[\s\p{P}]))(pres|PRES)\s*([sS])\s*(ão|ões|ÃO|ÕES)(?=$|[\s\p{P}])/gu, '$1$2$3')
     .replace(/(?:^|(?<=[\s\p{P}]))(is|IS)\s*([sS])\s*(o|O)(?=$|[\s\p{P}])/gu, '$1$2$3')
@@ -215,14 +239,17 @@ export function cleanArcisPdfText(text: string): string {
     .replace(/(?:^|(?<=[\s\p{P}]))(exten|EXTEN)\s*([sS])\s*(ão|ões|ÃO|ÕES)(?=$|[\s\p{P}])/gu, '$1$2$3');
 
   // 5. Quebras triplas de RES IS TÊNCIA / RES IS TÊNCIAS
-  res = res.replace(/(?:^|(?<=[\s\p{P}]))(res|RES)\s+(is|IS)\s+(t[êe]ncia[s]?|tente[s]?|T[ÊE]NCIA[S]?|TENTE[S]?)(?=$|[\s\p{P}])/gu, '$1$2$3');
+  res = res
+    .replace(/(?:^|(?<=[\s\p{P}]))(res|RES)\s+(is|IS)\s+(t[êe]ncia[s]?|tente[s]?|T[ÊE]NCIA[S]?|TENTE[S]?)(?=$|[\s\p{P}])/gu, '$1$2$3')
+    .replace(/(?:^|(?<=[\s\p{P}]))(incons|INCONS)\s+(is|IS)\s+(t[êe]ncia[s]?|tente[s]?|T[ÊE]NCIA[S]?|TENTE[S]?)(?=$|[\s\p{P}])/gu, '$1$2$3');
 
   // 6. Prefixos do português com proteção contra palavras avulsas comuns
   // (es, des, res, cons, dis, ins, proj, adj, trans, obs, subs)
+  const stopWords = 'da|do|de|das|dos|na|no|nas|nos|que|para|por|com|sem|ao|aos|em|se|um|uma|umas|uns|já|ou|e|o|a|os|as|laje|lajes|viga|vigas|pilar|pilares|forma|formas|próximo|proximo';
   res = res
-    .replace(/(?:^|(?<=[\s\p{P}]))(es|ES)\s+(?!(?:da|do|de|das|dos|na|no|nas|nos|que|para|por|com|sem|ao|aos|em|se|um|uma|umas|uns|já|ou|e|o|a|os|as|laje|lajes|viga|vigas|pilar|pilares|forma|formas|próximo|proximo)\b)(\p{L}+)(?=$|[\s\p{P}])/gu, '$1$2')
-    .replace(/(?:^|(?<=[\s\p{P}]))(des|DES)\s+(?!(?:da|do|de|das|dos|na|no|nas|nos|que|para|por|com|sem|ao|aos|em|se|um|uma|umas|uns|já|ou|e|o|a|os|as)\b)(\p{L}+)(?=$|[\s\p{P}])/gu, '$1$2')
-    .replace(/(?:^|(?<=[\s\p{P}]))(res|RES)\s+(?!(?:da|do|de|das|dos|na|no|nas|nos|que|para|por|com|sem|ao|aos|em|se|um|uma|umas|uns|já|ou|e|o|a|os|as)\b)(\p{L}+)(?=$|[\s\p{P}])/gu, '$1$2')
+    .replace(new RegExp('(?:^|(?<=[\\s\\p{P}]))(es|ES)\\s+(?!(?:' + stopWords + ')\\b)(\\p{L}+)(?=$|[\\s\\p{P}])', 'gu'), '$1$2')
+    .replace(new RegExp('(?:^|(?<=[\\s\\p{P}]))(des|DES)\\s+(?!(?:' + stopWords + ')\\b)(\\p{L}+)(?=$|[\\s\\p{P}])', 'gu'), '$1$2')
+    .replace(new RegExp('(?:^|(?<=[\\s\\p{P}]))(res|RES)\\s+(?!(?:' + stopWords + ')\\b)(\\p{L}+)(?=$|[\\s\\p{P}])', 'gu'), '$1$2')
     .replace(/(?:^|(?<=[\s\p{P}]))(neces|NECES)\s+(\p{L}+)(?=$|[\s\p{P}])/gu, '$1$2')
     .replace(/(?:^|(?<=[\s\p{P}]))(aces|ACES)\s+(\p{L}+)(?=$|[\s\p{P}])/gu, '$1$2')
     .replace(/(?:^|(?<=[\s\p{P}]))(cons|CONS)\s+(\p{L}+)(?=$|[\s\p{P}])/gu, '$1$2')
@@ -234,31 +261,19 @@ export function cleanArcisPdfText(text: string): string {
     .replace(/(?:^|(?<=[\s\p{P}]))(obs|OBS)\s+(\p{L}+)(?=$|[\s\p{P}])/gu, '$1$2')
     .replace(/(?:^|(?<=[\s\p{P}]))(subs|SUBS)\s+(\p{L}+)(?=$|[\s\p{P}])/gu, '$1$2');
 
-  // 7. Letra 's', 'S', 'j', 'J' isolada no início da palavra quebrada (Unicode-aware)
-  // Resolve casos como "s imbologia" -> "simbologia", "S AÍDA" -> "SAÍDA", "s istema" -> "sistema", "J ANELA" -> "JANELA"
-  res = res.replace(/(?<!\d\s*)(?:^|(?<=[\s\p{P}]))([sSjJ])\s+(\p{L}+)(?=$|[\s\p{P}])/gu, '$1$2');
+  // 7. Consoante maiúscula isolada antes de palavra maiúscula (gerado pelo wkhtmltopdf)
+  // Preserva artigos válidos (A, E, O). Une: S AÍDA -> SAÍDA, S ER -> SER, S E -> SE, J ANELA -> JANELA, D ATA -> DATA, T IPO -> TIPO
+  res = res.replace(/(?:^|(?<=[\s\p{P}]))([BCDFGHJKLMNPQRSTVWXYZ])\s+([A-ZÁÉÍÓÚÂÊÔÃÕÇ]{1,})(?=$|[\s\p{P}])/gu, (m, g1, g2) => g1 + g2);
 
-  // 8. Quebras internas comuns em laudos técnicos e normas
+  // Consoante minúscula isolada (s ou j)
+  res = res.replace(/(?:^|(?<=[\s\p{P}]))([sj])\s+([a-záéíóúâêôãõç]{2,})(?=$|[\s\p{P}])/gu, (m, g1, g2) => g1 + g2);
+
+  // 8. Sufixos comuns partidos
   res = res
-    .replace(/(?:^|(?<=[\s\p{P}]))(enclaus|ENCLAUS)\s+(urado|urada|urados|uradas|URADO|URADA|URADOS|URADAS)(?=$|[\s\p{P}])/gu, '$1$2')
-    .replace(/(?:^|(?<=[\s\p{P}]))(penthous|PENTHOUS)\s+(e|E)(?=$|[\s\p{P}])/gu, '$1$2')
-    .replace(/(?:^|(?<=[\s\p{P}]))(previs|PREVIS)\s+(to|ta|tos|tas|TO|TA|TOS|TAS)(?=$|[\s\p{P}])/gu, '$1$2')
-    .replace(/(?:^|(?<=[\s\p{P}]))(requis|REQUIS)\s+(ito|ita|itos|itas|ITO|ITA|ITOS|ITAS)(?=$|[\s\p{P}])/gu, '$1$2')
-    .replace(/(?:^|(?<=[\s\p{P}]))(pres|PRES)\s+(ente|entes|ENTE|ENTES)(?=$|[\s\p{P}])/gu, '$1$2')
-    .replace(/(?:^|(?<=[\s\p{P}]))(apres|APRES)\s+(enta|entam|ente|entem|entado|entada|entados|entadas|entar|ENTA|ENTAM|ENTE|ENTEM|ENTADO|ENTADA|ENTADOS|ENTADAS|ENTAR)(?=$|[\s\p{P}])/gu, '$1$2')
-    .replace(/(?:^|(?<=[\s\p{P}]))(dimens|DIMENS)\s+(ionamento|ionamentos|IONAMENTO|IONAMENTOS)(?=$|[\s\p{P}])/gu, '$1$2')
-    .replace(/(?:^|(?<=[\s\p{P}]))(legis|LEGIS)\s+(lação|lações|LAÇÃO|LAÇÕES)(?=$|[\s\p{P}])/gu, '$1$2')
-    .replace(/(?:^|(?<=[\s\p{P}]))(cas|CAS)\s+(o|os|O|OS)(?=$|[\s\p{P}])/gu, '$1$2')
-    .replace(/(?:^|(?<=[\s\p{P}]))(avis|AVIS)\s+(o|os|O|OS)(?=$|[\s\p{P}])/gu, '$1$2')
-    .replace(/(?:^|(?<=[\s\p{P}]))(pis|PIS)\s+(o|os|O|OS)(?=$|[\s\p{P}])/gu, '$1$2')
-    .replace(/(?:^|(?<=[\s\p{P}]))(us|US)\s+(o|os|O|OS)(?=$|[\s\p{P}])/gu, '$1$2')
-    .replace(/(?:^|(?<=[\s\p{P}]))(is|IS)\s+(tência|tências|tente|tentes|TÊNCIA|TÊNCIAS|TENTE|TENTES)(?=$|[\s\p{P}])/gu, '$1$2')
-    .replace(/(?:^|(?<=[\s\p{P}]))(exis|EXIS)\s+(tência|tências|tente|tentes|tir|tem|te|TÊNCIA|TÊNCIAS|TENTE|TENTES|TIR|TEM|TE)(?=$|[\s\p{P}])/gu, '$1$2')
-    .replace(/(?:^|(?<=[\s\p{P}]))(consis|CONSIS)\s+(tência|tências|tente|tentes|TÊNCIA|TÊNCIAS|TENTE|TENTES)(?=$|[\s\p{P}])/gu, '$1$2')
-    .replace(/(?:^|(?<=[\s\p{P}]))(inconsis|INCONSIS)\s+(tência|tências|tente|tentes|TÊNCIA|TÊNCIAS|TENTE|TENTES)(?=$|[\s\p{P}])/gu, '$1$2')
-    .replace(/(?:^|(?<=[\s\p{P}]))(assis|ASSIS)\s+(tência|tências|tente|tentes|tir|TÊNCIA|TÊNCIAS|TENTE|TENTES|TIR)(?=$|[\s\p{P}])/gu, '$1$2')
-    .replace(/(?:^|(?<=[\s\p{P}]))(res|RES)\s+(ervatório|ervatórios|ERVATÓRIO|ERVATÓRIOS)(?=$|[\s\p{P}])/gu, '$1$2')
-    .replace(/(?:^|(?<=[\s\p{P}]))(res|RES)\s+(peitado|peitada|peitados|peitadas|peitar|peito|PEITADO|PEITADA|PEITADOS|PEITADAS|PEITAR|PEITO)(?=$|[\s\p{P}])/gu, '$1$2');
+    .replace(/(?:^|(?<=[\s\p{P}]))([\p{L}]+(?:is|IS))\s+(to|ta|tos|tas|TO|TA|TOS|TAS)(?=$|[\s\p{P}])/gu, '$1$2')
+    .replace(/(?:^|(?<=[\s\p{P}]))([\p{L}]+)\s+(ção|ções|ÇÃO|ÇÕES)(?=$|[\s\p{P}])/gu, '$1$2')
+    .replace(/(?:^|(?<=[\s\p{P}]))([\p{L}]+)\s+(cia|cias|CIA|CIAS)(?=$|[\s\p{P}])/gu, '$1$2')
+    .replace(/(?:^|(?<=[\s\p{P}]))([\p{L}]+)\s+(mento|mentos|MENTO|MENTOS)(?=$|[\s\p{P}])/gu, '$1$2');
 
   // Espaços soltos antes de sinais de pontuação ou parênteses
   res = res
@@ -290,4 +305,69 @@ export function cleanDescriptionText(desc?: string | null): string {
     .map((p) => p.replace(/[\r\n]+/g, ' ').replace(/\s+/g, ' ').trim())
     .filter(Boolean)
     .join('\n\n');
+}
+
+/**
+ * Reconstrução geométrica de parágrafos a partir das coordenadas exatas (X, Y) do PDF.js.
+ * Garante que linhas do mesmo parágrafo fluam continuamente com espaço ' ' e quebras reais de parágrafo virem '\n\n'.
+ */
+export function extractDescriptionFromPdfItems(items: any[]): string {
+  if (!Array.isArray(items) || items.length === 0) return '';
+
+  const valid = items
+    .filter((it) => it && typeof it.str === 'string' && it.str.trim().length > 0)
+    .map((it) => ({
+      str: it.str.trim(),
+      x: it.transform ? it.transform[4] : it.x || 0,
+      y: it.transform ? it.transform[5] : it.y || 0,
+      h: it.height || it.h || 7.2,
+    }))
+    .filter((it) => it.y <= 820 && it.y >= 35);
+
+  const descIdx = valid.findIndex((it) => /D\s*e\s*s\s*c\s*r\s*i\s*ç\s*ã\s*o/i.test(it.str));
+  if (descIdx === -1) return '';
+
+  const labelItem = valid[descIdx];
+  const descItems = valid
+    .filter((it) => it.y < labelItem.y - 2)
+    .filter(
+      (it) =>
+        !/(?:Relatório\s+S\s*e\s*r\s*v\s*i\s*ç\s*o\s*s|Grupo\s+ARCIS|Pag\s+\d+\s+de\s+\d+|WCC\s+CONSTRUTORA)/i.test(
+          it.str
+        )
+    );
+
+  // Ordena de cima para baixo (y decrescente), da esquerda para a direita (x crescente)
+  descItems.sort((a, b) => {
+    const dy = b.y - a.y;
+    if (Math.abs(dy) > 3) return dy;
+    return a.x - b.x;
+  });
+
+  const paragraphs: string[] = [];
+  let currentLineTokens: string[] = [];
+  let lastY: number | null = null;
+
+  for (const item of descItems) {
+    if (lastY === null) {
+      currentLineTokens.push(item.str);
+      lastY = item.y;
+    } else {
+      const dy = lastY - item.y;
+      // Salto maior que 15pt indica quebra de parágrafo no relatório RSC
+      if (dy > 15) {
+        paragraphs.push(cleanDescriptionText(currentLineTokens.join(' ')));
+        currentLineTokens = [item.str];
+      } else {
+        currentLineTokens.push(item.str);
+      }
+      lastY = item.y;
+    }
+  }
+
+  if (currentLineTokens.length > 0) {
+    paragraphs.push(cleanDescriptionText(currentLineTokens.join(' ')));
+  }
+
+  return paragraphs.filter(Boolean).join('\n\n');
 }
