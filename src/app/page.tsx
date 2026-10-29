@@ -44,7 +44,8 @@ export default function HomePage() {
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedStatus, setSelectedStatus] = useState<string[]>([]);
   const [selectedPrioridades, setSelectedPrioridades] = useState<string[]>([]);
-  const [selectedDisciplinas, setSelectedDisciplinas] = useState<string[]>([]);
+  const [selectedDisciplinasOrigem, setSelectedDisciplinasOrigem] = useState<string[]>([]);
+  const [selectedDisciplinasDestino, setSelectedDisciplinasDestino] = useState<string[]>([]);
   const [selectedTiposConflito, setSelectedTiposConflito] = useState<string[]>([]);
   const [selectedProjetos, setSelectedProjetos] = useState<string[]>([]);
   const [dataInicio, setDataInicio] = useState<string>('');
@@ -324,11 +325,14 @@ export default function HomePage() {
       const matchesPrioridade =
         selectedPrioridades.length === 0 || selectedPrioridades.includes(item.prioridade);
 
-      // 4. Filtro de Disciplina (multi-seleção para origem ou destino)
-      const matchesDisciplina =
-        selectedDisciplinas.length === 0 ||
-        selectedDisciplinas.includes(item.disciplina_origem) ||
-        selectedDisciplinas.includes(item.disciplina_destino);
+      // 4. Filtros de Disciplinas (Origem e Destino)
+      const matchesOrigem =
+        selectedDisciplinasOrigem.length === 0 ||
+        selectedDisciplinasOrigem.includes(item.disciplina_origem);
+
+      const matchesDestino =
+        selectedDisciplinasDestino.length === 0 ||
+        selectedDisciplinasDestino.includes(item.disciplina_destino);
 
       // 5. Filtro de Tipo de Conflito (multi-seleção)
       const itemTipo = item.tipo_conflito || 'Conflito Físico';
@@ -347,7 +351,8 @@ export default function HomePage() {
         matchesSearch &&
         matchesStatus &&
         matchesPrioridade &&
-        matchesDisciplina &&
+        matchesOrigem &&
+        matchesDestino &&
         matchesTipoConflito &&
         matchesProjeto &&
         matchesData
@@ -360,7 +365,8 @@ export default function HomePage() {
     searchTerm,
     selectedStatus,
     selectedPrioridades,
-    selectedDisciplinas,
+    selectedDisciplinasOrigem,
+    selectedDisciplinasDestino,
     selectedTiposConflito,
     selectedProjetos,
     dataInicio,
@@ -372,7 +378,8 @@ export default function HomePage() {
     setSearchTerm('');
     setSelectedStatus([]);
     setSelectedPrioridades([]);
-    setSelectedDisciplinas([]);
+    setSelectedDisciplinasOrigem([]);
+    setSelectedDisciplinasDestino([]);
     setSelectedTiposConflito([]);
     setSelectedProjetos([]);
     setDataInicio('');
@@ -414,8 +421,10 @@ export default function HomePage() {
           onStatusChange={setSelectedStatus}
           selectedPrioridades={selectedPrioridades}
           onPrioridadesChange={setSelectedPrioridades}
-          selectedDisciplinas={selectedDisciplinas}
-          onDisciplinasChange={setSelectedDisciplinas}
+          selectedDisciplinasOrigem={selectedDisciplinasOrigem}
+          onDisciplinasOrigemChange={setSelectedDisciplinasOrigem}
+          selectedDisciplinasDestino={selectedDisciplinasDestino}
+          onDisciplinasDestinoChange={setSelectedDisciplinasDestino}
           selectedTiposConflito={selectedTiposConflito}
           onTiposConflitoChange={setSelectedTiposConflito}
           selectedProjetos={selectedProjetos}

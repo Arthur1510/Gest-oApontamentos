@@ -48,6 +48,28 @@ export const IMAGE_SIZE_OPTIONS: { value: ImageSizePreset; label: string; desc: 
   { value: 'XG', label: 'Máximo (XG)', desc: 'Altura máxima (~100mm)' },
 ];
 
+export type SolucaoImageSizePreset = 'P' | 'M' | 'G' | 'XG';
+
+export const SOLUCAO_IMAGE_SIZE_OPTIONS: { value: SolucaoImageSizePreset; label: string; desc: string }[] = [
+  { value: 'P', label: 'Compacto (P)', desc: 'Altura reduzida (~20mm), ideal para textos extensos' },
+  { value: 'M', label: 'Médio / Padrão (M)', desc: 'Tamanho equilibrado (~28mm)' },
+  { value: 'G', label: 'Grande (G)', desc: 'Maior destaque (~36mm)' },
+  { value: 'XG', label: 'Máximo (XG)', desc: 'Altura máxima (~48mm)' },
+];
+
+function getSolucaoContainerHeight(size: SolucaoImageSizePreset): string {
+  switch (size) {
+    case 'P':
+      return 'h-20';
+    case 'M':
+      return 'h-28';
+    case 'G':
+      return 'h-36';
+    case 'XG':
+      return 'h-48';
+  }
+}
+
 /**
  * Calcula a classe de altura da galeria de fotos dinamicamente com base no tamanho escolhido,
  * quantidade de imagens, modo de layout e se o apontamento possui textos longos.
@@ -56,72 +78,76 @@ function getImageContainerHeight(
   size: ImageSizePreset,
   count: number,
   layout: 'cols' | 'grid2x2',
-  isLongText: boolean
+  isLongText: boolean,
+  solucaoSize?: SolucaoImageSizePreset
 ): string {
   if (count === 0) return 'h-0 hidden';
+
+  // Se a foto da solução estiver em modo Grande (G) ou Máximo (XG), ajustamos levemente a galeria do conflito
+  const isLargeSolucao = solucaoSize === 'G' || solucaoSize === 'XG';
 
   if (count === 1 || count === 2) {
     switch (size) {
       case 'P':
-        return isLongText ? 'h-[44mm]' : 'h-[54mm]';
+        return isLongText ? (isLargeSolucao ? 'h-[38mm]' : 'h-[44mm]') : 'h-[54mm]';
       case 'M':
-        return isLongText ? 'h-[52mm]' : 'h-[68mm]';
+        return isLongText ? (isLargeSolucao ? 'h-[46mm]' : 'h-[52mm]') : 'h-[68mm]';
       case 'G':
-        return isLongText ? 'h-[64mm]' : 'h-[85mm]';
+        return isLongText ? (isLargeSolucao ? 'h-[56mm]' : 'h-[64mm]') : 'h-[85mm]';
       case 'XG':
-        return isLongText ? 'h-[76mm]' : 'h-[100mm]';
+        return isLongText ? (isLargeSolucao ? 'h-[68mm]' : 'h-[76mm]') : 'h-[100mm]';
     }
   }
 
   if (count === 3) {
     switch (size) {
       case 'P':
-        return isLongText ? 'h-[40mm]' : 'h-[50mm]';
+        return isLongText ? (isLargeSolucao ? 'h-[34mm]' : 'h-[40mm]') : 'h-[50mm]';
       case 'M':
-        return isLongText ? 'h-[48mm]' : 'h-[62mm]';
+        return isLongText ? (isLargeSolucao ? 'h-[42mm]' : 'h-[48mm]') : 'h-[62mm]';
       case 'G':
-        return isLongText ? 'h-[58mm]' : 'h-[75mm]';
+        return isLongText ? (isLargeSolucao ? 'h-[50mm]' : 'h-[58mm]') : 'h-[75mm]';
       case 'XG':
-        return isLongText ? 'h-[68mm]' : 'h-[88mm]';
+        return isLongText ? (isLargeSolucao ? 'h-[60mm]' : 'h-[68mm]') : 'h-[88mm]';
     }
   }
 
   if (count === 4 && layout === 'grid2x2') {
     switch (size) {
       case 'P':
-        return isLongText ? 'h-[58mm]' : 'h-[72mm]';
+        return isLongText ? (isLargeSolucao ? 'h-[50mm]' : 'h-[58mm]') : 'h-[72mm]';
       case 'M':
-        return isLongText ? 'h-[68mm]' : 'h-[84mm]';
+        return isLongText ? (isLargeSolucao ? 'h-[60mm]' : 'h-[68mm]') : 'h-[84mm]';
       case 'G':
-        return isLongText ? 'h-[80mm]' : 'h-[98mm]';
+        return isLongText ? (isLargeSolucao ? 'h-[70mm]' : 'h-[80mm]') : 'h-[98mm]';
       case 'XG':
-        return isLongText ? 'h-[92mm]' : 'h-[110mm]';
+        return isLongText ? (isLargeSolucao ? 'h-[82mm]' : 'h-[92mm]') : 'h-[110mm]';
     }
   }
 
   if (count === 4 && layout === 'cols') {
     switch (size) {
       case 'P':
-        return isLongText ? 'h-[36mm]' : 'h-[45mm]';
+        return isLongText ? (isLargeSolucao ? 'h-[32mm]' : 'h-[36mm]') : 'h-[45mm]';
       case 'M':
-        return isLongText ? 'h-[44mm]' : 'h-[55mm]';
+        return isLongText ? (isLargeSolucao ? 'h-[38mm]' : 'h-[44mm]') : 'h-[55mm]';
       case 'G':
-        return isLongText ? 'h-[54mm]' : 'h-[66mm]';
+        return isLongText ? (isLargeSolucao ? 'h-[48mm]' : 'h-[54mm]') : 'h-[66mm]';
       case 'XG':
-        return isLongText ? 'h-[64mm]' : 'h-[78mm]';
+        return isLongText ? (isLargeSolucao ? 'h-[56mm]' : 'h-[64mm]') : 'h-[78mm]';
     }
   }
 
   // 5 ou mais imagens
   switch (size) {
     case 'P':
-      return isLongText ? 'h-[56mm]' : 'h-[70mm]';
+      return isLongText ? (isLargeSolucao ? 'h-[48mm]' : 'h-[56mm]') : 'h-[70mm]';
     case 'M':
-      return isLongText ? 'h-[66mm]' : 'h-[82mm]';
+      return isLongText ? (isLargeSolucao ? 'h-[58mm]' : 'h-[66mm]') : 'h-[82mm]';
     case 'G':
-      return isLongText ? 'h-[78mm]' : 'h-[96mm]';
+      return isLongText ? (isLargeSolucao ? 'h-[70mm]' : 'h-[78mm]') : 'h-[96mm]';
     case 'XG':
-      return isLongText ? 'h-[90mm]' : 'h-[108mm]';
+      return isLongText ? (isLargeSolucao ? 'h-[80mm]' : 'h-[90mm]') : 'h-[108mm]';
   }
 }
 
@@ -133,7 +159,8 @@ export default function RelatoriosPage() {
   // Filtros de Relatório com multi-seleção e data
   const [selectedProjetos, setSelectedProjetos] = useState<string[]>([]);
   const [selectedStatus, setSelectedStatus] = useState<string[]>([]);
-  const [selectedDisciplinas, setSelectedDisciplinas] = useState<string[]>([]);
+  const [selectedDisciplinasOrigem, setSelectedDisciplinasOrigem] = useState<string[]>([]);
+  const [selectedDisciplinasDestino, setSelectedDisciplinasDestino] = useState<string[]>([]);
   const [selectedTiposConflito, setSelectedTiposConflito] = useState<string[]>([]);
   const [dataInicio, setDataInicio] = useState<string>('');
   const [dataFim, setDataFim] = useState<string>('');
@@ -143,13 +170,15 @@ export default function RelatoriosPage() {
   const [manualOrderedIds, setManualOrderedIds] = useState<string[]>([]);
   const [isReorderModalOpen, setIsReorderModalOpen] = useState(false);
 
-  // Configurações Globais e Dinâmicas do Quadro de Fotos
+  // Configurações Globais e Dinâmicas do Quadro de Fotos e Solução
   const [globalDefaultImageCount, setGlobalDefaultImageCount] = useState<string>('2'); // '1', '2', '3', '4', 'all', '0'
   const [globalImageSize, setGlobalImageSize] = useState<ImageSizePreset>('M'); // 'P', 'M', 'G', 'XG'
+  const [globalSolucaoImageSize, setGlobalSolucaoImageSize] = useState<SolucaoImageSizePreset>('M'); // 'P', 'M', 'G', 'XG'
 
   // Overrides individuais por Apontamento
   const [imageCountByApontamento, setImageCountByApontamento] = useState<Record<string, number>>({});
   const [imageSizeByApontamento, setImageSizeByApontamento] = useState<Record<string, ImageSizePreset>>({});
+  const [solucaoImageSizeByApontamento, setSolucaoImageSizeByApontamento] = useState<Record<string, SolucaoImageSizePreset>>({});
   const [imageOrderByApontamento, setImageOrderByApontamento] = useState<Record<string, string[]>>({});
   const [imageLayoutByApontamento, setImageLayoutByApontamento] = useState<Record<string, 'cols' | 'grid2x2'>>({});
 
@@ -223,10 +252,13 @@ export default function RelatoriosPage() {
       const matchesStatus =
         selectedStatus.length === 0 || selectedStatus.includes(item.status);
 
-      const matchesDisciplina =
-        selectedDisciplinas.length === 0 ||
-        selectedDisciplinas.includes(item.disciplina_origem) ||
-        selectedDisciplinas.includes(item.disciplina_destino);
+      const matchesOrigem =
+        selectedDisciplinasOrigem.length === 0 ||
+        selectedDisciplinasOrigem.includes(item.disciplina_origem);
+
+      const matchesDestino =
+        selectedDisciplinasDestino.length === 0 ||
+        selectedDisciplinasDestino.includes(item.disciplina_destino);
 
       const itemTipo = item.tipo_conflito || 'Conflito Físico';
       const matchesTipoConflito =
@@ -234,7 +266,7 @@ export default function RelatoriosPage() {
 
       const matchesData = matchesDateRange(item.created_at, dataInicio, dataFim);
 
-      return matchesProjeto && matchesStatus && matchesDisciplina && matchesTipoConflito && matchesData;
+      return matchesProjeto && matchesStatus && matchesOrigem && matchesDestino && matchesTipoConflito && matchesData;
     });
 
     if (sortCriteria === 'manual' && manualOrderedIds.length > 0) {
@@ -254,12 +286,13 @@ export default function RelatoriosPage() {
     }
 
     return sortApontamentos(filtered, sortCriteria);
-  }, [apontamentos, selectedProjetos, selectedStatus, selectedDisciplinas, selectedTiposConflito, dataInicio, dataFim, sortCriteria, manualOrderedIds]);
+  }, [apontamentos, selectedProjetos, selectedStatus, selectedDisciplinasOrigem, selectedDisciplinasDestino, selectedTiposConflito, dataInicio, dataFim, sortCriteria, manualOrderedIds]);
 
   const resetFilters = () => {
     setSelectedProjetos([]);
     setSelectedStatus([]);
-    setSelectedDisciplinas([]);
+    setSelectedDisciplinasOrigem([]);
+    setSelectedDisciplinasDestino([]);
     setSelectedTiposConflito([]);
     setDataInicio('');
     setDataFim('');
@@ -327,6 +360,14 @@ export default function RelatoriosPage() {
   // Alterar o tamanho da imagem para um apontamento específico
   const handleSetImageSize = (apontamentoId: string, size: ImageSizePreset) => {
     setImageSizeByApontamento((prev) => ({
+      ...prev,
+      [apontamentoId]: size,
+    }));
+  };
+
+  // Alterar o tamanho da foto de solução para um apontamento específico
+  const handleSetSolucaoImageSize = (apontamentoId: string, size: SolucaoImageSizePreset) => {
+    setSolucaoImageSizeByApontamento((prev) => ({
       ...prev,
       [apontamentoId]: size,
     }));
@@ -421,7 +462,7 @@ export default function RelatoriosPage() {
             <div className="flex items-center gap-2 text-xs font-extrabold text-[#072B3B] dark:text-slate-100 uppercase tracking-wider">
               <Filter className="h-3.5 w-3.5 text-[#00A3C4] dark:text-[#00C4EB]" /> 1. Filtrar Conteúdo do Relatório (Multi-Seleção & Data)
             </div>
-            {(selectedProjetos.length > 0 || selectedStatus.length > 0 || selectedDisciplinas.length > 0 || selectedTiposConflito.length > 0 || Boolean(dataInicio || dataFim)) && (
+            {(selectedProjetos.length > 0 || selectedStatus.length > 0 || selectedDisciplinasOrigem.length > 0 || selectedDisciplinasDestino.length > 0 || selectedTiposConflito.length > 0 || Boolean(dataInicio || dataFim)) && (
               <Button
                 variant="ghost"
                 size="sm"
@@ -433,7 +474,7 @@ export default function RelatoriosPage() {
             )}
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3">
             {/* Multi-Select de Projeto */}
             <div>
               <label className="block text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-1 uppercase tracking-wider">Projetos:</label>
@@ -478,15 +519,29 @@ export default function RelatoriosPage() {
               />
             </div>
 
-            {/* Multi-Select de Disciplina */}
+            {/* Multi-Select de Disciplina de Origem */}
             <div>
-              <label className="block text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-1 uppercase tracking-wider">Disciplinas:</label>
+              <label className="block text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-1 uppercase tracking-wider">Disc. Origem:</label>
               <MultiSelectFilter
-                label="Disciplina"
+                label="Disc. Origem"
                 placeholder="Todas"
                 options={DISCIPLINAS_OPCOES.map((d) => ({ value: d, label: d }))}
-                selectedValues={selectedDisciplinas}
-                onChange={setSelectedDisciplinas}
+                selectedValues={selectedDisciplinasOrigem}
+                onChange={setSelectedDisciplinasOrigem}
+                variant="wcc"
+                searchable
+              />
+            </div>
+
+            {/* Multi-Select de Disciplina de Destino */}
+            <div>
+              <label className="block text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-1 uppercase tracking-wider">Disc. Destino:</label>
+              <MultiSelectFilter
+                label="Disc. Destino"
+                placeholder="Todas"
+                options={DISCIPLINAS_OPCOES.map((d) => ({ value: d, label: d }))}
+                selectedValues={selectedDisciplinasDestino}
+                onChange={setSelectedDisciplinasDestino}
                 variant="default"
                 searchable
               />
@@ -531,20 +586,20 @@ export default function RelatoriosPage() {
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3 self-end xl:self-auto shrink-0">
+          <div className="flex flex-wrap items-center gap-2.5 w-full xl:w-auto">
             {/* Seletor Global de Fotos Padrão no Quadro */}
             <div className="flex items-center gap-1.5">
               <label htmlFor="global-photo-count" className="font-bold text-slate-600 dark:text-slate-300 text-[11px] uppercase tracking-wider shrink-0 flex items-center gap-1">
                 <Images className="h-3.5 w-3.5 text-[#00A3C4]" /> Fotos:
               </label>
-              <div className="w-44 sm:w-48">
+              <div className="w-36 sm:w-40">
                 <SelectNative
                   id="global-photo-count"
                   value={globalDefaultImageCount}
                   onChange={(e) => {
                     setGlobalDefaultImageCount(e.target.value);
                   }}
-                  className="h-9 text-xs font-semibold rounded-xl bg-slate-50 dark:bg-[#041A24] border-slate-200 dark:border-[#0B384D]"
+                  className="h-8 text-xs font-semibold rounded-xl bg-slate-50 dark:bg-[#041A24] border-slate-200 dark:border-[#0B384D]"
                 >
                   <option value="2">2 Fotos (Padrão)</option>
                   <option value="1">1 Foto (Foco Único)</option>
@@ -556,26 +611,53 @@ export default function RelatoriosPage() {
               </div>
             </div>
 
-            {/* Seletor Global de Tamanho das Imagens */}
-            <div className="flex items-center gap-1.5">
-              <label htmlFor="global-photo-size" className="font-bold text-slate-600 dark:text-slate-300 text-[11px] uppercase tracking-wider shrink-0 flex items-center gap-1">
-                <SlidersHorizontal className="h-3.5 w-3.5 text-[#10B981]" /> Tamanho:
-              </label>
-              <div className="w-40 sm:w-44">
-                <SelectNative
-                  id="global-photo-size"
-                  value={globalImageSize}
-                  onChange={(e) => {
-                    setGlobalImageSize(e.target.value as ImageSizePreset);
-                  }}
-                  className="h-9 text-xs font-semibold rounded-xl bg-slate-50 dark:bg-[#041A24] border-slate-200 dark:border-[#0B384D]"
-                >
-                  {IMAGE_SIZE_OPTIONS.map((opt) => (
-                    <option key={`opt-size-${opt.value}`} value={opt.value}>
-                      {opt.label}
-                    </option>
-                  ))}
-                </SelectNative>
+            {/* Seletor Global de Tamanho das Imagens de Conflito em Botões Pílula Compactos */}
+            <div className="flex items-center gap-1.5 bg-slate-50 dark:bg-[#041A24] px-2 py-1 rounded-xl border border-slate-200 dark:border-[#0B384D]">
+              <span className="font-bold text-slate-600 dark:text-slate-300 text-[11px] uppercase tracking-wider shrink-0 flex items-center gap-1">
+                <SlidersHorizontal className="h-3.5 w-3.5 text-[#00A3C4]" /> Conflito:
+              </span>
+              <div className="flex items-center gap-0.5">
+                {(['P', 'M', 'G', 'XG'] as ImageSizePreset[]).map((sizeKey) => {
+                  const isSelected = globalImageSize === sizeKey;
+                  return (
+                    <Button
+                      key={`global-size-btn-${sizeKey}`}
+                      type="button"
+                      variant={isSelected ? 'wcc' : 'ghost'}
+                      size="sm"
+                      onClick={() => setGlobalImageSize(sizeKey)}
+                      title={`Tamanho Conflito: ${IMAGE_SIZE_OPTIONS.find((o) => o.value === sizeKey)?.label} (${IMAGE_SIZE_OPTIONS.find((o) => o.value === sizeKey)?.desc})`}
+                      className="h-6 text-[10.5px] px-2 py-0 font-extrabold min-w-[22px]"
+                    >
+                      {sizeKey}
+                    </Button>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Seletor Global de Tamanho das Imagens da Solução em Botões Pílula Compactos */}
+            <div className="flex items-center gap-1.5 bg-emerald-50/70 dark:bg-emerald-950/30 px-2 py-1 rounded-xl border border-emerald-200 dark:border-emerald-800/60">
+              <span className="font-bold text-emerald-800 dark:text-emerald-300 text-[11px] uppercase tracking-wider shrink-0 flex items-center gap-1">
+                <Lightbulb className="h-3.5 w-3.5 text-emerald-600" /> Solução:
+              </span>
+              <div className="flex items-center gap-0.5">
+                {(['P', 'M', 'G', 'XG'] as SolucaoImageSizePreset[]).map((sizeKey) => {
+                  const isSelected = globalSolucaoImageSize === sizeKey;
+                  return (
+                    <Button
+                      key={`global-sol-size-btn-${sizeKey}`}
+                      type="button"
+                      variant={isSelected ? 'emerald' : 'ghost'}
+                      size="sm"
+                      onClick={() => setGlobalSolucaoImageSize(sizeKey)}
+                      title={`Tamanho Solução: ${SOLUCAO_IMAGE_SIZE_OPTIONS.find((o) => o.value === sizeKey)?.label} (${SOLUCAO_IMAGE_SIZE_OPTIONS.find((o) => o.value === sizeKey)?.desc})`}
+                      className="h-6 text-[10.5px] px-2 py-0 font-extrabold min-w-[22px]"
+                    >
+                      {sizeKey}
+                    </Button>
+                  );
+                })}
               </div>
             </div>
 
@@ -584,7 +666,7 @@ export default function RelatoriosPage() {
               <label htmlFor="sort-criteria" className="font-bold text-slate-600 dark:text-slate-300 text-[11px] uppercase tracking-wider shrink-0">
                 Ordem:
               </label>
-              <div className="w-44 sm:w-48">
+              <div className="w-36 sm:w-40">
                 <SelectNative
                   id="sort-criteria"
                   value={sortCriteria}
@@ -592,7 +674,7 @@ export default function RelatoriosPage() {
                     const val = e.target.value as SortCriteria;
                     setSortCriteria(val);
                   }}
-                  className="h-9 text-xs font-semibold rounded-xl bg-slate-50 dark:bg-[#041A24] border-slate-200 dark:border-[#0B384D]"
+                  className="h-8 text-xs font-semibold rounded-xl bg-slate-50 dark:bg-[#041A24] border-slate-200 dark:border-[#0B384D]"
                 >
                   {SORT_OPTIONS.map((opt) => (
                     <option key={opt.value} value={opt.value}>
@@ -608,7 +690,7 @@ export default function RelatoriosPage() {
               variant="wcc"
               size="sm"
               onClick={() => setIsReorderModalOpen(true)}
-              className="text-xs h-9 gap-1.5 font-bold cursor-pointer shadow-sm shrink-0"
+              className="text-xs h-8 px-2.5 gap-1.5 font-bold cursor-pointer shadow-sm shrink-0"
             >
               <ArrowUpDown className="h-3.5 w-3.5" /> Reordenar
             </Button>
@@ -694,7 +776,8 @@ export default function RelatoriosPage() {
                       <p className="font-bold text-[#072B3B]">Filtros Aplicados no Documento:</p>
                       <p>• <strong>Projetos:</strong> {selectedProjetos.length > 0 ? projetosList.filter(p => selectedProjetos.includes(p.id)).map(p => p.nome).join(', ') : 'Todos os Projetos'}</p>
                       <p>• <strong>Status:</strong> {selectedStatus.length > 0 ? selectedStatus.join(', ') : 'Todos os Status'}</p>
-                      <p>• <strong>Disciplinas:</strong> {selectedDisciplinas.length > 0 ? selectedDisciplinas.join(', ') : 'Todas as Disciplinas'}</p>
+                      <p>• <strong>Disc. Origem:</strong> {selectedDisciplinasOrigem.length > 0 ? selectedDisciplinasOrigem.join(', ') : 'Todas'}</p>
+                      <p>• <strong>Disc. Destino:</strong> {selectedDisciplinasDestino.length > 0 ? selectedDisciplinasDestino.join(', ') : 'Todas'}</p>
                       <p>• <strong>Tipo de Apontamento:</strong> {selectedTiposConflito.length > 0 ? selectedTiposConflito.join(', ') : 'Todos os Tipos'}</p>
                       <p>• <strong>Período:</strong> {dataInicio || dataFim ? (dataInicio && dataFim ? (dataInicio === dataFim ? formatDateDisplay(dataInicio) : `${formatDateDisplay(dataInicio)} até ${formatDateDisplay(dataFim)}`) : dataInicio ? `A partir de ${formatDateDisplay(dataInicio)}` : `Até ${formatDateDisplay(dataFim)}`) : 'Todas as Datas'}</p>
                     </div>
@@ -747,33 +830,89 @@ export default function RelatoriosPage() {
                   (apontamento.descricao?.length || 0) + (apontamento.solucao?.length || 0) > 220 ||
                   listImagensSol.length > 0;
 
+                const currentSolucaoSize: SolucaoImageSizePreset =
+                  solucaoImageSizeByApontamento[apontamento.id] || globalSolucaoImageSize || 'M';
+
+                const solucaoHeightClass = getSolucaoContainerHeight(currentSolucaoSize);
+
                 const imageContainerHeightClass = getImageContainerHeight(
                   currentSize,
                   displayedImages.length,
                   layoutMode,
-                  isLongText
+                  isLongText,
+                  listImagensSol.length > 0 ? currentSolucaoSize : undefined
                 );
 
                 return (
                   <div key={`rel-page-container-${apontamento.id}`} className="w-full flex flex-col items-center group print:block print:w-[210mm] print:m-0 print:p-0">
                     {/* Barra Superior de Controle e Customização da Prancha (no-print) */}
-                    <div className="no-print w-[210mm] flex flex-wrap items-center justify-between gap-2 mb-2 px-3 py-2 bg-white/95 dark:bg-[#072B3B]/95 backdrop-blur-xs rounded-xl border border-slate-200/90 dark:border-[#0B384D] text-xs shadow-2xs">
-                      {/* Identificação da Prancha */}
-                      <div className="flex items-center gap-2 min-w-0">
-                        <span className="px-2 py-0.5 rounded-md bg-[#072B3B] text-[#00C4EB] text-[10.5px] font-black font-mono shrink-0">
-                          Prancha #{index + 1}
-                        </span>
-                        <span className="font-bold text-[#072B3B] dark:text-slate-200 text-xs truncate max-w-[180px] sm:max-w-[240px]">
-                          {apontamento.titulo}
-                        </span>
+                    <div className="no-print w-full max-w-[210mm] flex flex-col gap-2 mb-2 px-3.5 py-2.5 bg-white/95 dark:bg-[#072B3B]/95 backdrop-blur-xs rounded-xl border border-slate-200/90 dark:border-[#0B384D] text-xs shadow-2xs">
+                      {/* Linha 1: Identificação da Prancha & Navegação */}
+                      <div className="flex items-center justify-between gap-2 border-b border-slate-200/70 dark:border-[#0B384D]/70 pb-2">
+                        <div className="flex items-center gap-2 min-w-0">
+                          <span className="px-2 py-0.5 rounded-md bg-[#072B3B] text-[#00C4EB] text-[10.5px] font-black font-mono shrink-0">
+                            Prancha #{index + 1}
+                          </span>
+                          <span className="font-bold text-[#072B3B] dark:text-slate-200 text-xs truncate max-w-[240px] sm:max-w-[420px]" title={apontamento.titulo}>
+                            {apontamento.titulo}
+                          </span>
+                        </div>
+
+                        {/* Botões de Posição da Prancha no Relatório */}
+                        <div className="flex items-center gap-0.5 shrink-0 bg-slate-100 dark:bg-[#041A24] p-0.5 rounded-lg border border-slate-200 dark:border-[#0B384D]">
+                          <Button
+                            type="button"
+                            variant="ghost"
+                            size="sm"
+                            onClick={() => handleMoveItemToExtreme(index, 'top')}
+                            disabled={isFirst}
+                            title="Mover para a primeira posição (Topo)"
+                            className="h-6 w-6 p-0 text-slate-500 hover:text-[#00A3C4] disabled:opacity-20 cursor-pointer"
+                          >
+                            <ChevronsUp className="h-3.5 w-3.5" />
+                          </Button>
+                          <Button
+                            type="button"
+                            variant="ghost"
+                            size="sm"
+                            onClick={() => handleMoveItem(index, 'up')}
+                            disabled={isFirst}
+                            title="Subir uma posição"
+                            className="h-6 text-[11px] px-1.5 gap-1 font-semibold text-slate-600 dark:text-slate-300 hover:text-[#00A3C4] disabled:opacity-20 cursor-pointer"
+                          >
+                            <ArrowUp className="h-3 w-3" /> Subir
+                          </Button>
+                          <Button
+                            type="button"
+                            variant="ghost"
+                            size="sm"
+                            onClick={() => handleMoveItem(index, 'down')}
+                            disabled={isLast}
+                            title="Descer uma posição"
+                            className="h-6 text-[11px] px-1.5 gap-1 font-semibold text-slate-600 dark:text-slate-300 hover:text-[#00A3C4] disabled:opacity-20 cursor-pointer"
+                          >
+                            <ArrowDown className="h-3 w-3" /> Descer
+                          </Button>
+                          <Button
+                            type="button"
+                            variant="ghost"
+                            size="sm"
+                            onClick={() => handleMoveItemToExtreme(index, 'bottom')}
+                            disabled={isLast}
+                            title="Mover para a última posição (Fim)"
+                            className="h-6 w-6 p-0 text-slate-500 hover:text-[#00A3C4] disabled:opacity-20 cursor-pointer"
+                          >
+                            <ChevronsDown className="h-3.5 w-3.5" />
+                          </Button>
+                        </div>
                       </div>
 
-                      {/* Controles Dinâmicos da Prancha (Fotos, Tamanho, Reordenação) */}
-                      <div className="flex flex-wrap items-center gap-2">
+                      {/* Linha 2: Guia de Filtros de Quantidade e Tamanho das Fotos */}
+                      <div className="flex flex-wrap items-center justify-between gap-2 pt-0.5">
                         {/* 1. Controle de Quantidade de Fotos */}
                         {totalAvailablePhotos > 0 && (
                           <div className="flex items-center gap-1 bg-slate-100 dark:bg-[#041A24] p-1 rounded-lg border border-slate-200 dark:border-[#0B384D]">
-                            <span className="text-[10.5px] font-bold text-slate-600 dark:text-slate-300 px-1 flex items-center gap-1 shrink-0">
+                            <span className="text-[10px] font-bold text-slate-600 dark:text-slate-300 px-1 flex items-center gap-1 shrink-0">
                               <Images className="h-3.5 w-3.5 text-[#00A3C4]" />
                               <span>{countToShow}/{totalAvailablePhotos} fotos</span>
                             </span>
@@ -801,7 +940,7 @@ export default function RelatoriosPage() {
                                   title="Exibir 2 fotos (Padrão lado a lado)"
                                   className="h-6 text-[10px] px-1.5 py-0 font-bold"
                                 >
-                                  2 (Padrão)
+                                  2
                                 </Button>
                               )}
 
@@ -843,7 +982,7 @@ export default function RelatoriosPage() {
                                   title={`Adicionar todas as ${totalAvailablePhotos} fotos no relatório`}
                                   className="h-6 text-[10px] px-1.5 py-0 font-bold"
                                 >
-                                  Todas ({totalAvailablePhotos})
+                                  Todas
                                 </Button>
                               )}
 
@@ -882,97 +1021,79 @@ export default function RelatoriosPage() {
                                   )}
                                 </Button>
                               )}
-                            </div>
 
-                            {/* Restaurar Ordem Original de Fotos */}
-                            {imageOrderByApontamento[apontamento.id] && (
-                              <Button
-                                type="button"
-                                variant="ghost"
-                                size="sm"
-                                onClick={() => handleResetImageOrder(apontamento.id)}
-                                title="Restaurar ordem original das fotos"
-                                className="h-6 text-[10px] px-1 py-0 text-slate-500 hover:text-rose-500"
-                              >
-                                <RotateCcw className="h-3 w-3" />
-                              </Button>
-                            )}
-                          </div>
-                        )}
-
-                        {/* 2. Controle de Tamanho das Fotos na Prancha (P, M, G, XG) */}
-                        {countToShow > 0 && (
-                          <div className="flex items-center gap-1 bg-slate-100 dark:bg-[#041A24] p-1 rounded-lg border border-slate-200 dark:border-[#0B384D]">
-                            <span className="text-[10px] font-bold text-slate-500 dark:text-slate-400 px-1 uppercase tracking-wider shrink-0">
-                              Tam:
-                            </span>
-                            <div className="flex items-center gap-0.5">
-                              {(['P', 'M', 'G', 'XG'] as ImageSizePreset[]).map((sizeKey) => {
-                                const isSelected = currentSize === sizeKey;
-                                return (
-                                  <Button
-                                    key={`size-btn-${apontamento.id}-${sizeKey}`}
-                                    type="button"
-                                    variant={isSelected ? 'wcc' : 'ghost'}
-                                    size="sm"
-                                    onClick={() => handleSetImageSize(apontamento.id, sizeKey)}
-                                    title={`Tamanho ${IMAGE_SIZE_OPTIONS.find(o => o.value === sizeKey)?.label}`}
-                                    className="h-6 text-[10px] px-1.5 py-0 font-extrabold min-w-[20px]"
-                                  >
-                                    {sizeKey}
-                                  </Button>
-                                );
-                              })}
+                              {/* Restaurar Ordem Original de Fotos */}
+                              {imageOrderByApontamento[apontamento.id] && (
+                                <Button
+                                  type="button"
+                                  variant="ghost"
+                                  size="sm"
+                                  onClick={() => handleResetImageOrder(apontamento.id)}
+                                  title="Restaurar ordem original das fotos"
+                                  className="h-6 text-[10px] px-1 py-0 text-slate-500 hover:text-rose-500"
+                                >
+                                  <RotateCcw className="h-3 w-3" />
+                                </Button>
+                              )}
                             </div>
                           </div>
                         )}
 
-                        {/* 3. Botões de Posição da Prancha no Relatório */}
-                        <div className="flex items-center gap-0.5">
-                          <Button
-                            type="button"
-                            variant="ghost"
-                            size="sm"
-                            onClick={() => handleMoveItemToExtreme(index, 'top')}
-                            disabled={isFirst}
-                            title="Mover para a primeira posição (Topo)"
-                            className="h-7 w-7 p-0 text-slate-500 hover:text-[#00A3C4] disabled:opacity-20 cursor-pointer"
-                          >
-                            <ChevronsUp className="h-3.5 w-3.5" />
-                          </Button>
-                          <Button
-                            type="button"
-                            variant="outline"
-                            size="sm"
-                            onClick={() => handleMoveItem(index, 'up')}
-                            disabled={isFirst}
-                            title="Subir uma posição"
-                            className="h-7 text-xs px-2 gap-1 font-semibold border-slate-200 dark:border-[#0B384D] hover:border-[#00A3C4] hover:text-[#00A3C4] disabled:opacity-20 cursor-pointer"
-                          >
-                            <ArrowUp className="h-3.5 w-3.5" /> Subir
-                          </Button>
-                          <Button
-                            type="button"
-                            variant="outline"
-                            size="sm"
-                            onClick={() => handleMoveItem(index, 'down')}
-                            disabled={isLast}
-                            title="Descer uma posição"
-                            className="h-7 text-xs px-2 gap-1 font-semibold border-slate-200 dark:border-[#0B384D] hover:border-[#00A3C4] hover:text-[#00A3C4] disabled:opacity-20 cursor-pointer"
-                          >
-                            <ArrowDown className="h-3.5 w-3.5" /> Descer
-                          </Button>
-                          <Button
-                            type="button"
-                            variant="ghost"
-                            size="sm"
-                            onClick={() => handleMoveItemToExtreme(index, 'bottom')}
-                            disabled={isLast}
-                            title="Mover para a última posição (Fim)"
-                            className="h-7 w-7 p-0 text-slate-500 hover:text-[#00A3C4] disabled:opacity-20 cursor-pointer"
-                          >
-                            <ChevronsDown className="h-3.5 w-3.5" />
-                          </Button>
+                        {/* Controles de Tamanhos (Conflito e Solução) */}
+                        <div className="flex flex-wrap items-center gap-2">
+                          {/* 2. Controle de Tamanho das Fotos de Conflito na Prancha (P, M, G, XG) */}
+                          {countToShow > 0 && (
+                            <div className="flex items-center gap-1 bg-slate-100 dark:bg-[#041A24] p-1 rounded-lg border border-slate-200 dark:border-[#0B384D]">
+                              <span className="text-[10px] font-bold text-slate-500 dark:text-slate-400 px-1 uppercase tracking-wider shrink-0 flex items-center gap-1">
+                                <SlidersHorizontal className="h-3 w-3 text-[#00A3C4]" /> Tam:
+                              </span>
+                              <div className="flex items-center gap-0.5">
+                                {(['P', 'M', 'G', 'XG'] as ImageSizePreset[]).map((sizeKey) => {
+                                  const isSelected = currentSize === sizeKey;
+                                  return (
+                                    <Button
+                                      key={`size-btn-${apontamento.id}-${sizeKey}`}
+                                      type="button"
+                                      variant={isSelected ? 'wcc' : 'ghost'}
+                                      size="sm"
+                                      onClick={() => handleSetImageSize(apontamento.id, sizeKey)}
+                                      title={`Tamanho Conflito: ${IMAGE_SIZE_OPTIONS.find(o => o.value === sizeKey)?.label} (${IMAGE_SIZE_OPTIONS.find(o => o.value === sizeKey)?.desc})`}
+                                      className="h-6 text-[10px] px-1.5 py-0 font-extrabold min-w-[20px]"
+                                    >
+                                      {sizeKey}
+                                    </Button>
+                                  );
+                                })}
+                              </div>
+                            </div>
+                          )}
+
+                          {/* 2.1 Controle de Tamanho das Fotos de Solução na Prancha (P, M, G, XG) */}
+                          {listImagensSol.length > 0 && (
+                            <div className="flex items-center gap-1 bg-emerald-50/90 dark:bg-emerald-950/40 p-1 rounded-lg border border-emerald-300/80 dark:border-emerald-800/60">
+                              <span className="text-[10px] font-bold text-emerald-800 dark:text-emerald-300 px-1 uppercase tracking-wider shrink-0 flex items-center gap-0.5">
+                                <Lightbulb className="h-3 w-3 text-emerald-600" /> Solução:
+                              </span>
+                              <div className="flex items-center gap-0.5">
+                                {(['P', 'M', 'G', 'XG'] as SolucaoImageSizePreset[]).map((sizeKey) => {
+                                  const isSelected = currentSolucaoSize === sizeKey;
+                                  return (
+                                    <Button
+                                      key={`sol-size-btn-${apontamento.id}-${sizeKey}`}
+                                      type="button"
+                                      variant={isSelected ? 'emerald' : 'ghost'}
+                                      size="sm"
+                                      onClick={() => handleSetSolucaoImageSize(apontamento.id, sizeKey)}
+                                      title={`Tamanho Solução: ${SOLUCAO_IMAGE_SIZE_OPTIONS.find((o) => o.value === sizeKey)?.label} (${SOLUCAO_IMAGE_SIZE_OPTIONS.find((o) => o.value === sizeKey)?.desc})`}
+                                      className="h-6 text-[10px] px-1.5 py-0 font-extrabold min-w-[20px]"
+                                    >
+                                      {sizeKey}
+                                    </Button>
+                                  );
+                                })}
+                              </div>
+                            </div>
+                          )}
                         </div>
                       </div>
                     </div>
@@ -1205,7 +1326,7 @@ export default function RelatoriosPage() {
                         {/* 5. Guia / Diretriz de Solução Técnica com Galeria */}
                         <div className="bg-emerald-50/90 p-2 rounded-lg border border-emerald-300 space-y-1 shrink-0">
                           <div className="flex items-center justify-between border-b border-emerald-200 pb-0.5">
-                            <span className="text-[10.5px] font-bold text-[#047857] uppercase flex items-center gap-1 tracking-wider">
+                            <span className="text-[10px] font-bold text-[#047857] uppercase flex items-center gap-1 tracking-wider">
                               <Lightbulb className="h-3 w-3 text-[#10B981] shrink-0" /> Guia / Solução Proposta & Diretriz Técnica:
                             </span>
                             {listImagensSol.length > 0 && (
@@ -1215,46 +1336,90 @@ export default function RelatoriosPage() {
                             )}
                           </div>
 
-                          <div className={listImagensSol.length > 0 ? "grid grid-cols-12 gap-2.5 items-start" : ""}>
-                            <div className={listImagensSol.length > 0 ? "col-span-7" : ""}>
-                              <p className="text-[11.5px] text-emerald-950 leading-relaxed font-normal whitespace-pre-wrap break-words">
-                                {apontamento.solucao || 'Aguardando definição técnica de solução pelos projetistas envolvidos.'}
-                              </p>
-                            </div>
+                          {/* Texto da Solução em largura completa */}
+                          <p className="text-[11.5px] text-emerald-950 leading-relaxed font-normal whitespace-pre-wrap break-words">
+                            {apontamento.solucao || 'Aguardando definição técnica de solução pelos projetistas envolvidos.'}
+                          </p>
 
-                            {listImagensSol.length > 0 && (
-                              <div className="col-span-5">
-                                {listImagensSol.length === 1 ? (
-                                  <div className="border-2 border-emerald-400/60 rounded-lg overflow-hidden bg-[#041A24] h-16 relative flex items-center justify-center p-0.5 shadow-sm">
-                                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                                    <img
-                                      src={listImagensSol[0]}
-                                      alt="Foto da Solução"
-                                      crossOrigin="anonymous"
-                                      className="w-full h-full object-contain mx-auto"
-                                    />
+                          {/* Galeria de Fotos da Solução posicionada em baixo (não ao lado para otimizar espaço) */}
+                          {listImagensSol.length > 0 && (
+                            <div className="w-full pt-0.5">
+                              {listImagensSol.length === 1 ? (
+                                <div className={`border-2 border-emerald-400/60 rounded-lg overflow-hidden bg-[#041A24] ${solucaoHeightClass} relative flex items-center justify-center p-0.5 shadow-sm w-full group`}>
+                                  <div className="absolute bottom-1 right-1 px-1.5 py-0.2 rounded bg-[#072B3B]/80 text-emerald-300 text-[8px] font-black font-mono print:opacity-75 z-10">
+                                    Foto Solução
                                   </div>
-                                ) : (
-                                  <div className="grid grid-cols-2 gap-1.5 h-16">
-                                    {listImagensSol.slice(0, 2).map((solUrl, solIdx) => (
-                                      <div
-                                        key={`pdf-sol-grid2-${solIdx}`}
-                                        className="border-2 border-emerald-400/60 rounded-lg overflow-hidden bg-[#041A24] relative flex items-center justify-center p-0.5 shadow-sm h-full"
-                                      >
-                                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                                        <img
-                                          src={solUrl}
-                                          alt={`Solução ${solIdx + 1}`}
-                                          crossOrigin="anonymous"
-                                          className="w-full h-full object-contain mx-auto"
-                                        />
+                                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                                  <img
+                                    src={listImagensSol[0]}
+                                    alt="Foto da Solução"
+                                    crossOrigin="anonymous"
+                                    className="w-full h-full object-contain mx-auto"
+                                  />
+                                </div>
+                              ) : listImagensSol.length === 2 ? (
+                                <div className={`grid grid-cols-2 gap-2 w-full ${solucaoHeightClass}`}>
+                                  {listImagensSol.map((solUrl, solIdx) => (
+                                    <div
+                                      key={`pdf-sol-grid2-${solIdx}`}
+                                      className="border-2 border-emerald-400/60 rounded-lg overflow-hidden bg-[#041A24] relative flex items-center justify-center p-0.5 shadow-sm h-full w-full group"
+                                    >
+                                      <div className="absolute bottom-1 right-1 px-1.5 py-0.2 rounded bg-[#072B3B]/80 text-emerald-300 text-[8px] font-black font-mono print:opacity-75 z-10">
+                                        Solução {solIdx + 1}
                                       </div>
-                                    ))}
-                                  </div>
-                                )}
-                              </div>
-                            )}
-                          </div>
+                                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                                      <img
+                                        src={solUrl}
+                                        alt={`Solução ${solIdx + 1}`}
+                                        crossOrigin="anonymous"
+                                        className="w-full h-full object-contain mx-auto"
+                                      />
+                                    </div>
+                                  ))}
+                                </div>
+                              ) : listImagensSol.length === 3 ? (
+                                <div className={`grid grid-cols-3 gap-2 w-full ${solucaoHeightClass}`}>
+                                  {listImagensSol.map((solUrl, solIdx) => (
+                                    <div
+                                      key={`pdf-sol-grid3-${solIdx}`}
+                                      className="border-2 border-emerald-400/60 rounded-lg overflow-hidden bg-[#041A24] relative flex items-center justify-center p-0.5 shadow-sm h-full w-full group"
+                                    >
+                                      <div className="absolute bottom-1 right-1 px-1.5 py-0.2 rounded bg-[#072B3B]/80 text-emerald-300 text-[8px] font-black font-mono print:opacity-75 z-10">
+                                        Solução {solIdx + 1}
+                                      </div>
+                                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                                      <img
+                                        src={solUrl}
+                                        alt={`Solução ${solIdx + 1}`}
+                                        crossOrigin="anonymous"
+                                        className="w-full h-full object-contain mx-auto"
+                                      />
+                                    </div>
+                                  ))}
+                                </div>
+                              ) : (
+                                <div className={`grid grid-cols-4 gap-1.5 w-full ${solucaoHeightClass}`}>
+                                  {listImagensSol.slice(0, 4).map((solUrl, solIdx) => (
+                                    <div
+                                      key={`pdf-sol-grid4-${solIdx}`}
+                                      className="border-2 border-emerald-400/60 rounded-lg overflow-hidden bg-[#041A24] relative flex items-center justify-center p-0.5 shadow-sm h-full w-full group"
+                                    >
+                                      <div className="absolute bottom-1 right-1 px-1.5 py-0.2 rounded bg-[#072B3B]/80 text-emerald-300 text-[8px] font-black font-mono print:opacity-75 z-10">
+                                        Solução {solIdx + 1}
+                                      </div>
+                                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                                      <img
+                                        src={solUrl}
+                                        alt={`Solução ${solIdx + 1}`}
+                                        crossOrigin="anonymous"
+                                        className="w-full h-full object-contain mx-auto"
+                                      />
+                                    </div>
+                                  ))}
+                                </div>
+                              )}
+                            </div>
+                          )}
                         </div>
                       </div>
 

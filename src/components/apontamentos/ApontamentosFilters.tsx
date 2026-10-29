@@ -18,8 +18,13 @@ interface ApontamentosFiltersProps {
   onStatusChange: (status: string[]) => void;
   selectedPrioridades: string[];
   onPrioridadesChange: (prioridades: string[]) => void;
-  selectedDisciplinas: string[];
-  onDisciplinasChange: (disciplinas: string[]) => void;
+  selectedDisciplinasOrigem?: string[];
+  onDisciplinasOrigemChange?: (disciplinas: string[]) => void;
+  selectedDisciplinasDestino?: string[];
+  onDisciplinasDestinoChange?: (disciplinas: string[]) => void;
+  // Retrocompatibilidade opcional
+  selectedDisciplinas?: string[];
+  onDisciplinasChange?: (disciplinas: string[]) => void;
   selectedTiposConflito: string[];
   onTiposConflitoChange: (tipos: string[]) => void;
   selectedProjetos: string[];
@@ -40,7 +45,11 @@ export function ApontamentosFilters({
   onStatusChange,
   selectedPrioridades,
   onPrioridadesChange,
-  selectedDisciplinas,
+  selectedDisciplinasOrigem = [],
+  onDisciplinasOrigemChange = () => {},
+  selectedDisciplinasDestino = [],
+  onDisciplinasDestinoChange = () => {},
+  selectedDisciplinas = [],
   onDisciplinasChange,
   selectedTiposConflito,
   onTiposConflitoChange,
@@ -58,6 +67,8 @@ export function ApontamentosFilters({
     Boolean(searchTerm) ||
     selectedStatus.length > 0 ||
     selectedPrioridades.length > 0 ||
+    selectedDisciplinasOrigem.length > 0 ||
+    selectedDisciplinasDestino.length > 0 ||
     selectedDisciplinas.length > 0 ||
     selectedTiposConflito.length > 0 ||
     selectedProjetos.length > 0 ||
@@ -134,7 +145,7 @@ export function ApontamentosFilters({
       </div>
 
       {/* Grid de Controles Multi-Select e Data */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-7 gap-2.5">
+      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 lg:grid-cols-4 xl:grid-cols-8 gap-2.5">
         {/* Campo de Busca Textual */}
         <div className="relative">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
@@ -188,13 +199,24 @@ export function ApontamentosFilters({
           variant="default"
         />
 
-        {/* Multi-Select de Disciplinas */}
+        {/* Multi-Select de Disciplina de Origem */}
         <MultiSelectFilter
-          label="Disciplina"
+          label="Disc. Origem"
           placeholder="Todas"
           options={disciplinaOptions}
-          selectedValues={selectedDisciplinas}
-          onChange={onDisciplinasChange}
+          selectedValues={selectedDisciplinasOrigem}
+          onChange={onDisciplinasOrigemChange}
+          variant="wcc"
+          searchable
+        />
+
+        {/* Multi-Select de Disciplina de Destino */}
+        <MultiSelectFilter
+          label="Disc. Destino"
+          placeholder="Todas"
+          options={disciplinaOptions}
+          selectedValues={selectedDisciplinasDestino}
+          onChange={onDisciplinasDestinoChange}
           variant="default"
           searchable
         />
@@ -263,10 +285,28 @@ export function ApontamentosFilters({
             </span>
           ))}
 
+          {selectedDisciplinasOrigem.map((disc) => (
+            <span key={`chip-disc-origem-${disc}`} className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-cyan-50 dark:bg-[#00A3C4]/15 text-[#008EA9] dark:text-[#00C4EB] text-[11px] font-bold border border-[#00A3C4]/30">
+              Origem: {disc}
+              <button type="button" onClick={() => onDisciplinasOrigemChange(selectedDisciplinasOrigem.filter((d) => d !== disc))} className="hover:text-rose-500">
+                <X className="h-3 w-3" />
+              </button>
+            </span>
+          ))}
+
+          {selectedDisciplinasDestino.map((disc) => (
+            <span key={`chip-disc-destino-${disc}`} className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-indigo-50 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-300 text-[11px] font-bold border border-indigo-300 dark:border-indigo-800">
+              Destino: {disc}
+              <button type="button" onClick={() => onDisciplinasDestinoChange(selectedDisciplinasDestino.filter((d) => d !== disc))} className="hover:text-rose-500">
+                <X className="h-3 w-3" />
+              </button>
+            </span>
+          ))}
+
           {selectedDisciplinas.map((disc) => (
             <span key={`chip-disc-${disc}`} className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-cyan-50 dark:bg-[#00A3C4]/15 text-[#008EA9] dark:text-[#00C4EB] text-[11px] font-bold border border-[#00A3C4]/30">
               Disc: {disc}
-              <button type="button" onClick={() => onDisciplinasChange(selectedDisciplinas.filter((d) => d !== disc))} className="hover:text-rose-500">
+              <button type="button" onClick={() => onDisciplinasChange && onDisciplinasChange(selectedDisciplinas.filter((d) => d !== disc))} className="hover:text-rose-500">
                 <X className="h-3 w-3" />
               </button>
             </span>
