@@ -3,8 +3,9 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { Plus, FolderKanban, Loader2, Sparkles, AlertCircle, Trash2, Calendar, CheckCircle2, XCircle, Search, X, Layers } from 'lucide-react';
 import { Projeto, NovoProjeto, SUGESTOES_PAVIMENTOS } from '@/types/apontamento';
-import { supabase, isSupabaseConfigured, MOCK_PROJETOS } from '@/lib/supabase/client';
-import { SupabaseStatusBanner } from '@/components/apontamentos/SupabaseStatusBanner';
+import { unwrap } from '@/lib/backend/action-result';
+import { listProjetosAction, createProjetoAction, updateProjetoAction, deleteProjetoAction } from '@/lib/actions/apontamentos';
+import { BackendStatusBanner } from '@/components/apontamentos/BackendStatusBanner';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -49,32 +50,17 @@ export default function ProjetosPage() {
     setPavimentos((prev) => prev.filter((p) => p !== nomePav));
   };
 
-  // Carregar Projetos do Supabase ou Mock
+  // Carregar Projetos do servidor
   const fetchProjetos = useCallback(async () => {
     setIsLoading(true);
-
-    if (isSupabaseConfigured() && supabase) {
-      try {
-        const { data, error } = await supabase
-          .from('projetos')
-          .select('*')
-          .order('created_at', { ascending: false });
-
-        if (error) {
-          console.error('Erro ao buscar projetos:', error);
-          setProjetos(MOCK_PROJETOS);
-        } else if (data) {
-          setProjetos(data as Projeto[]);
-        }
-      } catch (err) {
-        console.error('Erro ao conectar ao Supabase:', err);
-        setProjetos(MOCK_PROJETOS);
-      }
-    } else {
-      setProjetos(MOCK_PROJETOS);
+    try {
+      setProjetos(unwrap(await listProjetosAction({ orderBy: 'recentes' })));
+    } catch (err) {
+      console.error('Erro ao buscar projetos:', err);
+      setProjetos([]);
+    } finally {
+      setIsLoading(false);
     }
-
-    setIsLoading(false);
   }, []);
 
   useEffect(() => {
@@ -100,42 +86,8 @@ export default function ProjetosPage() {
         pavimentos: pavimentos.length > 0 ? pavimentos : null,
       };
 
-      if (isSupabaseConfigured() && supabase) {
-        let result = await supabase
-          .from('projetos')
-          .insert([novoData])
-          .select();
-
-        if (
-          result.error &&
-          (result.error.message.includes('column') ||
-            result.error.message.includes('schema cache') ||
-            result.error.code === 'PGRST204' ||
-            result.error.code === '42703')
-        ) {
-          const { pavimentos: _, ...fallbackData } = novoData;
-          result = await supabase
-            .from('projetos')
-            .insert([fallbackData])
-            .select();
-        }
-
-        if (result.error) throw new Error(result.error.message);
-        if (result.data && result.data[0]) {
-          const createdProj = {
-            ...result.data[0],
-            pavimentos: result.data[0].pavimentos ?? novoData.pavimentos,
-          } as Projeto;
-          setProjetos((prev) => [createdProj, ...prev]);
-        }
-      } else {
-        const novoItem: Projeto = {
-          ...novoData,
-          id: `proj-${Date.now()}`,
-          created_at: new Date().toISOString(),
-        };
-        setProjetos((prev) => [novoItem, ...prev]);
-      }
+      const { projeto } = unwrap(await createProjetoAction(novoData));
+      setProjetos((prev) => [projeto, ...prev]);
 
       // Reset
       setNome('');
@@ -159,16 +111,10 @@ export default function ProjetosPage() {
       prev.map((p) => (p.id === projeto.id ? { ...p, status: novoStatus } : p))
     );
 
-    if (isSupabaseConfigured() && supabase) {
-      const { error } = await supabase
-        .from('projetos')
-        .update({ status: novoStatus })
-        .eq('id', projeto.id);
-
-      if (error) {
-        console.error('Erro ao atualizar status do projeto:', error);
-        fetchProjetos();
-      }
+    const result = await updateProjetoAction(projeto.id, { status: novoStatus });
+    if (!result.ok) {
+      console.error('Erro ao atualizar status do projeto:', result.error);
+      fetchProjetos();
     }
   };
 
@@ -180,12 +126,10 @@ export default function ProjetosPage() {
 
     setProjetos((prev) => prev.filter((p) => p.id !== id));
 
-    if (isSupabaseConfigured() && supabase) {
-      const { error } = await supabase.from('projetos').delete().eq('id', id);
-      if (error) {
-        console.error('Erro ao excluir projeto:', error);
-        fetchProjetos();
-      }
+    const result = await deleteProjetoAction(id);
+    if (!result.ok) {
+      console.error('Erro ao excluir projeto:', result.error);
+      fetchProjetos();
     }
   };
 
@@ -196,13 +140,13 @@ export default function ProjetosPage() {
   );
 
   return (
-    <main className="min-h-screen bg-slate-50 dark:bg-brand-bg text-brand dark:text-slate-100 py-8 px-4 sm:px-6 lg:px-8">
+    <main className="min-h-screen bg-neutral-50 dark:bg-brand-bg text-brand dark:text-neutral-100 py-8 px-4 sm:px-6 lg:px-8">
       <div className="max-w-7xl mx-auto space-y-8">
-        {/* Banner de status Supabase */}
-        <SupabaseStatusBanner />
+        {/* Banner de status do banco de dados */}
+        <BackendStatusBanner />
 
         {/* Top Header */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-200/80 dark:border-brand-surface">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-neutral-200/80 dark:border-brand-surface">
           <div>
             <div className="flex items-center gap-2 text-brand-accent dark:text-brand-accent-light font-bold text-xs uppercase tracking-wider">
               <FolderKanban className="h-4 w-4" /> {brand.name} • Gestão de Empreendimentos
@@ -210,7 +154,7 @@ export default function ProjetosPage() {
             <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-brand dark:text-white mt-1">
               Projetos & Empreendimentos
             </h1>
-            <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">
+            <p className="text-sm text-neutral-500 dark:text-neutral-400 mt-1">
               Cadastre e gerencie os empreendimentos vinculados aos apontamentos e relatórios BIM.
             </p>
           </div>
@@ -226,9 +170,9 @@ export default function ProjetosPage() {
         </div>
 
         {/* Busca por Projeto */}
-        <div className="flex items-center justify-between bg-white dark:bg-brand border border-slate-200/80 dark:border-brand-surface p-4 rounded-xl shadow-2xs">
+        <div className="flex items-center justify-between bg-white dark:bg-brand border border-neutral-200/80 dark:border-brand-surface p-4 rounded-xl shadow-2xs">
           <div className="relative w-full max-w-md">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-neutral-400" />
             <Input
               placeholder="Buscar por nome ou descrição do projeto..."
               value={searchTerm}
@@ -236,7 +180,7 @@ export default function ProjetosPage() {
               className="pl-9 text-xs sm:text-sm h-10 rounded-xl"
             />
           </div>
-          <span className="text-xs text-slate-500 dark:text-slate-400 hidden sm:inline font-bold">
+          <span className="text-xs text-neutral-500 dark:text-neutral-400 hidden sm:inline font-bold">
             Total: {filteredProjetos.length} projeto(s)
           </span>
         </div>
@@ -245,7 +189,7 @@ export default function ProjetosPage() {
         {isLoading ? (
           <div className="flex flex-col items-center justify-center py-20 gap-3">
             <Loader2 className="h-8 w-8 animate-spin text-brand-accent" />
-            <p className="text-xs text-slate-500 font-medium">Carregando projetos do Supabase...</p>
+            <p className="text-xs text-neutral-500 font-medium">Carregando projetos...</p>
           </div>
         ) : filteredProjetos.length > 0 ? (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -260,7 +204,7 @@ export default function ProjetosPage() {
                       >
                         {projeto.status === 'Ativo' ? 'Ativo' : 'Inativo'}
                       </Badge>
-                      <div className="flex items-center gap-1 text-[11px] text-slate-400">
+                      <div className="flex items-center gap-1 text-[11px] text-neutral-400">
                         <Calendar className="h-3.5 w-3.5" />
                         {formatDate(projeto.created_at)}
                       </div>
@@ -268,19 +212,19 @@ export default function ProjetosPage() {
                     <CardTitle className="text-lg font-bold leading-snug text-brand dark:text-white">{projeto.nome}</CardTitle>
                   </CardHeader>
                   <CardContent className="space-y-3">
-                    <p className="text-xs text-slate-600 dark:text-slate-300 line-clamp-3 leading-relaxed">
+                    <p className="text-xs text-neutral-600 dark:text-neutral-300 line-clamp-3 leading-relaxed">
                       {projeto.descricao || 'Sem descrição cadastrada.'}
                     </p>
 
                     {/* Exibição dos Pavimentos / Níveis Configurados */}
                     {projeto.pavimentos && projeto.pavimentos.length > 0 && (
-                      <div className="pt-2 border-t border-slate-100 dark:border-brand-surface/60 space-y-1.5">
-                        <span className="text-[10px] font-bold text-slate-400 dark:text-slate-400 uppercase tracking-wider flex items-center gap-1">
+                      <div className="pt-2 border-t border-neutral-100 dark:border-brand-surface/60 space-y-1.5">
+                        <span className="text-[10px] font-bold text-neutral-400 dark:text-neutral-400 uppercase tracking-wider flex items-center gap-1">
                           <Layers className="h-3 w-3 text-brand-accent" /> Pavimentos / Níveis ({projeto.pavimentos.length})
                         </span>
                         <div className="flex flex-wrap gap-1 max-h-16 overflow-y-auto">
                           {projeto.pavimentos.map((pav) => (
-                            <span key={pav} className="px-2 py-0.5 rounded bg-slate-100 dark:bg-brand-surface text-brand dark:text-slate-200 text-[10px] font-semibold border border-slate-200 dark:border-slate-700">
+                            <span key={pav} className="px-2 py-0.5 rounded bg-neutral-100 dark:bg-brand-surface text-brand dark:text-neutral-200 text-[10px] font-semibold border border-neutral-200 dark:border-neutral-700">
                               {pav}
                             </span>
                           ))}
@@ -290,12 +234,12 @@ export default function ProjetosPage() {
                   </CardContent>
                 </div>
 
-                <div className="px-6 pb-4 pt-2 border-t border-slate-100 dark:border-brand-surface flex items-center justify-between text-xs">
+                <div className="px-6 pb-4 pt-2 border-t border-neutral-100 dark:border-brand-surface flex items-center justify-between text-xs">
                   <Button
                     variant="ghost"
                     size="sm"
                     onClick={() => handleToggleStatus(projeto)}
-                    className="text-xs gap-1.5 hover:bg-slate-100 dark:hover:bg-brand-surface"
+                    className="text-xs gap-1.5 hover:bg-neutral-100 dark:hover:bg-brand-surface"
                   >
                     {projeto.status === 'Ativo' ? (
                       <>
@@ -313,7 +257,7 @@ export default function ProjetosPage() {
                     size="icon"
                     onClick={() => handleDeleteProjeto(projeto.id, projeto.nome)}
                     title="Excluir Projeto"
-                    className="h-8 w-8 text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40"
+                    className="h-8 w-8 text-neutral-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40"
                   >
                     <Trash2 className="h-4 w-4" />
                   </Button>
@@ -322,13 +266,13 @@ export default function ProjetosPage() {
             ))}
           </div>
         ) : (
-          <div className="rounded-2xl border border-dashed border-slate-300 dark:border-brand-surface bg-white/50 dark:bg-brand/50 p-12 text-center flex flex-col items-center justify-center gap-4">
-            <div className="p-4 rounded-full bg-cyan-50 dark:bg-brand-accent/20 text-brand-accent">
+          <div className="rounded-2xl border border-dashed border-neutral-300 dark:border-brand-surface bg-white/50 dark:bg-brand/50 p-12 text-center flex flex-col items-center justify-center gap-4">
+            <div className="p-4 rounded-full bg-neutral-50 dark:bg-brand-accent/20 text-brand-accent">
               <Sparkles className="h-8 w-8" />
             </div>
             <div>
               <h3 className="text-lg font-bold text-brand dark:text-white">Nenhum projeto cadastrado</h3>
-              <p className="text-xs text-slate-500 dark:text-slate-400 max-w-sm mt-1">
+              <p className="text-xs text-neutral-500 dark:text-neutral-400 max-w-sm mt-1">
                 Cadastre o primeiro empreendimento para associar aos apontamentos.
               </p>
             </div>
@@ -347,7 +291,7 @@ export default function ProjetosPage() {
               <Sparkles className="h-4 w-4" /> {brand.shortName} • Novo Empreendimento
             </div>
             <DialogTitle className="text-xl font-black text-brand dark:text-white">Cadastrar Projeto</DialogTitle>
-            <DialogDescription className="text-slate-500 dark:text-slate-400 text-xs">
+            <DialogDescription className="text-neutral-500 dark:text-neutral-400 text-xs">
               Adicione um novo projeto e configure seus pavimentos para uso nos apontamentos e relatórios.
             </DialogDescription>
           </DialogHeader>
@@ -385,12 +329,12 @@ export default function ProjetosPage() {
             </div>
 
             {/* Gerenciamento de Pavimentos / Níveis */}
-            <div className="space-y-2 pt-1 border-t border-slate-100 dark:border-brand-surface">
-              <Label className="flex items-center justify-between text-xs font-bold text-brand dark:text-slate-200">
+            <div className="space-y-2 pt-1 border-t border-neutral-100 dark:border-brand-surface">
+              <Label className="flex items-center justify-between text-xs font-bold text-brand dark:text-neutral-200">
                 <span className="flex items-center gap-1.5">
                   <Layers className="h-3.5 w-3.5 text-brand-accent" /> Pavimentos / Níveis do Projeto
                 </span>
-                <span className="text-[10px] text-slate-400 font-normal">({pavimentos.length} configurados)</span>
+                <span className="text-[10px] text-neutral-400 font-normal">({pavimentos.length} configurados)</span>
               </Label>
 
               {/* Input para adicionar pavimento customizado */}
@@ -420,13 +364,13 @@ export default function ProjetosPage() {
 
               {/* Sugestões Rápidas */}
               <div className="flex flex-wrap items-center gap-1 pt-1">
-                <span className="text-[10px] text-slate-400 font-bold mr-1">Sugestões rápidas:</span>
+                <span className="text-[10px] text-neutral-400 font-bold mr-1">Sugestões rápidas:</span>
                 {SUGESTOES_PAVIMENTOS.slice(0, 8).map((sug) => (
                   <button
                     key={sug}
                     type="button"
                     onClick={() => addPavimento(sug)}
-                    className="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-brand-surface text-slate-700 dark:text-slate-300 text-[10px] font-semibold hover:bg-brand-accent/15 hover:text-brand-accent-hover transition-colors border border-slate-200 dark:border-slate-700"
+                    className="px-1.5 py-0.5 rounded bg-neutral-100 dark:bg-brand-surface text-neutral-700 dark:text-neutral-300 text-[10px] font-semibold hover:bg-brand-accent/15 hover:text-brand-accent-hover transition-colors border border-neutral-200 dark:border-neutral-700"
                   >
                     + {sug}
                   </button>
@@ -435,7 +379,7 @@ export default function ProjetosPage() {
 
               {/* Tags dos Pavimentos Adicionados */}
               {pavimentos.length > 0 && (
-                <div className="flex flex-wrap gap-1.5 pt-1.5 p-2.5 bg-slate-50 dark:bg-brand-bg rounded-xl border border-slate-200 dark:border-brand-surface max-h-28 overflow-y-auto">
+                <div className="flex flex-wrap gap-1.5 pt-1.5 p-2.5 bg-neutral-50 dark:bg-brand-bg rounded-xl border border-neutral-200 dark:border-brand-surface max-h-28 overflow-y-auto">
                   {pavimentos.map((p) => (
                     <span
                       key={p}

@@ -15,7 +15,7 @@ export function ThemeToggle() {
 
   if (!mounted) {
     return (
-      <div className="h-9 w-9 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-slate-900 animate-pulse" />
+      <div className="h-9 w-9 rounded-lg border border-neutral-200 dark:border-neutral-800 bg-neutral-100 dark:bg-neutral-900 animate-pulse" />
     );
   }
 
@@ -31,7 +31,7 @@ export function ThemeToggle() {
       size="icon"
       onClick={toggleTheme}
       title={`Alternar para tema ${isDark ? "Claro" : "Escuro"}`}
-      className="h-9 w-9 rounded-lg border border-slate-200/80 dark:border-brand-surface bg-white dark:bg-brand hover:bg-slate-100 dark:hover:bg-brand-surface text-brand dark:text-slate-200 transition-all duration-200 shadow-2xs"
+      className="h-9 w-9 rounded-lg border border-neutral-200/80 dark:border-brand-surface bg-white dark:bg-brand hover:bg-neutral-100 dark:hover:bg-brand-surface text-brand dark:text-neutral-200 transition-all duration-200 shadow-2xs"
     >
       {isDark ? (
         <Sun className="h-4 w-4 text-amber-400 transition-transform hover:rotate-45" />

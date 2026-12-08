@@ -182,16 +182,16 @@ export function MedicoesTable({
   return (
     <div className="space-y-4">
       {/* Barra de Filtros e Busca */}
-      <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-3 p-3.5 sm:p-4 rounded-2xl bg-white dark:bg-brand border border-slate-200 dark:border-brand-surface shadow-sm">
+      <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-3 p-3.5 sm:p-4 rounded-2xl bg-white dark:bg-brand border border-neutral-200 dark:border-brand-surface shadow-sm">
         <div className="flex flex-1 flex-wrap items-center gap-2.5">
           {/* Busca por texto */}
           <div className="relative w-full sm:w-64 md:w-72">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-neutral-400" />
             <Input
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Buscar ID, etapa, empresa, NF..."
-              className="pl-9 text-xs h-9 rounded-xl bg-slate-50 dark:bg-brand-surface border-slate-200 dark:border-brand-surface"
+              className="pl-9 text-xs h-9 rounded-xl bg-neutral-50 dark:bg-brand-surface border-neutral-200 dark:border-brand-surface"
             />
           </div>
 
@@ -199,7 +199,7 @@ export function MedicoesTable({
           <select
             value={filtroObra}
             onChange={(e) => setFiltroObra(e.target.value)}
-            className="text-xs font-semibold px-3 py-2 rounded-xl bg-slate-50 dark:bg-brand-surface border border-slate-200 dark:border-brand-surface text-slate-800 dark:text-slate-100 h-9 min-w-[140px] max-w-[200px] focus:outline-none focus:ring-2 focus:ring-brand-accent truncate"
+            className="text-xs font-semibold px-3 py-2 rounded-xl bg-neutral-50 dark:bg-brand-surface border border-neutral-200 dark:border-brand-surface text-neutral-800 dark:text-neutral-100 h-9 min-w-[140px] max-w-[200px] focus:outline-none focus:ring-2 focus:ring-brand-accent truncate"
           >
             <option value="">🏢 Obras</option>
             {obras.map((o) => (
@@ -213,7 +213,7 @@ export function MedicoesTable({
           <select
             value={filtroFornecedorAtivo}
             onChange={(e) => handleSetFiltroFornecedor(e.target.value)}
-            className="text-xs font-semibold px-3 py-2 rounded-xl bg-slate-50 dark:bg-brand-surface border border-slate-200 dark:border-brand-surface text-slate-800 dark:text-slate-100 h-9 min-w-[140px] max-w-[200px] focus:outline-none focus:ring-2 focus:ring-brand-accent truncate"
+            className="text-xs font-semibold px-3 py-2 rounded-xl bg-neutral-50 dark:bg-brand-surface border border-neutral-200 dark:border-brand-surface text-neutral-800 dark:text-neutral-100 h-9 min-w-[140px] max-w-[200px] focus:outline-none focus:ring-2 focus:ring-brand-accent truncate"
           >
             <option value="">🤝 Fornecedores</option>
             {fornecedoresOpcoes.map((f) => (
@@ -227,7 +227,7 @@ export function MedicoesTable({
           <select
             value={filtroStatus}
             onChange={(e) => setFiltroStatus(e.target.value)}
-            className="text-xs font-semibold px-3 py-2 rounded-xl bg-slate-50 dark:bg-brand-surface border border-slate-200 dark:border-brand-surface text-slate-800 dark:text-slate-100 h-9 min-w-[130px] max-w-[170px] focus:outline-none focus:ring-2 focus:ring-brand-accent truncate"
+            className="text-xs font-semibold px-3 py-2 rounded-xl bg-neutral-50 dark:bg-brand-surface border border-neutral-200 dark:border-brand-surface text-neutral-800 dark:text-neutral-100 h-9 min-w-[130px] max-w-[170px] focus:outline-none focus:ring-2 focus:ring-brand-accent truncate"
           >
             <option value="">📋 Status</option>
             {STATUS_MEDICAO_OPCOES.map((st) => (
@@ -242,7 +242,7 @@ export function MedicoesTable({
             <select
               value={filtroMes}
               onChange={(e) => setFiltroMes(e.target.value)}
-              className="text-xs font-semibold px-3 py-2 rounded-xl bg-slate-50 dark:bg-brand-surface border border-slate-200 dark:border-brand-surface text-slate-800 dark:text-slate-100 h-9 min-w-[120px] max-w-[150px] focus:outline-none focus:ring-2 focus:ring-brand-accent truncate"
+              className="text-xs font-semibold px-3 py-2 rounded-xl bg-neutral-50 dark:bg-brand-surface border border-neutral-200 dark:border-brand-surface text-neutral-800 dark:text-neutral-100 h-9 min-w-[120px] max-w-[150px] focus:outline-none focus:ring-2 focus:ring-brand-accent truncate"
             >
               <option value="">📅 Meses</option>
               {mesesUnicos.map((m) => (
@@ -292,7 +292,7 @@ export function MedicoesTable({
 
         {/* Toggle de Visualização & Botão Nova Medição */}
         <div className="flex items-center gap-2 self-end xl:self-center shrink-0">
-          <div className="flex items-center rounded-xl bg-slate-100 dark:bg-brand-surface p-0.5 border border-slate-200 dark:border-brand-surface h-9">
+          <div className="flex items-center rounded-xl bg-neutral-100 dark:bg-brand-surface p-0.5 border border-neutral-200 dark:border-brand-surface h-9">
             <button
               type="button"
               onClick={() => setViewMode('table')}
@@ -300,7 +300,7 @@ export function MedicoesTable({
               className={`p-1.5 rounded-lg transition-all ${
                 viewMode === 'table'
                   ? 'bg-white dark:bg-brand text-brand-accent shadow-2xs'
-                  : 'text-slate-400 hover:text-slate-700 dark:hover:text-white'
+                  : 'text-neutral-400 hover:text-neutral-700 dark:hover:text-white'
               }`}
             >
               <List className="h-4 w-4" />
@@ -312,7 +312,7 @@ export function MedicoesTable({
               className={`p-1.5 rounded-lg transition-all ${
                 viewMode === 'cards'
                   ? 'bg-white dark:bg-brand text-brand-accent shadow-2xs'
-                  : 'text-slate-400 hover:text-slate-700 dark:hover:text-white'
+                  : 'text-neutral-400 hover:text-neutral-700 dark:hover:text-white'
               }`}
             >
               <LayoutGrid className="h-4 w-4" />
@@ -331,14 +331,14 @@ export function MedicoesTable({
 
       {/* CASO LISTA VAZIA */}
       {medicoesFiltradas.length === 0 ? (
-        <div className="p-8 sm:p-12 text-center rounded-2xl border border-dashed border-slate-200 dark:border-brand-surface bg-white dark:bg-brand space-y-3">
+        <div className="p-8 sm:p-12 text-center rounded-2xl border border-dashed border-neutral-200 dark:border-brand-surface bg-white dark:bg-brand space-y-3">
           <div className="p-3 rounded-2xl bg-brand-accent/15 text-brand-accent dark:text-brand-accent-light w-fit mx-auto">
             <FileCheck className="h-6 w-6" />
           </div>
-          <h4 className="font-extrabold text-slate-800 dark:text-white text-base">
+          <h4 className="font-extrabold text-neutral-800 dark:text-white text-base">
             Nenhuma medição encontrada
           </h4>
-          <p className="text-xs text-slate-500 dark:text-slate-400 max-w-md mx-auto">
+          <p className="text-xs text-neutral-500 dark:text-neutral-400 max-w-md mx-auto">
             {medicoes.length === 0
               ? 'A base de medições está limpa para novos lançamentos. Clique abaixo para registrar a primeira medição ou etapa de contrato.'
               : 'Nenhuma medição coincide com os filtros selecionados.'}
@@ -356,9 +356,9 @@ export function MedicoesTable({
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
           {medicoesFiltradas.map((m) => {
             const statusColor = STATUS_MEDICAO_COLORS[m.status] || {
-              bg: 'bg-slate-100',
-              text: 'text-slate-600',
-              border: 'border-slate-300',
+              bg: 'bg-neutral-100',
+              text: 'text-neutral-600',
+              border: 'border-neutral-300',
             };
             const stObraMed = getObraStatus(m.obra, obras);
             const isAtraso = isMedicaoEmAtraso(m, undefined, obras);
@@ -368,17 +368,17 @@ export function MedicoesTable({
               <div
                 key={m.id}
                 className={`p-4 rounded-2xl border bg-white dark:bg-brand shadow-sm flex flex-col justify-between transition-all hover:border-brand-accent/40 ${
-                  isAtraso ? 'border-amber-400/50 bg-amber-50/15 dark:bg-amber-950/10' : 'border-slate-200 dark:border-brand-surface'
+                  isAtraso ? 'border-amber-400/50 bg-amber-50/15 dark:bg-amber-950/10' : 'border-neutral-200 dark:border-brand-surface'
                 }`}
               >
                 <div className="space-y-3">
                   {/* Top badges */}
                   <div className="flex items-center justify-between gap-2">
                     <div className="flex items-center gap-1.5">
-                      <span className="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-brand-surface text-brand dark:text-white font-mono text-[10px] font-bold">
+                      <span className="px-2 py-0.5 rounded-md bg-neutral-100 dark:bg-brand-surface text-brand dark:text-white font-mono text-[10px] font-bold">
                         {m.id}
                       </span>
-                      <span className="text-[10px] font-mono text-slate-500">
+                      <span className="text-[10px] font-mono text-neutral-500">
                         {m.contrato_id}
                       </span>
                     </div>
@@ -405,19 +405,19 @@ export function MedicoesTable({
 
                   {/* Nome da Empresa e Etapa */}
                   <div>
-                    <h4 className="font-extrabold text-slate-900 dark:text-white text-sm sm:text-base leading-snug break-words">
+                    <h4 className="font-extrabold text-neutral-900 dark:text-white text-sm sm:text-base leading-snug break-words">
                       {m.empresa}
                     </h4>
-                    <p className="text-xs font-medium text-slate-700 dark:text-slate-300 mt-1 break-words leading-tight">
+                    <p className="text-xs font-medium text-neutral-700 dark:text-neutral-300 mt-1 break-words leading-tight">
                       {m.etapa}
                     </p>
                   </div>
 
                   {/* Valores & % */}
-                  <div className="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 dark:bg-brand-surface/40">
+                  <div className="flex items-center justify-between p-2.5 rounded-xl bg-neutral-50 dark:bg-brand-surface/40">
                     <div>
-                      <span className="text-[10px] font-bold uppercase text-slate-400 block">Valor da Medição</span>
-                      <span className="text-sm font-extrabold text-slate-900 dark:text-white font-mono block mt-0.5">
+                      <span className="text-[10px] font-bold uppercase text-neutral-400 block">Valor da Medição</span>
+                      <span className="text-sm font-extrabold text-neutral-900 dark:text-white font-mono block mt-0.5">
                         {formatCurrency(m.valor_medicao)}
                       </span>
                     </div>
@@ -428,9 +428,9 @@ export function MedicoesTable({
                         : (c && c.valor_contrato > 0 ? (m.valor_medicao / c.valor_contrato) : 0);
                       return (
                         <div className="text-right">
-                          <span className="text-[10px] font-bold uppercase text-slate-400 block">% Marco</span>
+                          <span className="text-[10px] font-bold uppercase text-neutral-400 block">% Marco</span>
                           <span
-                            className="text-xs font-bold text-slate-700 dark:text-slate-300 font-mono block mt-0.5 cursor-help"
+                            className="text-xs font-bold text-neutral-700 dark:text-neutral-300 font-mono block mt-0.5 cursor-help"
                             title={
                               c
                                 ? `Contrato Vigente: ${formatCurrency(c.valor_contrato)}${
@@ -449,9 +449,9 @@ export function MedicoesTable({
                   </div>
 
                   {/* Datas e NF */}
-                  <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 text-[11px] text-slate-500 dark:text-slate-400">
+                  <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 text-[11px] text-neutral-500 dark:text-neutral-400">
                     <div>
-                      <span className="block text-[10px] text-slate-400">Previsão:</span>
+                      <span className="block text-[10px] text-neutral-400">Previsão:</span>
                       <span className={isAtraso ? 'text-amber-600 dark:text-amber-400 font-bold' : 'font-medium'}>
                         {formatDateBR(m.data_prevista)}
                       </span>
@@ -472,22 +472,22 @@ export function MedicoesTable({
                       )}
                     </div>
                     <div>
-                      <span className="block text-[10px] text-slate-400">Medição / NF:</span>
-                      <span className="font-medium text-slate-700 dark:text-slate-300">
+                      <span className="block text-[10px] text-neutral-400">Medição / NF:</span>
+                      <span className="font-medium text-neutral-700 dark:text-neutral-300">
                         {m.data_medicao ? formatDateBR(m.data_medicao) : '-'} {m.nf ? `(NF: ${m.nf})` : ''}
                       </span>
                     </div>
                     <div>
-                      <span className="block text-[10px] text-slate-400">Data Pagamento:</span>
+                      <span className="block text-[10px] text-neutral-400">Data Pagamento:</span>
                       <span
                         className={`font-medium ${
                           m.data_pagamento
                             ? m.status === 'Pago'
                               ? 'text-emerald-600 dark:text-emerald-400 font-bold'
                               : m.status === 'A Pagar'
-                              ? 'text-indigo-600 dark:text-indigo-400 font-bold'
-                              : 'text-slate-700 dark:text-slate-300'
-                            : 'text-slate-400 dark:text-slate-500'
+                              ? 'text-neutral-600 dark:text-neutral-400 font-bold'
+                              : 'text-neutral-700 dark:text-neutral-300'
+                            : 'text-neutral-400 dark:text-neutral-500'
                         }`}
                       >
                         {m.data_pagamento ? formatDateBR(m.data_pagamento) : '-'}
@@ -497,14 +497,14 @@ export function MedicoesTable({
                 </div>
 
                 {/* Ações do Card */}
-                <div className="pt-3 mt-3 border-t border-slate-100 dark:border-brand-surface flex items-center justify-between gap-1">
+                <div className="pt-3 mt-3 border-t border-neutral-100 dark:border-brand-surface flex items-center justify-between gap-1">
                   <div className="flex items-center gap-1">
                     {m.status === 'A Medir' && (
                       <Button
                         size="sm"
                         variant="ghost"
                         onClick={() => onMudarStatusMedicao(m.id, 'Medido')}
-                        className="h-7 text-xs font-bold text-cyan-600 px-2 rounded-lg gap-1"
+                        className="h-7 text-xs font-bold text-neutral-600 px-2 rounded-lg gap-1"
                       >
                         <Check className="h-3.5 w-3.5" /> Medir
                       </Button>
@@ -520,7 +520,7 @@ export function MedicoesTable({
                         }}
                         className={`h-7 text-xs font-bold px-2 rounded-lg gap-1 ${
                           m.status === 'A Pagar'
-                            ? 'text-indigo-600 dark:text-indigo-400 bg-indigo-50/60 dark:bg-indigo-950/20'
+                            ? 'text-neutral-600 dark:text-neutral-400 bg-neutral-50/60 dark:bg-neutral-950/20'
                             : 'text-emerald-600'
                         }`}
                       >
@@ -533,14 +533,14 @@ export function MedicoesTable({
                     <button
                       onClick={() => onEditarMedicao(m)}
                       title="Editar Medição"
-                      className="p-1.5 rounded-lg text-slate-400 hover:text-brand-accent hover:bg-slate-100 dark:hover:bg-brand-surface transition-colors"
+                      className="p-1.5 rounded-lg text-neutral-400 hover:text-brand-accent hover:bg-neutral-100 dark:hover:bg-brand-surface transition-colors"
                     >
                       <Edit2 className="h-3.5 w-3.5" />
                     </button>
                     <button
                       onClick={() => onExcluirMedicao(m.id)}
                       title="Excluir Medição"
-                      className="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/30 transition-colors"
+                      className="p-1.5 rounded-lg text-neutral-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/30 transition-colors"
                     >
                       <Trash2 className="h-3.5 w-3.5" />
                     </button>
@@ -552,10 +552,10 @@ export function MedicoesTable({
         </div>
       ) : (
         /* VISUALIZAÇÃO EM TABELA RESPONSIVA */
-        <div className="rounded-2xl border border-slate-200 dark:border-brand-surface bg-white dark:bg-brand overflow-hidden shadow-sm">
+        <div className="rounded-2xl border border-neutral-200 dark:border-brand-surface bg-white dark:bg-brand overflow-hidden shadow-sm">
           <div className="overflow-x-auto">
             <table className="w-full text-xs text-left">
-              <thead className="bg-slate-50 dark:bg-brand-surface text-slate-600 dark:text-slate-300 font-bold uppercase tracking-wider text-[11px] border-b border-slate-200 dark:border-brand-surface">
+              <thead className="bg-neutral-50 dark:bg-brand-surface text-neutral-600 dark:text-neutral-300 font-bold uppercase tracking-wider text-[11px] border-b border-neutral-200 dark:border-brand-surface">
                 <tr>
                   <th className="py-3 px-3">ID</th>
                   <th className="py-3 px-3">Contrato</th>
@@ -573,12 +573,12 @@ export function MedicoesTable({
                   <th className="py-3 px-3 text-center">Ações</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100 dark:divide-brand-surface/60 text-slate-700 dark:text-slate-200">
+              <tbody className="divide-y divide-neutral-100 dark:divide-brand-surface/60 text-neutral-700 dark:text-neutral-200">
                 {medicoesFiltradas.map((m) => {
                   const statusColor = STATUS_MEDICAO_COLORS[m.status] || {
-                    bg: 'bg-slate-100',
-                    text: 'text-slate-600',
-                    border: 'border-slate-300',
+                    bg: 'bg-neutral-100',
+                    text: 'text-neutral-600',
+                    border: 'border-neutral-300',
                   };
                   const stObraMed = getObraStatus(m.obra, obras);
                   const isAtraso = isMedicaoEmAtraso(m, undefined, obras);
@@ -587,21 +587,21 @@ export function MedicoesTable({
                   return (
                     <tr
                       key={m.id}
-                      className={`hover:bg-slate-50 dark:hover:bg-brand-surface/30 transition-colors ${
+                      className={`hover:bg-neutral-50 dark:hover:bg-brand-surface/30 transition-colors ${
                         isAtraso ? 'bg-amber-500/5' : ''
                       }`}
                     >
                       <td className="py-2.5 px-3 font-bold whitespace-nowrap">
-                        <span className="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-brand-surface text-brand dark:text-white font-mono text-[10px] border border-slate-200 dark:border-brand-accent/30">
+                        <span className="px-2 py-0.5 rounded-md bg-neutral-100 dark:bg-brand-surface text-brand dark:text-white font-mono text-[10px] border border-neutral-200 dark:border-brand-accent/30">
                           {m.id}
                         </span>
                       </td>
 
-                      <td className="py-2.5 px-3 font-mono text-slate-600 dark:text-slate-300 whitespace-nowrap">
+                      <td className="py-2.5 px-3 font-mono text-neutral-600 dark:text-neutral-300 whitespace-nowrap">
                         {m.contrato_id}
                       </td>
 
-                      <td className="py-2.5 px-3 font-semibold text-slate-900 dark:text-white max-w-[180px] break-words">
+                      <td className="py-2.5 px-3 font-semibold text-neutral-900 dark:text-white max-w-[180px] break-words">
                         {m.empresa}
                       </td>
 
@@ -623,7 +623,7 @@ export function MedicoesTable({
                         </div>
                       </td>
 
-                      <td className="py-2.5 px-3 text-slate-700 dark:text-slate-200 max-w-[220px] break-words">
+                      <td className="py-2.5 px-3 text-neutral-700 dark:text-neutral-200 max-w-[220px] break-words">
                         {m.etapa}
                       </td>
 
@@ -633,7 +633,7 @@ export function MedicoesTable({
                           ? m.percentual
                           : (c && c.valor_contrato > 0 ? (m.valor_medicao / c.valor_contrato) : 0);
                         return (
-                          <td className="py-2.5 px-3 text-center font-bold text-slate-700 dark:text-slate-300 font-mono whitespace-nowrap">
+                          <td className="py-2.5 px-3 text-center font-bold text-neutral-700 dark:text-neutral-300 font-mono whitespace-nowrap">
                             <span
                               className="cursor-help"
                               title={
@@ -652,13 +652,13 @@ export function MedicoesTable({
                         );
                       })()}
 
-                      <td className="py-2.5 px-3 text-right font-bold text-slate-900 dark:text-white font-mono whitespace-nowrap">
+                      <td className="py-2.5 px-3 text-right font-bold text-neutral-900 dark:text-white font-mono whitespace-nowrap">
                         {formatCurrency(m.valor_medicao)}
                       </td>
 
                       <td className="py-2.5 px-3 whitespace-nowrap">
                         <div className="flex flex-col gap-0.5">
-                          <span className={isAtraso ? 'text-amber-700 dark:text-amber-400 font-semibold' : 'text-slate-500 dark:text-slate-400'}>
+                          <span className={isAtraso ? 'text-amber-700 dark:text-amber-400 font-semibold' : 'text-neutral-500 dark:text-neutral-400'}>
                             {formatDateBR(m.data_prevista)}
                           </span>
                           {isAtraso && (
@@ -689,7 +689,7 @@ export function MedicoesTable({
                         </div>
                       </td>
 
-                      <td className="py-2.5 px-3 font-medium text-slate-800 dark:text-slate-200 whitespace-nowrap">
+                      <td className="py-2.5 px-3 font-medium text-neutral-800 dark:text-neutral-200 whitespace-nowrap">
                         {formatDateBR(m.data_medicao)}
                       </td>
 
@@ -700,19 +700,19 @@ export function MedicoesTable({
                               m.status === 'Pago'
                                 ? 'text-emerald-600 dark:text-emerald-400 font-semibold'
                                 : m.status === 'A Pagar'
-                                ? 'text-indigo-600 dark:text-indigo-400 font-semibold'
-                                : 'text-slate-700 dark:text-slate-200'
+                                ? 'text-neutral-600 dark:text-neutral-400 font-semibold'
+                                : 'text-neutral-700 dark:text-neutral-200'
                             }
                           >
                             {formatDateBR(m.data_pagamento)}
                           </span>
                         ) : (
-                          <span className="text-slate-400 dark:text-slate-500">-</span>
+                          <span className="text-neutral-400 dark:text-neutral-500">-</span>
                         )}
                       </td>
 
                       <td className="py-2.5 px-3 text-center font-semibold whitespace-nowrap">
-                        <span className="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-brand-surface text-slate-600 dark:text-slate-300 text-[10px]">
+                        <span className="px-1.5 py-0.5 rounded bg-neutral-100 dark:bg-brand-surface text-neutral-600 dark:text-neutral-300 text-[10px]">
                           {m.mes_competencia || '-'}
                         </span>
                       </td>
@@ -725,7 +725,7 @@ export function MedicoesTable({
                         </span>
                       </td>
 
-                      <td className="py-2.5 px-3 font-mono text-slate-600 dark:text-slate-300 whitespace-nowrap">
+                      <td className="py-2.5 px-3 font-mono text-neutral-600 dark:text-neutral-300 whitespace-nowrap">
                         {m.nf || '-'}
                       </td>
 
@@ -735,7 +735,7 @@ export function MedicoesTable({
                             <button
                               onClick={() => onMudarStatusMedicao(m.id, 'Medido')}
                               title="Marcar como Medido"
-                              className="p-1 rounded-md text-cyan-600 hover:bg-cyan-50 dark:hover:bg-cyan-950/30 transition-colors"
+                              className="p-1 rounded-md text-neutral-600 hover:bg-neutral-50 dark:hover:bg-neutral-950/30 transition-colors"
                             >
                               <Check className="h-3.5 w-3.5" />
                             </button>
@@ -750,7 +750,7 @@ export function MedicoesTable({
                               title={m.status === 'A Pagar' ? 'Confirmar Quitação (Pago)' : 'Registrar Pagamento / Nota Fiscal'}
                               className={`p-1 rounded-md transition-colors ${
                                 m.status === 'A Pagar'
-                                  ? 'text-indigo-600 hover:bg-indigo-50 dark:hover:bg-indigo-950/30'
+                                  ? 'text-neutral-600 hover:bg-neutral-50 dark:hover:bg-neutral-950/30'
                                   : 'text-emerald-600 hover:bg-emerald-50 dark:hover:bg-emerald-950/30'
                               }`}
                             >
@@ -760,14 +760,14 @@ export function MedicoesTable({
                           <button
                             onClick={() => onEditarMedicao(m)}
                             title="Editar Medição"
-                            className="p-1 rounded-md text-slate-400 hover:text-brand-accent hover:bg-slate-100 dark:hover:bg-brand-surface transition-colors"
+                            className="p-1 rounded-md text-neutral-400 hover:text-brand-accent hover:bg-neutral-100 dark:hover:bg-brand-surface transition-colors"
                           >
                             <Edit2 className="h-3.5 w-3.5" />
                           </button>
                           <button
                             onClick={() => onExcluirMedicao(m.id)}
                             title="Excluir Medição"
-                            className="p-1 rounded-md text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/30 transition-colors"
+                            className="p-1 rounded-md text-neutral-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/30 transition-colors"
                           >
                             <Trash2 className="h-3.5 w-3.5" />
                           </button>
@@ -779,7 +779,7 @@ export function MedicoesTable({
               </tbody>
 
               {/* Linha de Totais */}
-              <tfoot className="bg-slate-100/90 dark:bg-brand-deep text-slate-900 dark:text-white font-extrabold border-t-2 border-slate-300 dark:border-brand-accent/40">
+              <tfoot className="bg-neutral-100/90 dark:bg-brand-deep text-neutral-900 dark:text-white font-extrabold border-t-2 border-neutral-300 dark:border-brand-accent/40">
                 <tr>
                   <td colSpan={6} className="py-3 px-3 text-left uppercase tracking-wider text-xs">
                     Totais ({medicoesFiltradas.length} medições)
@@ -787,16 +787,16 @@ export function MedicoesTable({
                   <td className="py-3 px-3 text-right text-xs font-mono whitespace-nowrap">
                     {formatCurrency(totais.totalValor)}
                   </td>
-                  <td colSpan={4} className="py-3 px-3 text-right text-xs text-slate-500 dark:text-slate-400">
+                  <td colSpan={4} className="py-3 px-3 text-right text-xs text-neutral-500 dark:text-neutral-400">
                     <span className="text-emerald-600 dark:text-emerald-400 font-bold whitespace-nowrap">
                       Pago: {formatCurrency(totais.pago)}
                     </span>
                     {' | '}
-                    <span className="text-indigo-600 dark:text-indigo-400 font-bold whitespace-nowrap">
+                    <span className="text-neutral-600 dark:text-neutral-400 font-bold whitespace-nowrap">
                       A Pagar: {formatCurrency(totais.aPagar)}
                     </span>
                     {' | '}
-                    <span className="text-cyan-600 dark:text-cyan-400 font-bold whitespace-nowrap">
+                    <span className="text-neutral-600 dark:text-neutral-400 font-bold whitespace-nowrap">
                       Medido: {formatCurrency(totais.medido)}
                     </span>
                     {' | '}
@@ -819,17 +819,17 @@ export function MedicoesTable({
 
       {/* Modal Rápido de Confirmação de Pagamento */}
       {pagamentoModalItem && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs animate-in fade-in-0">
-          <div className="bg-white dark:bg-brand rounded-2xl border border-slate-200 dark:border-brand-surface p-5 sm:p-6 max-w-md w-full shadow-2xl space-y-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-neutral-900/60 backdrop-blur-xs animate-in fade-in-0">
+          <div className="bg-white dark:bg-brand rounded-2xl border border-neutral-200 dark:border-brand-surface p-5 sm:p-6 max-w-md w-full shadow-2xl space-y-4">
             <div className="flex items-center gap-3">
               <div className="p-2.5 rounded-xl bg-emerald-500/10 text-emerald-600">
                 <CheckCircle className="h-5 w-5" />
               </div>
               <div>
-                <h3 className="font-bold text-slate-900 dark:text-white text-base">
+                <h3 className="font-bold text-neutral-900 dark:text-white text-base">
                   Registrar Pagamento
                 </h3>
-                <p className="text-xs text-slate-500 dark:text-slate-400 break-words">
+                <p className="text-xs text-neutral-500 dark:text-neutral-400 break-words">
                   {pagamentoModalItem.id} - {pagamentoModalItem.empresa} ({formatCurrency(pagamentoModalItem.valor_medicao)})
                 </p>
               </div>
@@ -837,31 +837,31 @@ export function MedicoesTable({
 
             <div className="space-y-3 pt-2">
               <div>
-                <label className="text-xs font-semibold text-slate-700 dark:text-slate-300 block mb-1">
+                <label className="text-xs font-semibold text-neutral-700 dark:text-neutral-300 block mb-1">
                   Número da Nota Fiscal (NF)
                 </label>
                 <Input
                   value={nfInput}
                   onChange={(e) => setNfInput(e.target.value)}
                   placeholder="Ex: 593"
-                  className="text-xs h-9 rounded-xl bg-slate-50 dark:bg-brand-surface"
+                  className="text-xs h-9 rounded-xl bg-neutral-50 dark:bg-brand-surface"
                 />
               </div>
 
               <div>
-                <label className="text-xs font-semibold text-slate-700 dark:text-slate-300 block mb-1">
+                <label className="text-xs font-semibold text-neutral-700 dark:text-neutral-300 block mb-1">
                   Data de Pagamento
                 </label>
                 <Input
                   type="date"
                   value={dataPagamentoInput}
                   onChange={(e) => setDataPagamentoInput(e.target.value)}
-                  className="text-xs h-9 rounded-xl bg-slate-50 dark:bg-brand-surface"
+                  className="text-xs h-9 rounded-xl bg-neutral-50 dark:bg-brand-surface"
                 />
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center justify-end gap-2 pt-3 border-t border-slate-100 dark:border-brand-surface">
+            <div className="flex flex-wrap items-center justify-end gap-2 pt-3 border-t border-neutral-100 dark:border-brand-surface">
               <Button
                 variant="outline"
                 size="sm"
@@ -873,7 +873,7 @@ export function MedicoesTable({
               <Button
                 size="sm"
                 onClick={() => handleConfirmarPagamento('A Pagar')}
-                className="bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold h-9 rounded-xl shadow-xs"
+                className="bg-neutral-600 hover:bg-neutral-700 text-white text-xs font-bold h-9 rounded-xl shadow-xs"
                 title="Salva a data de pagamento prevista e define o status como A Pagar"
               >
                 Salvar como A Pagar

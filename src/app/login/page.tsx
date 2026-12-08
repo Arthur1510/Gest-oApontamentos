@@ -6,8 +6,8 @@ import { Layers, Mail, Lock, LogIn, UserPlus, AlertCircle, CheckCircle2, Eye, Ey
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { createSupabaseBrowserClient } from '@/lib/supabase/browser';
-import { isSupabaseConfigured } from '@/lib/supabase/client';
+import { signInAction, signUpAction } from '@/lib/actions/auth';
+import { publicBackend } from '@/lib/backend/public-config';
 import { brand } from '@/config/brand';
 
 export default function LoginPage() {
@@ -24,7 +24,14 @@ export default function LoginPage() {
   // Toast verde de sucesso
   const [successMessage, setSuccessMessage] = useState('');
 
-  const supabase = createSupabaseBrowserClient();
+  const isDemoMode = publicBackend.auth === 'none';
+
+  const goToDashboard = (delay: number) => {
+    setTimeout(() => {
+      router.push('/dashboard');
+      router.refresh();
+    }, delay);
+  };
 
   // Handler: Entrar (Login)
   const handleLogin = async (e: React.FormEvent) => {
@@ -40,36 +47,19 @@ export default function LoginPage() {
       setErrorMessage('');
       setSuccessMessage('');
 
-      if (!isSupabaseConfigured()) {
-        // Redirecionamento direto de teste quando em modo mock
-        setSuccessMessage('Login efetuado com sucesso (Modo Demonstração)!');
-        setTimeout(() => {
-          router.push('/dashboard');
-        }, 1000);
+      const result = await signInAction(email.trim(), password);
+      if (!result.ok) {
+        setErrorMessage(result.error);
         return;
       }
 
-      const { data, error } = await supabase.auth.signInWithPassword({
-        email: email.trim(),
-        password,
-      });
-
-      if (error) {
-        setErrorMessage(
-          error.message === 'Invalid login credentials'
-            ? 'E-mail ou senha incorretos. Por favor, verifique suas credenciais.'
-            : error.message
-        );
-      } else if (data.session) {
-        setSuccessMessage('Login realizado com sucesso! Redirecionando...');
-        setTimeout(() => {
-          router.push('/dashboard');
-          router.refresh();
-        }, 800);
-      }
+      setSuccessMessage(
+        isDemoMode ? 'Login efetuado com sucesso (Modo Demonstração)!' : 'Login realizado com sucesso! Redirecionando...'
+      );
+      goToDashboard(800);
     } catch (err: unknown) {
       const error = err as Error;
-      setErrorMessage(error.message || 'Falha ao autenticar no Supabase.');
+      setErrorMessage(error.message || 'Falha ao autenticar.');
     } finally {
       setIsLoading(false);
       setActionType(null);
@@ -83,8 +73,8 @@ export default function LoginPage() {
       return;
     }
 
-    if (password.length < 6) {
-      setErrorMessage('A senha precisa ter no mínimo 6 caracteres.');
+    if (password.length < 8) {
+      setErrorMessage('A senha precisa ter no mínimo 8 caracteres.');
       return;
     }
 
@@ -94,37 +84,24 @@ export default function LoginPage() {
       setErrorMessage('');
       setSuccessMessage('');
 
-      if (!isSupabaseConfigured()) {
-        setSuccessMessage('Conta de teste criada com sucesso! Redirecionando...');
-        setTimeout(() => {
-          router.push('/dashboard');
-        }, 1200);
+      const result = await signUpAction(email.trim(), password);
+      if (!result.ok) {
+        setErrorMessage(result.error);
         return;
       }
 
-      const { data, error } = await supabase.auth.signUp({
-        email: email.trim(),
-        password,
-      });
-
-      if (error) {
-        setErrorMessage(error.message);
-      } else if (data.user) {
-        if (data.session) {
-          setSuccessMessage('Conta criada e autenticada! Entrando...');
-          setTimeout(() => {
-            router.push('/dashboard');
-            router.refresh();
-          }, 1000);
-        } else {
-          setSuccessMessage(
-            'Conta criada com sucesso! Verifique a caixa de entrada do seu e-mail para confirmar a conta.'
-          );
-        }
+      if (result.needsEmailConfirmation) {
+        setSuccessMessage(
+          'Conta criada com sucesso! Verifique a caixa de entrada do seu e-mail para confirmar a conta.'
+        );
+        return;
       }
+
+      setSuccessMessage('Conta criada e autenticada! Entrando...');
+      goToDashboard(1000);
     } catch (err: unknown) {
       const error = err as Error;
-      setErrorMessage(error.message || 'Falha ao criar conta no Supabase.');
+      setErrorMessage(error.message || 'Falha ao criar conta.');
     } finally {
       setIsLoading(false);
       setActionType(null);
@@ -132,7 +109,7 @@ export default function LoginPage() {
   };
 
   return (
-    <main className="min-h-[calc(100vh-4rem)] flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8 bg-slate-50 dark:bg-brand-bg transition-colors">
+    <main className="min-h-[calc(100vh-4rem)] flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8 bg-neutral-50 dark:bg-brand-bg transition-colors">
       <div className="w-full max-w-md space-y-6">
         {/* Logotipo e Apresentação Institucional */}
         <div className="text-center space-y-3">
@@ -140,9 +117,7 @@ export default function LoginPage() {
             <div className="px-5 py-2.5 rounded-2xl bg-brand text-white shadow-xl border border-brand-accent/30 shadow-brand-accent/10">
               <span className="text-3xl font-black tracking-widest">{brand.shortName}</span>
             </div>
-            <span className="text-xs font-black tracking-[0.25em] text-brand dark:text-white uppercase">
-              PARTICIPAÇÕES
-            </span>
+            {brand.tagline && <span className="text-xs font-black tracking-[0.25em] text-brand dark:text-white uppercase">{brand.tagline}</span>}
           </div>
 
           <div className="w-20 h-1 mx-auto rounded-full bg-gradient-to-r from-brand-accent to-brand-secondary" />
@@ -150,13 +125,13 @@ export default function LoginPage() {
           <h1 className="text-2xl font-black tracking-tight text-brand dark:text-white">
             Gestão de Apontamentos BIM
           </h1>
-          <p className="text-xs text-slate-500 dark:text-slate-400 max-w-xs mx-auto font-medium">
+          <p className="text-xs text-neutral-500 dark:text-neutral-400 max-w-xs mx-auto font-medium">
             Plataforma corporativa de compatibilização técnica e engenharia.
           </p>
         </div>
 
         {/* Card do Formulário */}
-        <div className="bg-white dark:bg-brand border border-slate-200/80 dark:border-brand-surface rounded-2xl p-6 sm:p-8 shadow-xl space-y-5">
+        <div className="bg-white dark:bg-brand border border-neutral-200/80 dark:border-brand-surface rounded-2xl p-6 sm:p-8 shadow-xl space-y-5">
           {/* Alerta Vermelho de Erro */}
           {errorMessage && (
             <div className="p-3.5 rounded-xl bg-rose-50 text-rose-800 dark:bg-rose-950/60 dark:text-rose-300 text-xs flex items-start gap-2.5 border border-rose-200 dark:border-rose-800 animate-in fade-in-0 slide-in-from-top-2 duration-200">
@@ -176,11 +151,11 @@ export default function LoginPage() {
           <form onSubmit={handleLogin} className="space-y-4">
             {/* Campo E-mail */}
             <div className="space-y-1.5">
-              <Label htmlFor="email" className="text-xs font-bold text-brand dark:text-slate-300">
+              <Label htmlFor="email" className="text-xs font-bold text-brand dark:text-neutral-300">
                 E-mail Corporativo *
               </Label>
               <div className="relative">
-                <Mail className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
+                <Mail className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-neutral-400" />
                 <Input
                   id="email"
                   type="email"
@@ -195,11 +170,11 @@ export default function LoginPage() {
 
             {/* Campo Senha */}
             <div className="space-y-1.5">
-              <Label htmlFor="password" className="text-xs font-bold text-brand dark:text-slate-300">
+              <Label htmlFor="password" className="text-xs font-bold text-brand dark:text-neutral-300">
                 Senha de Acesso *
               </Label>
               <div className="relative">
-                <Lock className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
+                <Lock className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-neutral-400" />
                 <Input
                   id="password"
                   type={showPassword ? 'text' : 'password'}
@@ -212,7 +187,7 @@ export default function LoginPage() {
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-brand-accent"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-neutral-400 hover:text-brand-accent"
                 >
                   {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                 </button>
@@ -242,7 +217,7 @@ export default function LoginPage() {
                 type="button"
                 variant="outline"
                 onClick={handleSignUp}
-                className="h-11 font-bold text-xs sm:text-sm gap-2 border-slate-300 dark:border-brand-surface cursor-pointer"
+                className="h-11 font-bold text-xs sm:text-sm gap-2 border-neutral-300 dark:border-brand-surface cursor-pointer"
                 disabled={isLoading}
               >
                 {isLoading && actionType === 'signup' ? (
@@ -260,7 +235,7 @@ export default function LoginPage() {
         </div>
 
         {/* Rodapé Informativo */}
-        <div className="text-center text-xs text-slate-400 flex items-center justify-center gap-1 font-mono">
+        <div className="text-center text-xs text-neutral-400 flex items-center justify-center gap-1 font-mono">
           <Sparkles className="h-3.5 w-3.5 text-brand-accent" />
           <span>{brand.name}{brand.website && ` • ${brand.website}`}</span>
         </div>

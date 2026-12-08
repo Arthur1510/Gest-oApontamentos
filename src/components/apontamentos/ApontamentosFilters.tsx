@@ -101,17 +101,17 @@ export function ApontamentosFilters({
   }));
 
   return (
-    <div className="bg-white dark:bg-brand/90 border border-slate-200/80 dark:border-brand-surface rounded-2xl p-4 shadow-2xs space-y-3.5">
+    <div className="bg-white dark:bg-brand/90 border border-neutral-200/80 dark:border-brand-surface rounded-2xl p-4 shadow-2xs space-y-3.5">
       {/* Cabeçalho do Bloco de Filtros */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-        <div className="flex items-center gap-2 text-xs font-extrabold text-brand dark:text-slate-100 uppercase tracking-wider">
+        <div className="flex items-center gap-2 text-xs font-extrabold text-brand dark:text-neutral-100 uppercase tracking-wider">
           <Filter className="h-3.5 w-3.5 text-brand-accent dark:text-brand-accent-light" /> Filtros Dinâmicos (Multi-Seleção)
         </div>
 
         <div className="flex items-center gap-2.5 self-end sm:self-auto">
           {onSortCriteriaChange && (
             <div className="flex items-center gap-1.5 text-xs">
-              <label htmlFor="filter-sort" className="font-bold text-slate-500 text-[10.5px] uppercase tracking-wider shrink-0">
+              <label htmlFor="filter-sort" className="font-bold text-neutral-500 text-[10.5px] uppercase tracking-wider shrink-0">
                 Ordenar:
               </label>
               <div className="w-48 sm:w-56">
@@ -119,7 +119,7 @@ export function ApontamentosFilters({
                   id="filter-sort"
                   value={sortCriteria}
                   onChange={(e) => onSortCriteriaChange(e.target.value as SortCriteria)}
-                  className="h-8 text-xs font-semibold rounded-xl bg-slate-50 dark:bg-brand-bg border-slate-200 dark:border-brand-surface"
+                  className="h-8 text-xs font-semibold rounded-xl bg-neutral-50 dark:bg-brand-bg border-neutral-200 dark:border-brand-surface"
                 >
                   {SORT_OPTIONS.filter((o) => o.value !== 'manual').map((opt) => (
                     <option key={`opt-filter-${opt.value}`} value={opt.value}>
@@ -136,7 +136,7 @@ export function ApontamentosFilters({
               variant="ghost"
               size="sm"
               onClick={onResetFilters}
-              className="text-xs font-semibold text-slate-500 hover:text-rose-500 dark:text-slate-400 dark:hover:text-rose-400 h-8 gap-1 shrink-0"
+              className="text-xs font-semibold text-neutral-500 hover:text-rose-500 dark:text-neutral-400 dark:hover:text-rose-400 h-8 gap-1 shrink-0"
             >
               <RefreshCw className="h-3 w-3" /> Limpar Filtros
             </Button>
@@ -148,7 +148,7 @@ export function ApontamentosFilters({
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 lg:grid-cols-4 xl:grid-cols-8 gap-2.5">
         {/* Campo de Busca Textual */}
         <div className="relative">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-neutral-400" />
           <Input
             placeholder="Buscar por texto..."
             value={searchTerm}
@@ -234,11 +234,11 @@ export function ApontamentosFilters({
 
       {/* Chips / Tags de Filtros Ativos (Removíveis com 1 clique) */}
       {hasActiveFilters && (
-        <div className="flex flex-wrap items-center gap-1.5 pt-1 border-t border-slate-100 dark:border-brand-surface text-xs">
-          <span className="text-[11px] font-bold text-slate-400 mr-1">Filtros ativos:</span>
+        <div className="flex flex-wrap items-center gap-1.5 pt-1 border-t border-neutral-100 dark:border-brand-surface text-xs">
+          <span className="text-[11px] font-bold text-neutral-400 mr-1">Filtros ativos:</span>
 
           {searchTerm && (
-            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-slate-100 dark:bg-brand-surface text-brand dark:text-slate-200 text-[11px] font-medium border border-slate-200 dark:border-slate-700">
+            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-neutral-100 dark:bg-brand-surface text-brand dark:text-neutral-200 text-[11px] font-medium border border-neutral-200 dark:border-neutral-700">
               Busca: &quot;{searchTerm}&quot;
               <button type="button" onClick={() => onSearchChange('')} className="hover:text-rose-500">
                 <X className="h-3 w-3" />
@@ -277,7 +277,7 @@ export function ApontamentosFilters({
           ))}
 
           {selectedPrioridades.map((prio) => (
-            <span key={`chip-prio-${prio}`} className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-slate-100 dark:bg-brand-surface text-brand dark:text-slate-200 text-[11px] font-bold border border-slate-200 dark:border-slate-700">
+            <span key={`chip-prio-${prio}`} className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-neutral-100 dark:bg-brand-surface text-brand dark:text-neutral-200 text-[11px] font-bold border border-neutral-200 dark:border-neutral-700">
               Prio: {prio}
               <button type="button" onClick={() => onPrioridadesChange(selectedPrioridades.filter((p) => p !== prio))} className="hover:text-rose-500">
                 <X className="h-3 w-3" />
@@ -286,7 +286,7 @@ export function ApontamentosFilters({
           ))}
 
           {selectedDisciplinasOrigem.map((disc) => (
-            <span key={`chip-disc-origem-${disc}`} className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-cyan-50 dark:bg-brand-accent/15 text-brand-accent-hover dark:text-brand-accent-light text-[11px] font-bold border border-brand-accent/30">
+            <span key={`chip-disc-origem-${disc}`} className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-neutral-50 dark:bg-brand-accent/15 text-brand-accent-hover dark:text-brand-accent-light text-[11px] font-bold border border-brand-accent/30">
               Origem: {disc}
               <button type="button" onClick={() => onDisciplinasOrigemChange(selectedDisciplinasOrigem.filter((d) => d !== disc))} className="hover:text-rose-500">
                 <X className="h-3 w-3" />
@@ -295,7 +295,7 @@ export function ApontamentosFilters({
           ))}
 
           {selectedDisciplinasDestino.map((disc) => (
-            <span key={`chip-disc-destino-${disc}`} className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-indigo-50 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-300 text-[11px] font-bold border border-indigo-300 dark:border-indigo-800">
+            <span key={`chip-disc-destino-${disc}`} className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-neutral-50 dark:bg-neutral-950/40 text-neutral-700 dark:text-neutral-300 text-[11px] font-bold border border-neutral-300 dark:border-neutral-800">
               Destino: {disc}
               <button type="button" onClick={() => onDisciplinasDestinoChange(selectedDisciplinasDestino.filter((d) => d !== disc))} className="hover:text-rose-500">
                 <X className="h-3 w-3" />
@@ -304,7 +304,7 @@ export function ApontamentosFilters({
           ))}
 
           {selectedDisciplinas.map((disc) => (
-            <span key={`chip-disc-${disc}`} className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-cyan-50 dark:bg-brand-accent/15 text-brand-accent-hover dark:text-brand-accent-light text-[11px] font-bold border border-brand-accent/30">
+            <span key={`chip-disc-${disc}`} className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-neutral-50 dark:bg-brand-accent/15 text-brand-accent-hover dark:text-brand-accent-light text-[11px] font-bold border border-brand-accent/30">
               Disc: {disc}
               <button type="button" onClick={() => onDisciplinasChange && onDisciplinasChange(selectedDisciplinas.filter((d) => d !== disc))} className="hover:text-rose-500">
                 <X className="h-3 w-3" />
@@ -313,7 +313,7 @@ export function ApontamentosFilters({
           ))}
 
           {(dataInicio || dataFim) && (
-            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-slate-100 dark:bg-brand-surface text-brand dark:text-slate-200 text-[11px] font-bold border border-slate-200 dark:border-slate-700">
+            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-neutral-100 dark:bg-brand-surface text-brand dark:text-neutral-200 text-[11px] font-bold border border-neutral-200 dark:border-neutral-700">
               Data: {dataInicio && dataFim ? (dataInicio === dataFim ? formatDateShort(dataInicio) : `${formatDateShort(dataInicio)} a ${formatDateShort(dataFim)}`) : dataInicio ? `A partir de ${formatDateShort(dataInicio)}` : `Até ${formatDateShort(dataFim)}`}
               <button type="button" onClick={() => onDateRangeChange?.('', '')} className="hover:text-rose-500">
                 <X className="h-3 w-3" />

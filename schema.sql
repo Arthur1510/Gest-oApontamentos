@@ -1,7 +1,25 @@
 -- =========================================================
--- SCHEMA SQL RELACIONAL (Projetos & Apontamentos)
+-- SCHEMA SQL PARA SUPABASE (DATA_PROVIDER=supabase)
 -- Idempotente: Pode ser executado múltiplas vezes sem erros
+--
+-- O navegador não acessa mais o banco diretamente: todas as leituras e
+-- gravações passam pelo servidor da aplicação. Por isso as políticas abaixo
+-- liberam acesso apenas ao papel `authenticated` (sessão do Supabase Auth).
+-- Se usar AUTH_PROVIDER=local com o Supabase, configure SUPABASE_SERVICE_ROLE_KEY.
+-- (Os nomes das políticas foram mantidos para que o script continue idempotente.)
+--
+-- Para PostgreSQL próprio (sem Supabase), use db/postgres.sql.
 -- =========================================================
+
+-- 0. Usuários da autenticação local (AUTH_PROVIDER=local). Sem políticas:
+--    acessível apenas pela service_role, nunca pelo navegador.
+CREATE TABLE IF NOT EXISTS public.usuarios (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    created_at TIMESTAMP WITH TIME ZONE DEFAULT timezone('utc'::text, now()) NOT NULL,
+    email TEXT NOT NULL UNIQUE,
+    password_hash TEXT NOT NULL
+);
+ALTER TABLE public.usuarios ENABLE ROW LEVEL SECURITY;
 
 -- 1. Criar Tabela 'projetos'
 CREATE TABLE IF NOT EXISTS public.projetos (
@@ -22,10 +40,10 @@ DROP POLICY IF EXISTS "Permitir inserção pública em projetos" ON public.proje
 DROP POLICY IF EXISTS "Permitir atualização pública em projetos" ON public.projetos;
 DROP POLICY IF EXISTS "Permitir exclusão pública em projetos" ON public.projetos;
 
-CREATE POLICY "Permitir leitura pública em projetos" ON public.projetos FOR SELECT USING (true);
-CREATE POLICY "Permitir inserção pública em projetos" ON public.projetos FOR INSERT WITH CHECK (true);
-CREATE POLICY "Permitir atualização pública em projetos" ON public.projetos FOR UPDATE USING (true);
-CREATE POLICY "Permitir exclusão pública em projetos" ON public.projetos FOR DELETE USING (true);
+CREATE POLICY "Permitir leitura pública em projetos" ON public.projetos FOR SELECT TO authenticated USING (true);
+CREATE POLICY "Permitir inserção pública em projetos" ON public.projetos FOR INSERT TO authenticated WITH CHECK (true);
+CREATE POLICY "Permitir atualização pública em projetos" ON public.projetos FOR UPDATE TO authenticated USING (true);
+CREATE POLICY "Permitir exclusão pública em projetos" ON public.projetos FOR DELETE TO authenticated USING (true);
 
 -- 4. Criar Tabela 'apontamentos' com tipo_conflito, solucao, url_imagem_solucao, galerias de imagens, pavimento e localizacao
 CREATE TABLE IF NOT EXISTS public.apontamentos (
@@ -150,10 +168,10 @@ DROP POLICY IF EXISTS "Permitir inserção pública" ON public.apontamentos;
 DROP POLICY IF EXISTS "Permitir atualização pública" ON public.apontamentos;
 DROP POLICY IF EXISTS "Permitir exclusão pública" ON public.apontamentos;
 
-CREATE POLICY "Permitir leitura pública" ON public.apontamentos FOR SELECT USING (true);
-CREATE POLICY "Permitir inserção pública" ON public.apontamentos FOR INSERT WITH CHECK (true);
-CREATE POLICY "Permitir atualização pública" ON public.apontamentos FOR UPDATE USING (true);
-CREATE POLICY "Permitir exclusão pública" ON public.apontamentos FOR DELETE USING (true);
+CREATE POLICY "Permitir leitura pública" ON public.apontamentos FOR SELECT TO authenticated USING (true);
+CREATE POLICY "Permitir inserção pública" ON public.apontamentos FOR INSERT TO authenticated WITH CHECK (true);
+CREATE POLICY "Permitir atualização pública" ON public.apontamentos FOR UPDATE TO authenticated USING (true);
+CREATE POLICY "Permitir exclusão pública" ON public.apontamentos FOR DELETE TO authenticated USING (true);
 
 -- 7. Criar o Bucket 'clashes' no Supabase Storage
 INSERT INTO storage.buckets (id, name, public) 
@@ -166,18 +184,18 @@ DROP POLICY IF EXISTS "Permitir upload público no bucket clashes" ON storage.ob
 DROP POLICY IF EXISTS "Permitir exclusão pública no bucket clashes" ON storage.objects;
 
 CREATE POLICY "Permitir leitura pública de imagens no bucket clashes" ON storage.objects FOR SELECT USING (bucket_id = 'clashes');
-CREATE POLICY "Permitir upload público no bucket clashes" ON storage.objects FOR INSERT WITH CHECK (bucket_id = 'clashes');
-CREATE POLICY "Permitir exclusão pública no bucket clashes" ON storage.objects FOR DELETE USING (bucket_id = 'clashes');
+CREATE POLICY "Permitir upload público no bucket clashes" ON storage.objects FOR INSERT TO authenticated WITH CHECK (bucket_id = 'clashes');
+CREATE POLICY "Permitir exclusão pública no bucket clashes" ON storage.objects FOR DELETE TO authenticated USING (bucket_id = 'clashes');
 
 -- =========================================================
--- 9. MÓDULO ANEXO: Conflitos Grupo ARCIS (RSC)
+-- 9. MÓDULO ANEXO: Conflitos de compatibilização (RSC)
 -- =========================================================
-CREATE TABLE IF NOT EXISTS public.apontamentos_arcis (
+CREATE TABLE IF NOT EXISTS public.apontamentos_rsc (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     created_at TIMESTAMP WITH TIME ZONE DEFAULT timezone('utc'::text, now()) NOT NULL,
     projeto_id UUID REFERENCES public.projetos(id) ON DELETE CASCADE,
     codigo_conflito INTEGER NOT NULL,
-    status_arcis VARCHAR(80) NOT NULL DEFAULT 'Aguardando Solução',
+    status_rsc VARCHAR(80) NOT NULL DEFAULT 'Aguardando Solução',
     prioridade VARCHAR(30) NOT NULL DEFAULT 'Normal',
     tipo_conflito VARCHAR(100) NOT NULL DEFAULT 'Conflito Normativo',
     disciplina_principal VARCHAR(100) NOT NULL,
@@ -190,54 +208,54 @@ CREATE TABLE IF NOT EXISTS public.apontamentos_arcis (
     solucao TEXT,
     url_imagem TEXT,
     imagens TEXT[] DEFAULT '{}',
-    data_criacao_arcis DATE,
+    data_criacao_rsc DATE,
     data_ultima_alteracao DATE,
     numero_relatorio VARCHAR(50)
 );
 
--- Índices de performance para apontamentos_arcis
-CREATE INDEX IF NOT EXISTS idx_apontamentos_arcis_projeto ON public.apontamentos_arcis(projeto_id);
-CREATE INDEX IF NOT EXISTS idx_apontamentos_arcis_status ON public.apontamentos_arcis(status_arcis);
-CREATE INDEX IF NOT EXISTS idx_apontamentos_arcis_codigo ON public.apontamentos_arcis(codigo_conflito);
+-- Índices de performance para apontamentos_rsc
+CREATE INDEX IF NOT EXISTS idx_apontamentos_rsc_projeto ON public.apontamentos_rsc(projeto_id);
+CREATE INDEX IF NOT EXISTS idx_apontamentos_rsc_status ON public.apontamentos_rsc(status_rsc);
+CREATE INDEX IF NOT EXISTS idx_apontamentos_rsc_codigo ON public.apontamentos_rsc(codigo_conflito);
 
--- Habilitar RLS na tabela apontamentos_arcis
-ALTER TABLE public.apontamentos_arcis ENABLE ROW LEVEL SECURITY;
+-- Habilitar RLS na tabela apontamentos_rsc
+ALTER TABLE public.apontamentos_rsc ENABLE ROW LEVEL SECURITY;
 
--- Políticas RLS para a tabela apontamentos_arcis
-DROP POLICY IF EXISTS "Permitir leitura pública em apontamentos_arcis" ON public.apontamentos_arcis;
-DROP POLICY IF EXISTS "Permitir inserção pública em apontamentos_arcis" ON public.apontamentos_arcis;
-DROP POLICY IF EXISTS "Permitir atualização pública em apontamentos_arcis" ON public.apontamentos_arcis;
-DROP POLICY IF EXISTS "Permitir exclusão pública em apontamentos_arcis" ON public.apontamentos_arcis;
+-- Políticas RLS para a tabela apontamentos_rsc
+DROP POLICY IF EXISTS "Permitir leitura pública em apontamentos_rsc" ON public.apontamentos_rsc;
+DROP POLICY IF EXISTS "Permitir inserção pública em apontamentos_rsc" ON public.apontamentos_rsc;
+DROP POLICY IF EXISTS "Permitir atualização pública em apontamentos_rsc" ON public.apontamentos_rsc;
+DROP POLICY IF EXISTS "Permitir exclusão pública em apontamentos_rsc" ON public.apontamentos_rsc;
 
-CREATE POLICY "Permitir leitura pública em apontamentos_arcis" ON public.apontamentos_arcis FOR SELECT USING (true);
-CREATE POLICY "Permitir inserção pública em apontamentos_arcis" ON public.apontamentos_arcis FOR INSERT WITH CHECK (true);
-CREATE POLICY "Permitir atualização pública em apontamentos_arcis" ON public.apontamentos_arcis FOR UPDATE USING (true);
-CREATE POLICY "Permitir exclusão pública em apontamentos_arcis" ON public.apontamentos_arcis FOR DELETE USING (true);
+CREATE POLICY "Permitir leitura pública em apontamentos_rsc" ON public.apontamentos_rsc FOR SELECT TO authenticated USING (true);
+CREATE POLICY "Permitir inserção pública em apontamentos_rsc" ON public.apontamentos_rsc FOR INSERT TO authenticated WITH CHECK (true);
+CREATE POLICY "Permitir atualização pública em apontamentos_rsc" ON public.apontamentos_rsc FOR UPDATE TO authenticated USING (true);
+CREATE POLICY "Permitir exclusão pública em apontamentos_rsc" ON public.apontamentos_rsc FOR DELETE TO authenticated USING (true);
 
--- Garantir adição da coluna projeto_id, url_imagem e imagens em tabelas apontamentos_arcis já existentes
+-- Garantir adição da coluna projeto_id, url_imagem e imagens em tabelas apontamentos_rsc já existentes
 DO $$ 
 BEGIN 
     IF NOT EXISTS (
         SELECT 1 FROM information_schema.columns 
-        WHERE table_name = 'apontamentos_arcis' AND column_name = 'projeto_id'
+        WHERE table_name = 'apontamentos_rsc' AND column_name = 'projeto_id'
     ) THEN
-        ALTER TABLE public.apontamentos_arcis 
+        ALTER TABLE public.apontamentos_rsc 
         ADD COLUMN projeto_id UUID REFERENCES public.projetos(id) ON DELETE CASCADE;
     END IF;
 
     IF NOT EXISTS (
         SELECT 1 FROM information_schema.columns 
-        WHERE table_name = 'apontamentos_arcis' AND column_name = 'url_imagem'
+        WHERE table_name = 'apontamentos_rsc' AND column_name = 'url_imagem'
     ) THEN
-        ALTER TABLE public.apontamentos_arcis 
+        ALTER TABLE public.apontamentos_rsc 
         ADD COLUMN url_imagem TEXT;
     END IF;
 
     IF NOT EXISTS (
         SELECT 1 FROM information_schema.columns 
-        WHERE table_name = 'apontamentos_arcis' AND column_name = 'imagens'
+        WHERE table_name = 'apontamentos_rsc' AND column_name = 'imagens'
     ) THEN
-        ALTER TABLE public.apontamentos_arcis 
+        ALTER TABLE public.apontamentos_rsc 
         ADD COLUMN imagens TEXT[] DEFAULT '{}';
     END IF;
 END $$;
@@ -247,17 +265,17 @@ DO $$
 BEGIN 
     IF NOT EXISTS (
         SELECT 1 FROM pg_constraint 
-        WHERE conname = 'uq_apontamentos_arcis_projeto_codigo'
+        WHERE conname = 'uq_apontamentos_rsc_projeto_codigo'
     ) THEN
-        ALTER TABLE public.apontamentos_arcis 
-        ADD CONSTRAINT uq_apontamentos_arcis_projeto_codigo 
+        ALTER TABLE public.apontamentos_rsc 
+        ADD CONSTRAINT uq_apontamentos_rsc_projeto_codigo 
         UNIQUE (projeto_id, codigo_conflito);
     END IF;
 END $$;
 
--- Relaxar colunas VARCHAR para TEXT em apontamentos_arcis para prevenir erros de overflow (22001)
-ALTER TABLE public.apontamentos_arcis 
-    ALTER COLUMN status_arcis TYPE TEXT,
+-- Relaxar colunas VARCHAR para TEXT em apontamentos_rsc para prevenir erros de overflow (22001)
+ALTER TABLE public.apontamentos_rsc 
+    ALTER COLUMN status_rsc TYPE TEXT,
     ALTER COLUMN prioridade TYPE TEXT,
     ALTER COLUMN tipo_conflito TYPE TEXT,
     ALTER COLUMN disciplina_principal TYPE TEXT,
@@ -490,10 +508,10 @@ DROP POLICY IF EXISTS "Permitir inserção pública obras_cad" ON public.obras_c
 DROP POLICY IF EXISTS "Permitir atualização pública obras_cad" ON public.obras_cad;
 DROP POLICY IF EXISTS "Permitir exclusão pública obras_cad" ON public.obras_cad;
 
-CREATE POLICY "Permitir leitura pública obras_cad" ON public.obras_cad FOR SELECT USING (true);
-CREATE POLICY "Permitir inserção pública obras_cad" ON public.obras_cad FOR INSERT WITH CHECK (true);
-CREATE POLICY "Permitir atualização pública obras_cad" ON public.obras_cad FOR UPDATE USING (true);
-CREATE POLICY "Permitir exclusão pública obras_cad" ON public.obras_cad FOR DELETE USING (true);
+CREATE POLICY "Permitir leitura pública obras_cad" ON public.obras_cad FOR SELECT TO authenticated USING (true);
+CREATE POLICY "Permitir inserção pública obras_cad" ON public.obras_cad FOR INSERT TO authenticated WITH CHECK (true);
+CREATE POLICY "Permitir atualização pública obras_cad" ON public.obras_cad FOR UPDATE TO authenticated USING (true);
+CREATE POLICY "Permitir exclusão pública obras_cad" ON public.obras_cad FOR DELETE TO authenticated USING (true);
 
 -- Políticas fornecedores_cad
 DROP POLICY IF EXISTS "Permitir leitura pública fornecedores_cad" ON public.fornecedores_cad;
@@ -501,10 +519,10 @@ DROP POLICY IF EXISTS "Permitir inserção pública fornecedores_cad" ON public.
 DROP POLICY IF EXISTS "Permitir atualização pública fornecedores_cad" ON public.fornecedores_cad;
 DROP POLICY IF EXISTS "Permitir exclusão pública fornecedores_cad" ON public.fornecedores_cad;
 
-CREATE POLICY "Permitir leitura pública fornecedores_cad" ON public.fornecedores_cad FOR SELECT USING (true);
-CREATE POLICY "Permitir inserção pública fornecedores_cad" ON public.fornecedores_cad FOR INSERT WITH CHECK (true);
-CREATE POLICY "Permitir atualização pública fornecedores_cad" ON public.fornecedores_cad FOR UPDATE USING (true);
-CREATE POLICY "Permitir exclusão pública fornecedores_cad" ON public.fornecedores_cad FOR DELETE USING (true);
+CREATE POLICY "Permitir leitura pública fornecedores_cad" ON public.fornecedores_cad FOR SELECT TO authenticated USING (true);
+CREATE POLICY "Permitir inserção pública fornecedores_cad" ON public.fornecedores_cad FOR INSERT TO authenticated WITH CHECK (true);
+CREATE POLICY "Permitir atualização pública fornecedores_cad" ON public.fornecedores_cad FOR UPDATE TO authenticated USING (true);
+CREATE POLICY "Permitir exclusão pública fornecedores_cad" ON public.fornecedores_cad FOR DELETE TO authenticated USING (true);
 
 -- Políticas orcamentos_base
 DROP POLICY IF EXISTS "Permitir leitura pública orcamentos_base" ON public.orcamentos_base;
@@ -512,10 +530,10 @@ DROP POLICY IF EXISTS "Permitir inserção pública orcamentos_base" ON public.o
 DROP POLICY IF EXISTS "Permitir atualização pública orcamentos_base" ON public.orcamentos_base;
 DROP POLICY IF EXISTS "Permitir exclusão pública orcamentos_base" ON public.orcamentos_base;
 
-CREATE POLICY "Permitir leitura pública orcamentos_base" ON public.orcamentos_base FOR SELECT USING (true);
-CREATE POLICY "Permitir inserção pública orcamentos_base" ON public.orcamentos_base FOR INSERT WITH CHECK (true);
-CREATE POLICY "Permitir atualização pública orcamentos_base" ON public.orcamentos_base FOR UPDATE USING (true);
-CREATE POLICY "Permitir exclusão pública orcamentos_base" ON public.orcamentos_base FOR DELETE USING (true);
+CREATE POLICY "Permitir leitura pública orcamentos_base" ON public.orcamentos_base FOR SELECT TO authenticated USING (true);
+CREATE POLICY "Permitir inserção pública orcamentos_base" ON public.orcamentos_base FOR INSERT TO authenticated WITH CHECK (true);
+CREATE POLICY "Permitir atualização pública orcamentos_base" ON public.orcamentos_base FOR UPDATE TO authenticated USING (true);
+CREATE POLICY "Permitir exclusão pública orcamentos_base" ON public.orcamentos_base FOR DELETE TO authenticated USING (true);
 
 -- Políticas contratos_obras
 DROP POLICY IF EXISTS "Permitir leitura pública contratos_obras" ON public.contratos_obras;
@@ -523,10 +541,10 @@ DROP POLICY IF EXISTS "Permitir inserção pública contratos_obras" ON public.c
 DROP POLICY IF EXISTS "Permitir atualização pública contratos_obras" ON public.contratos_obras;
 DROP POLICY IF EXISTS "Permitir exclusão pública contratos_obras" ON public.contratos_obras;
 
-CREATE POLICY "Permitir leitura pública contratos_obras" ON public.contratos_obras FOR SELECT USING (true);
-CREATE POLICY "Permitir inserção pública contratos_obras" ON public.contratos_obras FOR INSERT WITH CHECK (true);
-CREATE POLICY "Permitir atualização pública contratos_obras" ON public.contratos_obras FOR UPDATE USING (true);
-CREATE POLICY "Permitir exclusão pública contratos_obras" ON public.contratos_obras FOR DELETE USING (true);
+CREATE POLICY "Permitir leitura pública contratos_obras" ON public.contratos_obras FOR SELECT TO authenticated USING (true);
+CREATE POLICY "Permitir inserção pública contratos_obras" ON public.contratos_obras FOR INSERT TO authenticated WITH CHECK (true);
+CREATE POLICY "Permitir atualização pública contratos_obras" ON public.contratos_obras FOR UPDATE TO authenticated USING (true);
+CREATE POLICY "Permitir exclusão pública contratos_obras" ON public.contratos_obras FOR DELETE TO authenticated USING (true);
 
 -- Políticas medicoes_contratos
 DROP POLICY IF EXISTS "Permitir leitura pública medicoes_contratos" ON public.medicoes_contratos;
@@ -534,10 +552,10 @@ DROP POLICY IF EXISTS "Permitir inserção pública medicoes_contratos" ON publi
 DROP POLICY IF EXISTS "Permitir atualização pública medicoes_contratos" ON public.medicoes_contratos;
 DROP POLICY IF EXISTS "Permitir exclusão pública medicoes_contratos" ON public.medicoes_contratos;
 
-CREATE POLICY "Permitir leitura pública medicoes_contratos" ON public.medicoes_contratos FOR SELECT USING (true);
-CREATE POLICY "Permitir inserção pública medicoes_contratos" ON public.medicoes_contratos FOR INSERT WITH CHECK (true);
-CREATE POLICY "Permitir atualização pública medicoes_contratos" ON public.medicoes_contratos FOR UPDATE USING (true);
-CREATE POLICY "Permitir exclusão pública medicoes_contratos" ON public.medicoes_contratos FOR DELETE USING (true);
+CREATE POLICY "Permitir leitura pública medicoes_contratos" ON public.medicoes_contratos FOR SELECT TO authenticated USING (true);
+CREATE POLICY "Permitir inserção pública medicoes_contratos" ON public.medicoes_contratos FOR INSERT TO authenticated WITH CHECK (true);
+CREATE POLICY "Permitir atualização pública medicoes_contratos" ON public.medicoes_contratos FOR UPDATE TO authenticated USING (true);
+CREATE POLICY "Permitir exclusão pública medicoes_contratos" ON public.medicoes_contratos FOR DELETE TO authenticated USING (true);
 
 -- Políticas disciplinas_cad
 DROP POLICY IF EXISTS "Permitir leitura pública disciplinas_cad" ON public.disciplinas_cad;
@@ -545,10 +563,10 @@ DROP POLICY IF EXISTS "Permitir inserção pública disciplinas_cad" ON public.d
 DROP POLICY IF EXISTS "Permitir atualização pública disciplinas_cad" ON public.disciplinas_cad;
 DROP POLICY IF EXISTS "Permitir exclusão pública disciplinas_cad" ON public.disciplinas_cad;
 
-CREATE POLICY "Permitir leitura pública disciplinas_cad" ON public.disciplinas_cad FOR SELECT USING (true);
-CREATE POLICY "Permitir inserção pública disciplinas_cad" ON public.disciplinas_cad FOR INSERT WITH CHECK (true);
-CREATE POLICY "Permitir atualização pública disciplinas_cad" ON public.disciplinas_cad FOR UPDATE USING (true);
-CREATE POLICY "Permitir exclusão pública disciplinas_cad" ON public.disciplinas_cad FOR DELETE USING (true);
+CREATE POLICY "Permitir leitura pública disciplinas_cad" ON public.disciplinas_cad FOR SELECT TO authenticated USING (true);
+CREATE POLICY "Permitir inserção pública disciplinas_cad" ON public.disciplinas_cad FOR INSERT TO authenticated WITH CHECK (true);
+CREATE POLICY "Permitir atualização pública disciplinas_cad" ON public.disciplinas_cad FOR UPDATE TO authenticated USING (true);
+CREATE POLICY "Permitir exclusão pública disciplinas_cad" ON public.disciplinas_cad FOR DELETE TO authenticated USING (true);
 
 -- Políticas subdisciplinas_cad
 DROP POLICY IF EXISTS "Permitir leitura pública subdisciplinas_cad" ON public.subdisciplinas_cad;
@@ -556,9 +574,9 @@ DROP POLICY IF EXISTS "Permitir inserção pública subdisciplinas_cad" ON publi
 DROP POLICY IF EXISTS "Permitir atualização pública subdisciplinas_cad" ON public.subdisciplinas_cad;
 DROP POLICY IF EXISTS "Permitir exclusão pública subdisciplinas_cad" ON public.subdisciplinas_cad;
 
-CREATE POLICY "Permitir leitura pública subdisciplinas_cad" ON public.subdisciplinas_cad FOR SELECT USING (true);
-CREATE POLICY "Permitir inserção pública subdisciplinas_cad" ON public.subdisciplinas_cad FOR INSERT WITH CHECK (true);
-CREATE POLICY "Permitir atualização pública subdisciplinas_cad" ON public.subdisciplinas_cad FOR UPDATE USING (true);
-CREATE POLICY "Permitir exclusão pública subdisciplinas_cad" ON public.subdisciplinas_cad FOR DELETE USING (true);
+CREATE POLICY "Permitir leitura pública subdisciplinas_cad" ON public.subdisciplinas_cad FOR SELECT TO authenticated USING (true);
+CREATE POLICY "Permitir inserção pública subdisciplinas_cad" ON public.subdisciplinas_cad FOR INSERT TO authenticated WITH CHECK (true);
+CREATE POLICY "Permitir atualização pública subdisciplinas_cad" ON public.subdisciplinas_cad FOR UPDATE TO authenticated USING (true);
+CREATE POLICY "Permitir exclusão pública subdisciplinas_cad" ON public.subdisciplinas_cad FOR DELETE TO authenticated USING (true);
 
 

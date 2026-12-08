@@ -32,7 +32,7 @@ export default function RootLayout({
       style={brandCssVars}
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col md:flex-row font-sans bg-slate-50 dark:bg-brand-bg text-brand dark:text-slate-100 transition-colors duration-300">
+      <body className="min-h-full flex flex-col md:flex-row font-sans bg-neutral-50 dark:bg-brand-bg text-brand dark:text-neutral-100 transition-colors duration-300">
         <ThemeProvider attribute="class" defaultTheme="dark" enableSystem>
           <Navigation />
           <div className="flex-1 w-full min-w-0">{children}</div>

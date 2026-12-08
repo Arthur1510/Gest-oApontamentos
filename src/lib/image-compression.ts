@@ -2,7 +2,7 @@
  * Utilitário de Otimização e Compressão de Imagens no Navegador (Client-Side)
  * 
  * Converte prints pesados de BIM/CAD (PNGs de 5MB-15MB) em formato WebP de alta fidelidade (100KB-300KB),
- * reduzindo o consumo de espaço no Supabase Storage em até 95% mantendo nitidez para linhas, modelos 3D e textos.
+ * reduzindo o consumo de espaço no storage de imagens em até 95% mantendo nitidez para linhas, modelos 3D e textos.
  */
 
 export interface CompressionOptions {

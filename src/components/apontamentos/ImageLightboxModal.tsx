@@ -219,7 +219,7 @@ export function ImageLightboxModal({
               {currentIndex + 1} / {images.length}
             </span>
             {subtitle && (
-              <span className="text-xs font-semibold text-slate-300 truncate max-w-[200px] sm:max-w-[360px]">
+              <span className="text-xs font-semibold text-neutral-300 truncate max-w-[200px] sm:max-w-[360px]">
                 {subtitle}
               </span>
             )}
@@ -239,7 +239,7 @@ export function ImageLightboxModal({
               variant="outline"
               size="sm"
               onClick={onViewDetails}
-              className="h-8 px-2.5 text-xs bg-slate-900/80 border-slate-700 text-slate-200 hover:text-white hover:bg-slate-800 hover:border-brand-accent gap-1.5 hidden md:inline-flex cursor-pointer"
+              className="h-8 px-2.5 text-xs bg-neutral-900/80 border-neutral-700 text-neutral-200 hover:text-white hover:bg-neutral-800 hover:border-brand-accent gap-1.5 hidden md:inline-flex cursor-pointer"
               title="Abrir detalhes técnicos do apontamento"
             >
               <Eye className="h-3.5 w-3.5 text-brand-accent" />
@@ -253,7 +253,7 @@ export function ImageLightboxModal({
             variant="outline"
             size="icon"
             onClick={handleRotate}
-            className="h-8 w-8 bg-slate-900/80 border-slate-700 text-slate-200 hover:text-white hover:bg-slate-800 cursor-pointer"
+            className="h-8 w-8 bg-neutral-900/80 border-neutral-700 text-neutral-200 hover:text-white hover:bg-neutral-800 cursor-pointer"
             title="Girar imagem 90°"
           >
             <RotateCw className="h-4 w-4" />
@@ -266,7 +266,7 @@ export function ImageLightboxModal({
             size="icon"
             onClick={handleZoomOut}
             disabled={scale <= 1}
-            className="h-8 w-8 bg-slate-900/80 border-slate-700 text-slate-200 hover:text-white hover:bg-slate-800 cursor-pointer disabled:opacity-40"
+            className="h-8 w-8 bg-neutral-900/80 border-neutral-700 text-neutral-200 hover:text-white hover:bg-neutral-800 cursor-pointer disabled:opacity-40"
             title="Reduzir zoom (-)"
           >
             <ZoomOut className="h-4 w-4" />
@@ -276,7 +276,7 @@ export function ImageLightboxModal({
           <button
             type="button"
             onClick={handleResetZoom}
-            className="h-8 px-2 text-xs font-mono font-bold bg-slate-900/80 border border-slate-700 rounded-md text-slate-200 hover:text-brand-accent-light hover:bg-slate-800 hover:border-brand-accent/40 flex items-center gap-1 cursor-pointer transition-colors"
+            className="h-8 px-2 text-xs font-mono font-bold bg-neutral-900/80 border border-neutral-700 rounded-md text-neutral-200 hover:text-brand-accent-light hover:bg-neutral-800 hover:border-brand-accent/40 flex items-center gap-1 cursor-pointer transition-colors"
             title="Redefinir zoom e posição (0)"
           >
             <RotateCcw className="h-3 w-3" />
@@ -290,7 +290,7 @@ export function ImageLightboxModal({
             size="icon"
             onClick={handleZoomIn}
             disabled={scale >= 4}
-            className="h-8 w-8 bg-slate-900/80 border-slate-700 text-slate-200 hover:text-white hover:bg-slate-800 cursor-pointer disabled:opacity-40"
+            className="h-8 w-8 bg-neutral-900/80 border-neutral-700 text-neutral-200 hover:text-white hover:bg-neutral-800 cursor-pointer disabled:opacity-40"
             title="Aumentar zoom (+)"
           >
             <ZoomIn className="h-4 w-4" />
@@ -303,7 +303,7 @@ export function ImageLightboxModal({
             size="icon"
             onClick={handleDownload}
             disabled={isDownloading}
-            className="h-8 w-8 bg-slate-900/80 border-slate-700 text-slate-200 hover:text-white hover:bg-slate-800 cursor-pointer"
+            className="h-8 w-8 bg-neutral-900/80 border-neutral-700 text-neutral-200 hover:text-white hover:bg-neutral-800 cursor-pointer"
             title="Baixar imagem original para o computador"
           >
             <Download className={`h-4 w-4 ${isDownloading ? 'animate-bounce' : ''}`} />
@@ -315,7 +315,7 @@ export function ImageLightboxModal({
             variant="ghost"
             size="icon"
             onClick={onClose}
-            className="h-8 w-8 rounded-full text-slate-400 hover:text-white hover:bg-rose-500/20 hover:border-rose-500/40 cursor-pointer ml-1"
+            className="h-8 w-8 rounded-full text-neutral-400 hover:text-white hover:bg-rose-500/20 hover:border-rose-500/40 cursor-pointer ml-1"
             title="Fechar (Esc)"
           >
             <X className="h-5 w-5" />
@@ -342,7 +342,7 @@ export function ImageLightboxModal({
               e.stopPropagation();
               handlePrev();
             }}
-            className="absolute left-2 sm:left-4 z-20 p-2.5 rounded-full bg-slate-900/80 hover:bg-brand-accent text-white border border-slate-700 hover:border-transparent transition-all shadow-xl backdrop-blur-sm cursor-pointer hover:scale-110"
+            className="absolute left-2 sm:left-4 z-20 p-2.5 rounded-full bg-neutral-900/80 hover:bg-brand-accent text-white border border-neutral-700 hover:border-transparent transition-all shadow-xl backdrop-blur-sm cursor-pointer hover:scale-110"
             title="Foto anterior (Seta esquerda)"
           >
             <ChevronLeft className="h-6 w-6" />
@@ -382,7 +382,7 @@ export function ImageLightboxModal({
               e.stopPropagation();
               handleNext();
             }}
-            className="absolute right-2 sm:right-4 z-20 p-2.5 rounded-full bg-slate-900/80 hover:bg-brand-accent text-white border border-slate-700 hover:border-transparent transition-all shadow-xl backdrop-blur-sm cursor-pointer hover:scale-110"
+            className="absolute right-2 sm:right-4 z-20 p-2.5 rounded-full bg-neutral-900/80 hover:bg-brand-accent text-white border border-neutral-700 hover:border-transparent transition-all shadow-xl backdrop-blur-sm cursor-pointer hover:scale-110"
             title="Próxima foto (Seta direita)"
           >
             <ChevronRight className="h-6 w-6" />
@@ -403,7 +403,7 @@ export function ImageLightboxModal({
                 className={`relative h-12 w-12 sm:h-14 sm:w-14 rounded-lg overflow-hidden border-2 shrink-0 transition-all cursor-pointer ${
                   currentIndex === idx
                     ? 'border-brand-accent ring-2 ring-brand-accent/50 scale-105 opacity-100'
-                    : 'border-slate-700 opacity-50 hover:opacity-100 hover:border-slate-500'
+                    : 'border-neutral-700 opacity-50 hover:opacity-100 hover:border-neutral-500'
                 }`}
                 title={`Ir para foto ${idx + 1}`}
               >
@@ -415,7 +415,7 @@ export function ImageLightboxModal({
         )}
 
         {/* Dicas de Atalhos */}
-        <div className="flex items-center justify-center gap-3 text-[11px] text-slate-400 font-medium">
+        <div className="flex items-center justify-center gap-3 text-[11px] text-neutral-400 font-medium">
           <span className="hidden sm:inline">Use as setas (← →) para navegar</span>
           <span className="hidden sm:inline">•</span>
           <span>Scroll do mouse ou (+ / -) para Zoom</span>

@@ -5,27 +5,30 @@
 /* Paleta da marca: valores padrão. Os valores efetivos vêm de src/config/brand.ts
    e são aplicados como variáveis CSS no <html> (ver src/app/layout.tsx). */
 @theme static {
-  --color-brand-bg: #041A24;
-  --color-brand-deep: #072432;
-  --color-brand: #072B3B;
-  --color-brand-raised: #083042;
-  --color-brand-surface: #0B384D;
-  --color-brand-surface-hover: #0F4761;
-  --color-brand-accent: #00A3C4;
-  --color-brand-accent-hover: #008EA9;
-  --color-brand-accent-light: #00C4EB;
-  --color-brand-secondary: #10B981;
+  --color-brand-bg: #0A0A0A;
+  --color-brand-deep: #121212;
+  --color-brand: #171717;
+  --color-brand-raised: #1C1C1C;
+  --color-brand-surface: #262626;
+  --color-brand-surface-hover: #333333;
+  /* A cor de destaque muda com o tema (veja .dark abaixo). */
+  --color-brand-accent: var(--brand-accent, #404040);
+  --color-brand-accent-hover: var(--brand-accent-hover, #262626);
+  --color-brand-accent-light: #E5E5E5;
+  --color-brand-secondary: #737373;
 }
 
 :root {
-  --background: #f8fafc;
+  --background: #fafafa;
   --foreground: var(--color-brand);
   --brand-gradient: linear-gradient(90deg, var(--color-brand-accent) 0%, var(--color-brand-secondary) 100%);
 }
 
 .dark {
   --background: var(--color-brand-bg);
-  --foreground: #f1f5f9;
+  --foreground: #f5f5f5;
+  --color-brand-accent: var(--brand-accent-dark, #6B6B6B);
+  --color-brand-accent-hover: var(--brand-accent-hover-dark, #5A5A5A);
 }
 
 body {
@@ -57,7 +60,7 @@ select option {
 
 .dark select option {
   background-color: var(--color-brand);
-  color: #f1f5f9;
+  color: #f5f5f5;
 }
 
 @media print {

@@ -23,7 +23,8 @@ import {
   ListOrdered,
 } from 'lucide-react';
 import { Apontamento, Projeto, DISCIPLINAS_OPCOES, getDisciplinasDestino } from '@/types/apontamento';
-import { supabase, isSupabaseConfigured, MOCK_APONTAMENTOS, MOCK_PROJETOS } from '@/lib/supabase/client';
+import { unwrap } from '@/lib/backend/action-result';
+import { loadApontamentosAction, updateApontamentoAction } from '@/lib/actions/apontamentos';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { MultiSelectFilter } from '@/components/ui/multi-select-filter';
@@ -65,37 +66,16 @@ export default function ResumoExecutivoPage() {
   // Carregar dados
   const loadData = useCallback(async () => {
     setIsLoading(true);
-
-    if (isSupabaseConfigured() && supabase) {
-      try {
-        const { data: projData } = await supabase
-          .from('projetos')
-          .select('*')
-          .order('nome', { ascending: true });
-
-        setProjetosList(projData ? (projData as Projeto[]) : MOCK_PROJETOS);
-
-        const { data, error } = await supabase
-          .from('apontamentos')
-          .select('*, projetos(nome)')
-          .order('created_at', { ascending: false });
-
-        if (error || !data) {
-          setApontamentos(MOCK_APONTAMENTOS);
-        } else {
-          setApontamentos(data as Apontamento[]);
-        }
-      } catch (err) {
-        console.error('Falha ao carregar dados do resumo:', err);
-        setApontamentos(MOCK_APONTAMENTOS);
-        setProjetosList(MOCK_PROJETOS);
-      }
-    } else {
-      setApontamentos(MOCK_APONTAMENTOS);
-      setProjetosList(MOCK_PROJETOS);
+    try {
+      const { projetos, apontamentos: lista } = unwrap(await loadApontamentosAction());
+      setProjetosList(projetos);
+      setApontamentos(lista);
+    } catch (err) {
+      console.error('Erro ao carregar apontamentos:', err);
+      setApontamentos([]);
+    } finally {
+      setIsLoading(false);
     }
-
-    setIsLoading(false);
   }, []);
 
   useEffect(() => {
@@ -214,11 +194,10 @@ export default function ResumoExecutivoPage() {
       prev.map((a) => (a.id === item.id ? { ...a, status: novoStatus } : a))
     );
 
-    if (isSupabaseConfigured() && supabase) {
-      await supabase
-        .from('apontamentos')
-        .update({ status: novoStatus })
-        .eq('id', item.id);
+    const result = await updateApontamentoAction(item.id, { status: novoStatus });
+    if (!result.ok) {
+      console.error('Erro ao atualizar status:', result.error);
+      setApontamentos((prev) => prev.map((a) => (a.id === item.id ? { ...a, status: item.status } : a)));
     }
   };
 
@@ -241,16 +220,16 @@ export default function ResumoExecutivoPage() {
       : 'Todos os Projetos';
 
   return (
-    <main className="h-screen w-screen bg-slate-50 dark:bg-brand text-brand dark:text-slate-100 flex flex-col justify-between select-none overflow-hidden font-sans transition-colors duration-300">
+    <main className="h-screen w-screen bg-neutral-50 dark:bg-brand text-brand dark:text-neutral-100 flex flex-col justify-between select-none overflow-hidden font-sans transition-colors duration-300">
       {/* BARRA SUPERIOR DE CONTROLE DO RESUMO EXECUTIVO */}
-      <header className="no-print bg-white/95 dark:bg-brand-bg/90 border-b border-slate-200 dark:border-brand-surface px-4 sm:px-6 py-2.5 flex items-center justify-between gap-4 backdrop-blur-md shrink-0 z-50">
+      <header className="no-print bg-white/95 dark:bg-brand-bg/90 border-b border-neutral-200 dark:border-brand-surface px-4 sm:px-6 py-2.5 flex items-center justify-between gap-4 backdrop-blur-md shrink-0 z-50">
         <div className="flex items-center gap-3">
           <Link href="/">
-            <Button variant="ghost" size="sm" className="text-xs text-slate-600 dark:text-slate-300 hover:text-brand dark:hover:text-white gap-1.5 h-8 cursor-pointer">
+            <Button variant="ghost" size="sm" className="text-xs text-neutral-600 dark:text-neutral-300 hover:text-brand dark:hover:text-white gap-1.5 h-8 cursor-pointer">
               <Home className="h-4 w-4" /> Voltar ao Painel
             </Button>
           </Link>
-          <div className="h-4 w-px bg-slate-200 dark:border-brand-surface" />
+          <div className="h-4 w-px bg-neutral-200 dark:border-brand-surface" />
           <div className="flex items-center gap-2">
             <div className="px-2 py-0.5 rounded bg-brand dark:bg-white text-white dark:text-brand font-black text-xs tracking-wider border border-brand-accent/40">
               {brand.shortName}
@@ -328,7 +307,7 @@ export default function ResumoExecutivoPage() {
           />
 
           {/* Ordenação dos Conflitos */}
-          <div className="flex items-center gap-1.5 pl-1.5 border-l border-slate-200 dark:border-brand-surface">
+          <div className="flex items-center gap-1.5 pl-1.5 border-l border-neutral-200 dark:border-brand-surface">
             <div className="w-44 lg:w-52">
               <SelectNative
                 id="sort-criteria-resumo"
@@ -336,7 +315,7 @@ export default function ResumoExecutivoPage() {
                 onChange={(e) => {
                   setSortCriteria(e.target.value as SortCriteria);
                 }}
-                className="h-8 text-xs font-semibold rounded-xl bg-slate-50 dark:bg-brand-bg border-slate-200 dark:border-brand-surface"
+                className="h-8 text-xs font-semibold rounded-xl bg-neutral-50 dark:bg-brand-bg border-neutral-200 dark:border-brand-surface"
               >
                 {SORT_OPTIONS.map((opt) => (
                   <option key={opt.value} value={opt.value}>
@@ -363,8 +342,8 @@ export default function ResumoExecutivoPage() {
         {/* Toggle Tema, Contador de Slides e Fullscreen */}
         <div className="flex items-center gap-2">
           <ThemeToggle />
-          <div className="h-4 w-px bg-slate-200 dark:bg-brand-surface" />
-          <span className="text-xs font-mono font-bold px-2.5 py-1 rounded-full bg-slate-100 dark:bg-brand-surface text-brand-accent-hover dark:text-brand-accent-light border border-slate-300 dark:border-brand-accent/30">
+          <div className="h-4 w-px bg-neutral-200 dark:bg-brand-surface" />
+          <span className="text-xs font-mono font-bold px-2.5 py-1 rounded-full bg-neutral-100 dark:bg-brand-surface text-brand-accent-hover dark:text-brand-accent-light border border-neutral-300 dark:border-brand-accent/30">
             Slide {currentSlideIdx + 1} de {totalSlides}
           </span>
           <Button
@@ -372,7 +351,7 @@ export default function ResumoExecutivoPage() {
             size="icon"
             onClick={toggleFullscreen}
             title="Modo Tela Cheia"
-            className="h-8 w-8 text-slate-500 dark:text-slate-300 hover:text-brand dark:hover:text-white cursor-pointer"
+            className="h-8 w-8 text-neutral-500 dark:text-neutral-300 hover:text-brand dark:hover:text-white cursor-pointer"
           >
             {isFullscreen ? <Minimize2 className="h-4 w-4" /> : <Maximize2 className="h-4 w-4" />}
           </Button>
@@ -384,7 +363,7 @@ export default function ResumoExecutivoPage() {
         {isLoading ? (
           <div className="flex flex-col items-center justify-center py-24 gap-3">
             <Loader2 className="h-10 w-10 animate-spin text-brand-accent" />
-            <p className="text-sm text-slate-500 dark:text-slate-400 font-medium">Carregando resumo executivo...</p>
+            <p className="text-sm text-neutral-500 dark:text-neutral-400 font-medium">Carregando resumo executivo...</p>
           </div>
         ) : currentSlideIdx === 0 ? (
           /* SLIDE 1: CAPA OFICIAL COM FOCO TOTAL NO PROJETO */
@@ -395,9 +374,7 @@ export default function ResumoExecutivoPage() {
                 <div className="text-3xl sm:text-4xl font-black tracking-widest text-brand dark:text-white">
                   {brand.shortName}
                 </div>
-                <div className="text-xs sm:text-sm font-bold tracking-[0.25em] text-slate-500 dark:text-slate-300 uppercase mt-0.5">
-                  PARTICIPAÇÕES
-                </div>
+                {brand.tagline && <div className="text-xs sm:text-sm font-bold tracking-[0.25em] text-neutral-500 dark:text-neutral-300 uppercase mt-0.5">{brand.tagline}</div>}
               </div>
 
               <h1 className="text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight text-brand dark:text-white uppercase leading-tight pt-1">
@@ -411,10 +388,10 @@ export default function ResumoExecutivoPage() {
             {/* Grid de KPIs Executivos em Duas Linhas (2x2) */}
             <div className="grid grid-cols-2 gap-3 sm:gap-4 max-w-2xl mx-auto w-full">
               {/* Linha 1 - Card 1: Total */}
-              <div className="bg-white dark:bg-brand-surface border border-slate-200 dark:border-white/10 rounded-2xl p-3.5 sm:p-4 space-y-0.5 shadow-2xs">
-                <span className="text-xs text-slate-500 dark:text-slate-300 font-bold uppercase tracking-wider">Total Apontamentos</span>
+              <div className="bg-white dark:bg-brand-surface border border-neutral-200 dark:border-white/10 rounded-2xl p-3.5 sm:p-4 space-y-0.5 shadow-2xs">
+                <span className="text-xs text-neutral-500 dark:text-neutral-300 font-bold uppercase tracking-wider">Total Apontamentos</span>
                 <p className="text-2xl sm:text-3xl font-black text-brand dark:text-white">{totalApontamentos}</p>
-                <span className="text-[11px] text-slate-400 dark:text-slate-400 block">Cadastrados no sistema</span>
+                <span className="text-[11px] text-neutral-400 dark:text-neutral-400 block">Cadastrados no sistema</span>
               </div>
 
               {/* Linha 1 - Card 2: Resolvidos */}
@@ -440,7 +417,7 @@ export default function ResumoExecutivoPage() {
             </div>
 
             {/* Box de Configuração da Sequência / Ordem dos Conflitos na Capa */}
-            <div className="bg-white dark:bg-brand-surface border border-slate-200 dark:border-white/10 rounded-2xl p-3.5 sm:p-4 shadow-2xs space-y-2.5 max-w-2xl mx-auto w-full">
+            <div className="bg-white dark:bg-brand-surface border border-neutral-200 dark:border-white/10 rounded-2xl p-3.5 sm:p-4 shadow-2xs space-y-2.5 max-w-2xl mx-auto w-full">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div className="flex items-center gap-2.5">
                   <div className="p-2 rounded-xl bg-brand-accent/15 text-brand-accent-hover dark:text-brand-accent-light shrink-0 border border-brand-accent/20">
@@ -450,12 +427,12 @@ export default function ResumoExecutivoPage() {
                     <div className="text-xs font-black text-brand dark:text-white uppercase tracking-wider flex items-center gap-2">
                       Ordem dos Conflitos ({orderedApontamentos.length} Slides)
                       {sortCriteria === 'manual' && (
-                        <span className="text-[10px] bg-cyan-100 dark:bg-brand-accent/30 text-brand-accent-hover dark:text-brand-accent-light px-2 py-0.2 rounded-full font-bold">
+                        <span className="text-[10px] bg-neutral-100 dark:bg-brand-accent/30 text-brand-accent-hover dark:text-brand-accent-light px-2 py-0.2 rounded-full font-bold">
                           Manual
                         </span>
                       )}
                     </div>
-                    <p className="text-[11px] text-slate-500 dark:text-slate-300">
+                    <p className="text-[11px] text-neutral-500 dark:text-neutral-300">
                       Critério de sequência para a apresentação
                     </p>
                   </div>
@@ -466,7 +443,7 @@ export default function ResumoExecutivoPage() {
                     <SelectNative
                       value={sortCriteria}
                       onChange={(e) => setSortCriteria(e.target.value as SortCriteria)}
-                      className="h-8 text-xs font-semibold rounded-xl bg-slate-50 dark:bg-brand-bg border-slate-200 dark:border-brand-surface"
+                      className="h-8 text-xs font-semibold rounded-xl bg-neutral-50 dark:bg-brand-bg border-neutral-200 dark:border-brand-surface"
                     >
                       {SORT_OPTIONS.map((opt) => (
                         <option key={opt.value} value={opt.value}>
@@ -500,8 +477,8 @@ export default function ResumoExecutivoPage() {
               >
                 Iniciar Apresentação do Resumo <ChevronRight className="h-5 w-5" />
               </Button>
-              <span className="text-xs text-slate-500 dark:text-slate-300">
-                Pressione a seta <kbd className="bg-slate-200 dark:bg-brand-surface px-1.5 py-0.5 rounded font-mono font-semibold text-brand dark:text-white">→</kbd> ou barra de espaço para avançar os slides.
+              <span className="text-xs text-neutral-500 dark:text-neutral-300">
+                Pressione a seta <kbd className="bg-neutral-200 dark:bg-brand-surface px-1.5 py-0.5 rounded font-mono font-semibold text-brand dark:text-white">→</kbd> ou barra de espaço para avançar os slides.
               </span>
             </div>
           </div>
@@ -531,7 +508,7 @@ export default function ResumoExecutivoPage() {
                 {/* COLUNA ESQUERDA: VISUALIZADOR DE IMAGENS */}
                 <div className="lg:col-span-7 flex flex-col justify-between space-y-3 h-full max-h-[calc(100vh-160px)]">
                   {/* Moldura da Foto */}
-                  <div className="relative rounded-2xl border border-slate-200 dark:border-brand-surface overflow-hidden bg-brand-bg shadow-xl flex-1 min-h-[300px] max-h-[480px] flex items-center justify-center group">
+                  <div className="relative rounded-2xl border border-neutral-200 dark:border-brand-surface overflow-hidden bg-brand-bg shadow-xl flex-1 min-h-[300px] max-h-[480px] flex items-center justify-center group">
                     {currentDisplayImage ? (
                       /* eslint-disable-next-line @next/next/no-img-element */
                       <img
@@ -540,7 +517,7 @@ export default function ResumoExecutivoPage() {
                         className="w-full h-full object-contain p-2"
                       />
                     ) : (
-                      <div className="flex flex-col items-center gap-2 text-slate-400">
+                      <div className="flex flex-col items-center gap-2 text-neutral-400">
                         <Images className="h-12 w-12 text-brand-accent" />
                         <span className="text-xs uppercase font-semibold">Sem Imagem Anexada</span>
                       </div>
@@ -548,7 +525,7 @@ export default function ResumoExecutivoPage() {
                   </div>
 
                   {/* Seletor de Galeria entre Problema e Solução + Miniaturas */}
-                  <div className="flex items-center justify-between bg-white dark:bg-brand-surface p-2 rounded-xl border border-slate-200 dark:border-brand-surface shadow-2xs shrink-0">
+                  <div className="flex items-center justify-between bg-white dark:bg-brand-surface p-2 rounded-xl border border-neutral-200 dark:border-brand-surface shadow-2xs shrink-0">
                     <div className="flex items-center gap-2">
                       <button
                         type="button"
@@ -559,7 +536,7 @@ export default function ResumoExecutivoPage() {
                         className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all flex items-center gap-1.5 cursor-pointer ${
                           activeImageTab === 'apontamento'
                             ? 'bg-brand-accent text-white shadow-2xs font-bold'
-                            : 'text-slate-600 dark:text-slate-300 hover:text-brand dark:hover:text-white'
+                            : 'text-neutral-600 dark:text-neutral-300 hover:text-brand dark:hover:text-white'
                         }`}
                       >
                         <Images className="h-3.5 w-3.5" /> Fotos Conflito ({listImagensApt.length})
@@ -575,7 +552,7 @@ export default function ResumoExecutivoPage() {
                           className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all flex items-center gap-1.5 cursor-pointer ${
                             activeImageTab === 'solucao'
                               ? 'bg-emerald-500 text-white shadow-2xs font-bold'
-                              : 'text-slate-600 dark:text-slate-300 hover:text-brand dark:hover:text-white'
+                              : 'text-neutral-600 dark:text-neutral-300 hover:text-brand dark:hover:text-white'
                           }`}
                         >
                           <Lightbulb className="h-3.5 w-3.5" /> Fotos Solução ({listImagensSol.length})
@@ -594,7 +571,7 @@ export default function ResumoExecutivoPage() {
                             className={`w-9 h-9 rounded-md overflow-hidden border-2 shrink-0 transition-all cursor-pointer ${
                               activeImageIdx === idx
                                 ? 'border-brand-accent scale-105'
-                                : 'border-slate-200 dark:border-slate-700 opacity-50 hover:opacity-100'
+                                : 'border-neutral-200 dark:border-neutral-700 opacity-50 hover:opacity-100'
                             }`}
                           >
                             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -640,16 +617,16 @@ export default function ResumoExecutivoPage() {
                     </div>
 
                     {/* Projeto, Disciplinas e Localização */}
-                    <div className="flex flex-col gap-1.5 bg-white dark:bg-brand-surface p-3 rounded-xl border border-slate-200 dark:border-white/10 text-xs shadow-2xs">
+                    <div className="flex flex-col gap-1.5 bg-white dark:bg-brand-surface p-3 rounded-xl border border-neutral-200 dark:border-white/10 text-xs shadow-2xs">
                       {currentApontamento.projetos?.nome && (
                         <div className="flex items-center gap-1.5 font-bold text-brand-accent-hover dark:text-brand-accent-light">
                           <FolderKanban className="h-4 w-4" />
                           <span className="truncate">{currentApontamento.projetos.nome}</span>
                         </div>
                       )}
-                      <div className="flex flex-wrap items-center gap-1.5 text-slate-700 dark:text-slate-200 font-medium pt-1 border-t border-slate-100 dark:border-white/10">
+                      <div className="flex flex-wrap items-center gap-1.5 text-neutral-700 dark:text-neutral-200 font-medium pt-1 border-t border-neutral-100 dark:border-white/10">
                         <span className="text-brand-accent-hover dark:text-brand-accent-light font-extrabold">{currentApontamento.disciplina_origem}</span>
-                        <ArrowRight className="h-3.5 w-3.5 text-slate-400 shrink-0" />
+                        <ArrowRight className="h-3.5 w-3.5 text-neutral-400 shrink-0" />
                         <div className="flex flex-wrap items-center gap-1">
                           {getDisciplinasDestino(currentApontamento).map((dest) => (
                             <span key={dest} className="text-rose-600 dark:text-rose-400 font-extrabold bg-rose-50 dark:bg-rose-950/40 px-1.5 py-0.5 rounded text-[11px] border border-rose-200/50 dark:border-rose-900/50">
@@ -659,7 +636,7 @@ export default function ResumoExecutivoPage() {
                         </div>
                       </div>
                       {(currentApontamento.pavimento || currentApontamento.localizacao) && (
-                        <div className="flex items-center gap-1.5 text-[11px] font-semibold text-slate-600 dark:text-slate-300 pt-1 border-t border-slate-100 dark:border-white/10 truncate">
+                        <div className="flex items-center gap-1.5 text-[11px] font-semibold text-neutral-600 dark:text-neutral-300 pt-1 border-t border-neutral-100 dark:border-white/10 truncate">
                           <Layers className="h-3.5 w-3.5 text-brand-accent shrink-0" />
                           <span className="truncate">
                             {[currentApontamento.pavimento, currentApontamento.localizacao].filter(Boolean).join(' • ')}
@@ -670,11 +647,11 @@ export default function ResumoExecutivoPage() {
 
                     {/* Descrição do Problema (Adapta-se ao tamanho sem quebrar o layout) */}
                     <div className="space-y-1">
-                      <span className="text-[10px] font-bold text-slate-500 dark:text-slate-300 uppercase tracking-wider block">
+                      <span className="text-[10px] font-bold text-neutral-500 dark:text-neutral-300 uppercase tracking-wider block">
                         Descrição Técnica do Conflito
                       </span>
-                      <div className="bg-white/95 dark:bg-brand-surface/70 p-3.5 rounded-xl border border-slate-200 dark:border-white/10 max-h-48 overflow-y-auto shadow-2xs">
-                        <p className="text-slate-800 dark:text-slate-200 text-xs sm:text-sm leading-relaxed whitespace-pre-wrap">
+                      <div className="bg-white/95 dark:bg-brand-surface/70 p-3.5 rounded-xl border border-neutral-200 dark:border-white/10 max-h-48 overflow-y-auto shadow-2xs">
+                        <p className="text-neutral-800 dark:text-neutral-200 text-xs sm:text-sm leading-relaxed whitespace-pre-wrap">
                           {currentApontamento.descricao}
                         </p>
                       </div>
@@ -694,7 +671,7 @@ export default function ResumoExecutivoPage() {
                   </div>
 
                   {/* Botões de Ação e Reordenação Rápida no Slide */}
-                  <div className="pt-2 flex flex-wrap items-center justify-between gap-2 border-t border-slate-200 dark:border-brand-surface shrink-0 mt-2">
+                  <div className="pt-2 flex flex-wrap items-center justify-between gap-2 border-t border-neutral-200 dark:border-brand-surface shrink-0 mt-2">
                     <Button
                       variant={currentApontamento.status === 'Aberto' ? 'emerald' : 'outline'}
                       size="sm"
@@ -713,7 +690,7 @@ export default function ResumoExecutivoPage() {
                     </Button>
 
                     <div className="flex items-center gap-1.5">
-                      <span className="text-[10px] text-slate-400 font-mono hidden sm:inline">
+                      <span className="text-[10px] text-neutral-400 font-mono hidden sm:inline">
                         #{currentSlideIdx} de {orderedApontamentos.length}
                       </span>
                       <Button
@@ -723,7 +700,7 @@ export default function ResumoExecutivoPage() {
                         onClick={() => handleMoveCurrentSlide('up')}
                         disabled={currentSlideIdx <= 1}
                         title="Mover este conflito para antes (Slide anterior)"
-                        className="h-8 w-8 p-0 text-slate-500 hover:text-brand-accent disabled:opacity-30 cursor-pointer"
+                        className="h-8 w-8 p-0 text-neutral-500 hover:text-brand-accent disabled:opacity-30 cursor-pointer"
                       >
                         <ArrowUp className="h-3.5 w-3.5" />
                       </Button>
@@ -734,7 +711,7 @@ export default function ResumoExecutivoPage() {
                         onClick={() => handleMoveCurrentSlide('down')}
                         disabled={currentSlideIdx >= orderedApontamentos.length}
                         title="Mover este conflito para depois (Próximo slide)"
-                        className="h-8 w-8 p-0 text-slate-500 hover:text-brand-accent disabled:opacity-30 cursor-pointer"
+                        className="h-8 w-8 p-0 text-neutral-500 hover:text-brand-accent disabled:opacity-30 cursor-pointer"
                       >
                         <ArrowDown className="h-3.5 w-3.5" />
                       </Button>
@@ -744,7 +721,7 @@ export default function ResumoExecutivoPage() {
                         size="sm"
                         onClick={() => setIsReorderModalOpen(true)}
                         title="Organizar sequência dos conflitos"
-                        className="text-xs h-8 px-2 gap-1 text-slate-600 dark:text-slate-300 hover:border-brand-accent hover:text-brand-accent cursor-pointer"
+                        className="text-xs h-8 px-2 gap-1 text-neutral-600 dark:text-neutral-300 hover:border-brand-accent hover:text-brand-accent cursor-pointer"
                       >
                         <ArrowUpDown className="h-3 w-3" />
                         <span className="hidden sm:inline">Ordem</span>
@@ -759,7 +736,7 @@ export default function ResumoExecutivoPage() {
       </section>
 
       {/* BARRA INFERIOR DE NAVEGAÇÃO DOS SLIDES COM IDENTIDADE */}
-      <footer className="no-print bg-white/95 dark:bg-brand-bg/95 border-t border-slate-200 dark:border-brand-surface px-6 py-2.5 flex items-center justify-between backdrop-blur-md shrink-0 z-50">
+      <footer className="no-print bg-white/95 dark:bg-brand-bg/95 border-t border-neutral-200 dark:border-brand-surface px-6 py-2.5 flex items-center justify-between backdrop-blur-md shrink-0 z-50">
         <div className="flex items-center gap-2">
           <Button
             variant="outline"
@@ -771,7 +748,7 @@ export default function ResumoExecutivoPage() {
             <ChevronLeft className="h-4 w-4" /> Anterior
           </Button>
 
-          <span className="hidden sm:inline text-[11px] font-mono text-slate-400 dark:text-slate-400 pl-2">
+          <span className="hidden sm:inline text-[11px] font-mono text-neutral-400 dark:text-neutral-400 pl-2">
             {brand.website}
           </span>
         </div>
@@ -786,7 +763,7 @@ export default function ResumoExecutivoPage() {
               className={`h-2 rounded-full transition-all cursor-pointer ${
                 currentSlideIdx === idx
                   ? 'w-6 bg-brand-accent'
-                  : 'w-2 bg-slate-300 dark:bg-slate-700 hover:bg-slate-400 dark:hover:bg-slate-600'
+                  : 'w-2 bg-neutral-300 dark:bg-neutral-700 hover:bg-neutral-400 dark:hover:bg-neutral-600'
               }`}
               title={idx === 0 ? 'Capa do Resumo' : `Slide ${idx + 1}`}
             />
@@ -794,7 +771,7 @@ export default function ResumoExecutivoPage() {
         </div>
 
         <div className="flex items-center gap-3">
-          <span className="hidden lg:inline text-[10px] font-bold text-slate-400 uppercase tracking-widest">
+          <span className="hidden lg:inline text-[10px] font-bold text-neutral-400 uppercase tracking-widest">
             {brand.name.toUpperCase()}
           </span>
           <Button

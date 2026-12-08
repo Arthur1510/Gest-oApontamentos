@@ -9,7 +9,9 @@ import { Textarea } from '@/components/ui/textarea';
 import { Label } from '@/components/ui/label';
 import { SelectNative } from '@/components/ui/select-native';
 import { DISCIPLINAS_OPCOES, NovoApontamento, PrioridadeApontamento, StatusApontamento, Projeto, TipoConflito, TIPOS_CONFLITO_OPCOES, Apontamento, SUGESTOES_PAVIMENTOS, getDisciplinasDestino } from '@/types/apontamento';
-import { uploadImageToClashesBucket, supabase, isSupabaseConfigured, MOCK_PROJETOS } from '@/lib/supabase/client';
+import { uploadImage } from '@/lib/api/upload';
+import { unwrap } from '@/lib/backend/action-result';
+import { listProjetosAction } from '@/lib/actions/apontamentos';
 import { compressImage, formatFileSize, rotateImageFile, rotateImageUrl } from '@/lib/image-compression';
 import { brand } from '@/config/brand';
 
@@ -170,24 +172,11 @@ export function ApontamentoFormModal({
 
     const loadProjetos = async () => {
       setIsLoadingProjetos(true);
-      if (isSupabaseConfigured() && supabase) {
-        try {
-          const { data, error } = await supabase
-            .from('projetos')
-            .select('*')
-            .eq('status', 'Ativo')
-            .order('nome', { ascending: true });
-
-          if (error || !data) {
-            setProjetosOpcoes(MOCK_PROJETOS);
-          } else {
-            setProjetosOpcoes(data as Projeto[]);
-          }
-        } catch {
-          setProjetosOpcoes(MOCK_PROJETOS);
-        }
-      } else {
-        setProjetosOpcoes(MOCK_PROJETOS);
+      try {
+        setProjetosOpcoes(unwrap(await listProjetosAction({ somenteAtivos: true })));
+      } catch (err) {
+        console.error('Erro ao carregar projetos:', err);
+        setProjetosOpcoes([]);
       }
       setIsLoadingProjetos(false);
     };
@@ -400,18 +389,14 @@ export function ApontamentoFormModal({
       if (apontamentoImages.length > 0) {
         const filesToUpload = apontamentoImages.filter((i) => !i.isUrl && i.file);
         if (filesToUpload.length > 0) {
-          setUploadStatusText(`Enviando ${filesToUpload.length} foto(s) do apontamento para o Supabase...`);
+          setUploadStatusText(`Enviando ${filesToUpload.length} foto(s) do apontamento...`);
         }
         for (const item of apontamentoImages) {
           if (item.isUrl) {
             finalApontamentoUrls.push(item.previewUrl);
           } else if (item.file) {
-            if (isSupabaseConfigured() && supabase) {
-              const uploadedUrl = await uploadImageToClashesBucket(item.file);
-              if (uploadedUrl) finalApontamentoUrls.push(uploadedUrl);
-            } else {
-              finalApontamentoUrls.push(item.previewUrl);
-            }
+            const uploadedUrl = await uploadImage(item.file);
+            if (uploadedUrl) finalApontamentoUrls.push(uploadedUrl);
           }
         }
       }
@@ -421,18 +406,14 @@ export function ApontamentoFormModal({
       if (solucaoImages.length > 0) {
         const filesToUpload = solucaoImages.filter((i) => !i.isUrl && i.file);
         if (filesToUpload.length > 0) {
-          setUploadStatusText(`Enviando ${filesToUpload.length} foto(s) da solução para o Supabase...`);
+          setUploadStatusText(`Enviando ${filesToUpload.length} foto(s) da solução...`);
         }
         for (const item of solucaoImages) {
           if (item.isUrl) {
             finalSolucaoUrls.push(item.previewUrl);
           } else if (item.file) {
-            if (isSupabaseConfigured() && supabase) {
-              const uploadedUrl = await uploadImageToClashesBucket(item.file);
-              if (uploadedUrl) finalSolucaoUrls.push(uploadedUrl);
-            } else {
-              finalSolucaoUrls.push(item.previewUrl);
-            }
+            const uploadedUrl = await uploadImage(item.file);
+            if (uploadedUrl) finalSolucaoUrls.push(uploadedUrl);
           }
         }
       }
@@ -510,7 +491,7 @@ export function ApontamentoFormModal({
           <DialogTitle className="text-xl font-black text-brand dark:text-white">
             {isEditing ? 'Editar Apontamento' : 'Cadastrar Novo Apontamento'}
           </DialogTitle>
-          <DialogDescription className="text-slate-500 dark:text-slate-400">
+          <DialogDescription className="text-neutral-500 dark:text-neutral-400">
             {isEditing
               ? 'Altere as informações técnicas, disciplinas, prioridade, status e fotos deste apontamento.'
               : 'Registre uma interferência e anexe múltiplos prints do problema e da solução proposta.'}
@@ -551,15 +532,15 @@ export function ApontamentoFormModal({
               ))}
             </SelectNative>
             {isLoadingProjetos && (
-              <span className="text-[11px] text-slate-400">Carregando projetos do Supabase...</span>
+              <span className="text-[11px] text-neutral-400">Carregando projetos...</span>
             )}
           </div>
 
           {/* Localização e Pavimento */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-slate-50/80 dark:bg-brand-bg/60 p-3 rounded-xl border border-slate-200/80 dark:border-brand-surface">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-neutral-50/80 dark:bg-brand-bg/60 p-3 rounded-xl border border-neutral-200/80 dark:border-brand-surface">
             <div className="space-y-1.5">
               <div className="flex items-center justify-between">
-                <Label htmlFor="pavimento" className="flex items-center gap-1 font-semibold text-xs text-brand dark:text-slate-200">
+                <Label htmlFor="pavimento" className="flex items-center gap-1 font-semibold text-xs text-brand dark:text-neutral-200">
                   <Layers className="h-3.5 w-3.5 text-brand-accent" /> Pavimento / Nível
                 </Label>
                 <button
@@ -610,7 +591,7 @@ export function ApontamentoFormModal({
             </div>
 
             <div className="space-y-1.5">
-              <Label htmlFor="localizacao" className="flex items-center gap-1 font-semibold text-xs text-brand dark:text-slate-200">
+              <Label htmlFor="localizacao" className="flex items-center gap-1 font-semibold text-xs text-brand dark:text-neutral-200">
                 <MapPin className="h-3.5 w-3.5 text-brand-accent" /> Localização / Eixo / Ambiente
               </Label>
               <Input
@@ -639,7 +620,7 @@ export function ApontamentoFormModal({
           {/* Tipo do Conflito / Apontamento & Prioridade */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="space-y-1.5">
-              <Label htmlFor="tipo_conflito" className="flex items-center gap-1 font-medium text-slate-700 dark:text-slate-300">
+              <Label htmlFor="tipo_conflito" className="flex items-center gap-1 font-medium text-neutral-700 dark:text-neutral-300">
                 <ShieldAlert className="h-3.5 w-3.5 text-amber-500" /> Tipo de Apontamento *
               </Label>
               <SelectNative
@@ -671,12 +652,12 @@ export function ApontamentoFormModal({
           </div>
 
           {/* Seção de Disciplinas e Status */}
-          <div className="space-y-3 p-3.5 rounded-xl bg-slate-50/80 dark:bg-brand-bg/70 border border-slate-200/80 dark:border-brand-surface">
+          <div className="space-y-3 p-3.5 rounded-xl bg-neutral-50/80 dark:bg-brand-bg/70 border border-neutral-200/80 dark:border-brand-surface">
             {/* Disciplina de Origem e Status Inicial */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="space-y-1.5">
-                <Label htmlFor="disciplina_origem" className="text-xs font-bold text-brand dark:text-slate-200">
-                  Disciplina de Origem * <span className="text-[11px] font-normal text-slate-500">(quem detectou)</span>
+                <Label htmlFor="disciplina_origem" className="text-xs font-bold text-brand dark:text-neutral-200">
+                  Disciplina de Origem * <span className="text-[11px] font-normal text-neutral-500">(quem detectou)</span>
                 </Label>
                 <SelectNative
                   id="disciplina_origem"
@@ -692,7 +673,7 @@ export function ApontamentoFormModal({
               </div>
 
               <div className="space-y-1.5">
-                <Label htmlFor="status" className="text-xs font-bold text-brand dark:text-slate-200">
+                <Label htmlFor="status" className="text-xs font-bold text-brand dark:text-neutral-200">
                   Status Inicial *
                 </Label>
                 <SelectNative
@@ -707,11 +688,11 @@ export function ApontamentoFormModal({
             </div>
 
             {/* Disciplinas de Destino (Multi-Seleção com Toggle Chips) */}
-            <div className="space-y-2 pt-2 border-t border-slate-200/70 dark:border-brand-surface/70">
+            <div className="space-y-2 pt-2 border-t border-neutral-200/70 dark:border-brand-surface/70">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
-                  <Label className="text-xs font-bold text-brand dark:text-slate-200">
-                    Disciplinas de Destino * <span className="text-[11px] font-normal text-slate-500">(interferências / impactadas)</span>
+                  <Label className="text-xs font-bold text-brand dark:text-neutral-200">
+                    Disciplinas de Destino * <span className="text-[11px] font-normal text-neutral-500">(interferências / impactadas)</span>
                   </Label>
                   <span className="px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-rose-100 text-rose-800 dark:bg-rose-950/80 dark:text-rose-300 border border-rose-300 dark:border-rose-900/60">
                     {disciplinasDestino.length} selecionada{disciplinasDestino.length !== 1 ? 's' : ''}
@@ -726,18 +707,18 @@ export function ApontamentoFormModal({
                   >
                     Marcar todas
                   </button>
-                  <span className="text-slate-300 dark:text-slate-700">•</span>
+                  <span className="text-neutral-300 dark:text-neutral-700">•</span>
                   <button
                     type="button"
                     onClick={handleClearDestinos}
-                    className="font-semibold text-slate-500 hover:text-slate-700 dark:hover:text-slate-300 hover:underline cursor-pointer"
+                    className="font-semibold text-neutral-500 hover:text-neutral-700 dark:hover:text-neutral-300 hover:underline cursor-pointer"
                   >
                     Limpar
                   </button>
                 </div>
               </div>
 
-              <p className="text-[11px] text-slate-500 dark:text-slate-400">
+              <p className="text-[11px] text-neutral-500 dark:text-neutral-400">
                 Clique nas disciplinas impactadas para marcar ou desmarcar (seleção múltipla):
               </p>
 
@@ -755,14 +736,14 @@ export function ApontamentoFormModal({
                       className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs cursor-pointer transition-all border ${
                         isSelected
                           ? 'bg-rose-600 hover:bg-rose-700 text-white border-rose-700 shadow-xs font-bold'
-                          : 'bg-white hover:bg-slate-100 dark:bg-brand dark:hover:bg-brand-surface text-slate-700 dark:text-slate-200 border-slate-200 dark:border-brand-surface hover:border-rose-300 font-medium'
+                          : 'bg-white hover:bg-neutral-100 dark:bg-brand dark:hover:bg-brand-surface text-neutral-700 dark:text-neutral-200 border-neutral-200 dark:border-brand-surface hover:border-rose-300 font-medium'
                       }`}
                       title={isSelected ? `Desmarcar ${d}` : `Marcar ${d}`}
                     >
                       {isSelected ? (
                         <Check className="h-3.5 w-3.5 stroke-[3] shrink-0" />
                       ) : (
-                        <Plus className="h-3.5 w-3.5 text-slate-400 shrink-0" />
+                        <Plus className="h-3.5 w-3.5 text-neutral-400 shrink-0" />
                       )}
                       <span>{d}</span>
                       {isOrigem && (
@@ -770,7 +751,7 @@ export function ApontamentoFormModal({
                           className={`text-[10px] px-1 py-0.2 rounded font-normal ${
                             isSelected
                               ? 'bg-rose-800 text-rose-100'
-                              : 'bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-400'
+                              : 'bg-neutral-200 dark:bg-neutral-800 text-neutral-600 dark:text-neutral-400'
                           }`}
                         >
                           origem
@@ -802,12 +783,12 @@ export function ApontamentoFormModal({
             onClick={() => setPasteTarget('apontamento')}
             className={`space-y-3 pt-2 border rounded-2xl p-4 transition-all cursor-pointer ${
               activePasteTarget === 'apontamento'
-                ? 'border-brand-accent dark:border-brand-accent bg-cyan-50/20 dark:bg-brand-accent/10 ring-2 ring-brand-accent/20'
-                : 'border-slate-200 dark:border-brand-surface hover:border-brand-accent/50'
+                ? 'border-brand-accent dark:border-brand-accent bg-neutral-50/20 dark:bg-brand-accent/10 ring-2 ring-brand-accent/20'
+                : 'border-neutral-200 dark:border-brand-surface hover:border-brand-accent/50'
             }`}
           >
             <div className="flex items-center justify-between">
-              <Label className="flex items-center gap-2 text-xs font-bold text-brand dark:text-slate-200 uppercase tracking-wider">
+              <Label className="flex items-center gap-2 text-xs font-bold text-brand dark:text-neutral-200 uppercase tracking-wider">
                 <Images className="h-4 w-4 text-brand-accent dark:text-brand-accent-light" />
                 1. Fotos do Apontamento ({apontamentoImages.length})
               </Label>
@@ -817,7 +798,7 @@ export function ApontamentoFormModal({
                 className={`text-[11px] px-2 py-0.5 rounded-full font-bold transition-colors flex items-center gap-1 ${
                   activePasteTarget === 'apontamento'
                     ? 'bg-brand-accent text-white shadow-2xs'
-                    : 'bg-slate-100 text-slate-600 dark:bg-brand-surface dark:text-slate-300'
+                    : 'bg-neutral-100 text-neutral-600 dark:bg-brand-surface dark:text-neutral-300'
                 }`}
               >
                 {activePasteTarget === 'apontamento' && <Check className="h-3 w-3" />} Alvo ativo do Ctrl + V
@@ -914,8 +895,8 @@ export function ApontamentoFormModal({
                 ))}
               </div>
             ) : (
-              <p className="text-[11px] text-slate-500 dark:text-slate-400 italic">
-                Clique neste bloco e pressione <kbd className="font-mono bg-slate-200 dark:bg-brand-surface px-1 rounded">Ctrl + V</kbd> para colar prints do problema.
+              <p className="text-[11px] text-neutral-500 dark:text-neutral-400 italic">
+                Clique neste bloco e pressione <kbd className="font-mono bg-neutral-200 dark:bg-brand-surface px-1 rounded">Ctrl + V</kbd> para colar prints do problema.
               </p>
             )}
           </div>
@@ -953,7 +934,7 @@ export function ApontamentoFormModal({
               onChange={(e) => setSolucao(e.target.value)}
               onFocus={() => setPasteTarget('solucao')}
               rows={2}
-              className="border-emerald-200 dark:border-emerald-800/60 bg-white dark:bg-slate-950 rounded-xl text-xs"
+              className="border-emerald-200 dark:border-emerald-800/60 bg-white dark:bg-neutral-950 rounded-xl text-xs"
             />
 
             {/* Area de Dropzone/Upload para Imagens da Solucao */}
@@ -976,7 +957,7 @@ export function ApontamentoFormModal({
                     setPasteTarget('solucao');
                     solucaoFileInputRef.current?.click();
                   }}
-                  className="text-xs h-8 gap-1 border-dashed border-emerald-300 dark:border-emerald-800 hover:border-emerald-500 bg-white dark:bg-slate-950 text-emerald-800 dark:text-emerald-200"
+                  className="text-xs h-8 gap-1 border-dashed border-emerald-300 dark:border-emerald-800 hover:border-emerald-500 bg-white dark:bg-neutral-950 text-emerald-800 dark:text-emerald-200"
                 >
                   <Upload className="h-3 w-3 text-emerald-600" /> Anexar Fotos da Solução
                 </Button>
@@ -993,7 +974,7 @@ export function ApontamentoFormModal({
                         handleAddUrlImage('solucao', urlInputSolucao);
                       }
                     }}
-                    className="h-8 text-xs rounded-xl bg-white dark:bg-slate-950"
+                    className="h-8 text-xs rounded-xl bg-white dark:bg-neutral-950"
                   />
                   <Button
                     type="button"
@@ -1061,7 +1042,7 @@ export function ApontamentoFormModal({
                 <span>{uploadStatusText}</span>
               </div>
             ) : (
-              <span className="text-[11px] text-slate-400 hidden sm:inline font-medium">
+              <span className="text-[11px] text-neutral-400 hidden sm:inline font-medium">
                 * Campos obrigatórios
               </span>
             )}

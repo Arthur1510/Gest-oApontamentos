@@ -92,20 +92,20 @@ export function ReorderApontamentosModal({
     <Dialog open={isOpen} onOpenChange={(open) => !open && onClose()}>
       <DialogContent className="sm:max-w-3xl max-h-[90vh] flex flex-col p-0 overflow-hidden dark:bg-brand dark:border-brand-surface">
         {/* Header */}
-        <DialogHeader className="p-5 pb-3 border-b border-slate-200 dark:border-brand-surface bg-slate-50/70 dark:bg-brand-bg/60">
+        <DialogHeader className="p-5 pb-3 border-b border-neutral-200 dark:border-brand-surface bg-neutral-50/70 dark:bg-brand-bg/60">
           <div className="flex items-center gap-2 text-brand-accent dark:text-brand-accent-light text-xs font-bold uppercase tracking-wider">
             <ListOrdered className="h-4 w-4" /> Gestão de Sequência • Relatório & Apresentação
           </div>
           <DialogTitle className="text-xl font-black text-brand dark:text-white">
             {title} ({items.length} Apontamentos)
           </DialogTitle>
-          <DialogDescription className="text-xs text-slate-500 dark:text-slate-400">
+          <DialogDescription className="text-xs text-neutral-500 dark:text-neutral-400">
             {description}
           </DialogDescription>
 
           {/* Barra de Ordenação Automática Rápida */}
           <div className="pt-2">
-            <div className="text-[11px] font-bold text-slate-600 dark:text-slate-300 uppercase tracking-wider mb-1.5 flex items-center gap-1">
+            <div className="text-[11px] font-bold text-neutral-600 dark:text-neutral-300 uppercase tracking-wider mb-1.5 flex items-center gap-1">
               <Sparkles className="h-3 w-3 text-brand-accent" /> Ordenação Automática Pré-Definida:
             </div>
             <div className="flex flex-wrap gap-1.5">
@@ -161,8 +161,8 @@ export function ReorderApontamentosModal({
         {/* Lista de Itens para Reordenação */}
         <div className="flex-1 overflow-y-auto p-5 space-y-2 max-h-[52vh]">
           {items.length === 0 ? (
-            <div className="text-center py-10 text-slate-400 text-xs flex flex-col items-center gap-2">
-              <AlertCircle className="h-6 w-6 text-slate-400" />
+            <div className="text-center py-10 text-neutral-400 text-xs flex flex-col items-center gap-2">
+              <AlertCircle className="h-6 w-6 text-neutral-400" />
               Nenhum apontamento disponível para organizar.
             </div>
           ) : (
@@ -173,7 +173,7 @@ export function ReorderApontamentosModal({
               return (
                 <div
                   key={`reorder-item-${item.id}`}
-                  className="flex items-center justify-between gap-3 p-2.5 rounded-xl border border-slate-200 dark:border-brand-surface bg-white dark:bg-brand hover:border-brand-accent/60 dark:hover:border-brand-accent/60 transition-all shadow-2xs group"
+                  className="flex items-center justify-between gap-3 p-2.5 rounded-xl border border-neutral-200 dark:border-brand-surface bg-white dark:bg-brand hover:border-brand-accent/60 dark:hover:border-brand-accent/60 transition-all shadow-2xs group"
                 >
                   {/* Posição e Título */}
                   <div className="flex items-center gap-2.5 flex-1 min-w-0">
@@ -182,12 +182,12 @@ export function ReorderApontamentosModal({
                     </span>
 
                     <div className="min-w-0 flex-1">
-                      <p className="text-xs font-bold text-brand dark:text-slate-100 truncate">
+                      <p className="text-xs font-bold text-brand dark:text-neutral-100 truncate">
                         {item.titulo}
                       </p>
                       <div className="flex flex-wrap items-center gap-1.5 mt-0.5 text-[10.5px]">
                         {item.pavimento && (
-                          <span className="bg-slate-100 dark:bg-brand-bg text-slate-700 dark:text-slate-300 px-1.5 py-0.2 rounded font-medium truncate max-w-[180px]">
+                          <span className="bg-neutral-100 dark:bg-brand-bg text-neutral-700 dark:text-neutral-300 px-1.5 py-0.2 rounded font-medium truncate max-w-[180px]">
                             📍 {item.pavimento}
                           </span>
                         )}
@@ -197,12 +197,12 @@ export function ReorderApontamentosModal({
                               ? 'bg-rose-100 text-rose-800 dark:bg-rose-950/60 dark:text-rose-300'
                               : item.prioridade === 'Média'
                               ? 'bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300'
-                              : 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300'
+                              : 'bg-neutral-100 text-neutral-700 dark:bg-neutral-800 dark:text-neutral-300'
                           }`}
                         >
                           {item.prioridade}
                         </span>
-                        <span className="text-slate-400 text-[10px] truncate">
+                        <span className="text-neutral-400 text-[10px] truncate">
                           {item.disciplina_origem} ➔ {getDisciplinasDestino(item).join(', ')}
                         </span>
                       </div>
@@ -218,7 +218,7 @@ export function ReorderApontamentosModal({
                       onClick={() => handleMoveToExtreme(index, 'top')}
                       disabled={isFirst}
                       title="Mover para o Topo (Primeiro)"
-                      className="h-8 w-8 p-0 text-slate-500 hover:text-brand-accent disabled:opacity-30 cursor-pointer"
+                      className="h-8 w-8 p-0 text-neutral-500 hover:text-brand-accent disabled:opacity-30 cursor-pointer"
                     >
                       <ChevronsUp className="h-4 w-4" />
                     </Button>
@@ -229,7 +229,7 @@ export function ReorderApontamentosModal({
                       onClick={() => handleMove(index, 'up')}
                       disabled={isFirst}
                       title="Subir uma posição"
-                      className="h-8 w-8 p-0 border-slate-200 dark:border-brand-surface hover:border-brand-accent hover:text-brand-accent disabled:opacity-30 cursor-pointer"
+                      className="h-8 w-8 p-0 border-neutral-200 dark:border-brand-surface hover:border-brand-accent hover:text-brand-accent disabled:opacity-30 cursor-pointer"
                     >
                       <ArrowUp className="h-4 w-4" />
                     </Button>
@@ -240,7 +240,7 @@ export function ReorderApontamentosModal({
                       onClick={() => handleMove(index, 'down')}
                       disabled={isLast}
                       title="Descer uma posição"
-                      className="h-8 w-8 p-0 border-slate-200 dark:border-brand-surface hover:border-brand-accent hover:text-brand-accent disabled:opacity-30 cursor-pointer"
+                      className="h-8 w-8 p-0 border-neutral-200 dark:border-brand-surface hover:border-brand-accent hover:text-brand-accent disabled:opacity-30 cursor-pointer"
                     >
                       <ArrowDown className="h-4 w-4" />
                     </Button>
@@ -251,7 +251,7 @@ export function ReorderApontamentosModal({
                       onClick={() => handleMoveToExtreme(index, 'bottom')}
                       disabled={isLast}
                       title="Mover para o Fim (Último)"
-                      className="h-8 w-8 p-0 text-slate-500 hover:text-brand-accent disabled:opacity-30 cursor-pointer"
+                      className="h-8 w-8 p-0 text-neutral-500 hover:text-brand-accent disabled:opacity-30 cursor-pointer"
                     >
                       <ChevronsDown className="h-4 w-4" />
                     </Button>
@@ -263,8 +263,8 @@ export function ReorderApontamentosModal({
         </div>
 
         {/* Footer */}
-        <DialogFooter className="p-4 border-t border-slate-200 dark:border-brand-surface bg-slate-50/70 dark:bg-brand-bg/60 flex items-center justify-between sm:justify-between w-full">
-          <div className="text-[11px] text-slate-500 dark:text-slate-400 font-medium flex items-center gap-1.5">
+        <DialogFooter className="p-4 border-t border-neutral-200 dark:border-brand-surface bg-neutral-50/70 dark:bg-brand-bg/60 flex items-center justify-between sm:justify-between w-full">
+          <div className="text-[11px] text-neutral-500 dark:text-neutral-400 font-medium flex items-center gap-1.5">
             {activeCriteria === 'manual' ? (
               <span className="text-brand-accent font-bold">✨ Ordem manual personalizada aplicada</span>
             ) : (

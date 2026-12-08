@@ -103,10 +103,10 @@ export function MultiSelectFilter({
         onClick={() => setIsOpen(!isOpen)}
         className={cn(
           "w-full h-10 px-3.5 flex items-center justify-between rounded-xl text-xs font-semibold transition-all duration-200 cursor-pointer shadow-2xs border text-left",
-          "bg-white dark:bg-brand/80 text-brand dark:text-slate-100",
+          "bg-white dark:bg-brand/80 text-brand dark:text-neutral-100",
           selectedValues.length > 0
             ? "border-brand-accent ring-1 ring-brand-accent/30 dark:border-brand-accent"
-            : "border-slate-200 dark:border-brand-surface hover:border-brand-accent dark:hover:border-brand-accent",
+            : "border-neutral-200 dark:border-brand-surface hover:border-brand-accent dark:hover:border-brand-accent",
           variant === 'brand' && selectedValues.length > 0 && "bg-brand-accent/5 text-brand-accent-hover dark:text-brand-accent-light",
           variant === 'amber' && selectedValues.length > 0 && "border-amber-400 bg-amber-50/40 text-amber-900 dark:text-amber-200 dark:bg-amber-950/30",
           variant === 'emerald' && selectedValues.length > 0 && "border-emerald-400 bg-emerald-50/40 text-emerald-900 dark:text-emerald-200 dark:bg-emerald-950/30"
@@ -120,15 +120,15 @@ export function MultiSelectFilter({
             </span>
           )}
         </div>
-        <ChevronDown className={cn("h-4 w-4 text-slate-400 dark:text-slate-400 shrink-0 transition-transform duration-200", isOpen && "rotate-180")} />
+        <ChevronDown className={cn("h-4 w-4 text-neutral-400 dark:text-neutral-400 shrink-0 transition-transform duration-200", isOpen && "rotate-180")} />
       </button>
 
       {/* Menu Suspenso */}
       {isOpen && (
-        <div className="absolute z-50 mt-1.5 w-72 max-w-[90vw] sm:max-w-xs bg-white dark:bg-brand border border-slate-200 dark:border-brand-surface rounded-2xl shadow-xl p-2.5 space-y-2 animate-in fade-in-0 zoom-in-95 duration-150">
+        <div className="absolute z-50 mt-1.5 w-72 max-w-[90vw] sm:max-w-xs bg-white dark:bg-brand border border-neutral-200 dark:border-brand-surface rounded-2xl shadow-xl p-2.5 space-y-2 animate-in fade-in-0 zoom-in-95 duration-150">
           {/* Cabeçalho do Dropdown com Ações Rápidas */}
-          <div className="flex items-center justify-between pb-1.5 border-b border-slate-100 dark:border-brand-surface">
-            <span className="text-[11px] font-bold text-brand dark:text-slate-200 uppercase tracking-wider">
+          <div className="flex items-center justify-between pb-1.5 border-b border-neutral-100 dark:border-brand-surface">
+            <span className="text-[11px] font-bold text-brand dark:text-neutral-200 uppercase tracking-wider">
               {label}
             </span>
             <div className="flex items-center gap-2">
@@ -154,13 +154,13 @@ export function MultiSelectFilter({
           {/* Campo de Busca Interno se habilitado */}
           {searchable && options.length > 6 && (
             <div className="relative">
-              <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-slate-400" />
+              <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-neutral-400" />
               <input
                 type="text"
                 placeholder={`Pesquisar ${label.toLowerCase()}...`}
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
-                className="w-full h-8 pl-8 pr-2.5 text-xs rounded-lg bg-slate-50 dark:bg-brand-bg border border-slate-200 dark:border-brand-surface text-brand dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:border-brand-accent"
+                className="w-full h-8 pl-8 pr-2.5 text-xs rounded-lg bg-neutral-50 dark:bg-brand-bg border border-neutral-200 dark:border-brand-surface text-brand dark:text-neutral-100 placeholder:text-neutral-400 focus:outline-none focus:border-brand-accent"
               />
             </div>
           )}
@@ -174,7 +174,7 @@ export function MultiSelectFilter({
                 "flex items-center justify-between px-2.5 py-1.5 rounded-lg text-xs font-semibold cursor-pointer transition-colors",
                 isAllSelected
                   ? "bg-brand-accent/15 text-brand-accent-hover dark:text-brand-accent-light font-bold"
-                  : "text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-brand-surface"
+                  : "text-neutral-600 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-brand-surface"
               )}
             >
               <div className="flex items-center gap-2">
@@ -182,7 +182,7 @@ export function MultiSelectFilter({
                   "w-4 h-4 rounded flex items-center justify-center border transition-colors",
                   isAllSelected
                     ? "bg-brand-accent border-brand-accent text-white"
-                    : "border-slate-300 dark:border-slate-600 bg-transparent"
+                    : "border-neutral-300 dark:border-neutral-600 bg-transparent"
                 )}>
                   {isAllSelected && <Check className="h-3 w-3" />}
                 </div>
@@ -202,7 +202,7 @@ export function MultiSelectFilter({
                     "flex items-center justify-between px-2.5 py-1.5 rounded-lg text-xs font-semibold cursor-pointer transition-colors",
                     isChecked
                       ? "bg-brand-accent/15 text-brand-accent-hover dark:text-brand-accent-light font-bold"
-                      : "text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-brand-surface"
+                      : "text-neutral-600 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-brand-surface"
                   )}
                 >
                   <div className="flex items-center gap-2 truncate">
@@ -210,7 +210,7 @@ export function MultiSelectFilter({
                       "w-4 h-4 rounded flex items-center justify-center border transition-colors shrink-0",
                       isChecked
                         ? "bg-brand-accent border-brand-accent text-white"
-                        : "border-slate-300 dark:border-slate-600 bg-transparent"
+                        : "border-neutral-300 dark:border-neutral-600 bg-transparent"
                     )}>
                       {isChecked && <Check className="h-3 w-3" />}
                     </div>
@@ -218,7 +218,7 @@ export function MultiSelectFilter({
                   </div>
 
                   {opt.count !== undefined && (
-                    <span className="text-[10px] text-slate-400 font-mono ml-1 shrink-0">
+                    <span className="text-[10px] text-neutral-400 font-mono ml-1 shrink-0">
                       ({opt.count})
                     </span>
                   )}
@@ -227,15 +227,15 @@ export function MultiSelectFilter({
             })}
 
             {filteredOptions.length === 0 && (
-              <p className="text-[11px] text-slate-400 text-center py-2">
+              <p className="text-[11px] text-neutral-400 text-center py-2">
                 Nenhum item encontrado.
               </p>
             )}
           </div>
 
           {/* Rodapé com Botão de Concluir */}
-          <div className="pt-1.5 border-t border-slate-100 dark:border-brand-surface flex items-center justify-between">
-            <span className="text-[10px] text-slate-400 font-medium">
+          <div className="pt-1.5 border-t border-neutral-100 dark:border-brand-surface flex items-center justify-between">
+            <span className="text-[10px] text-neutral-400 font-medium">
               {selectedValues.length === 0
                 ? 'Todos incluídos'
                 : `${selectedValues.length} selecionado(s)`}

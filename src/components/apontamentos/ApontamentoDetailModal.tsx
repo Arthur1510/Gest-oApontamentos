@@ -9,7 +9,9 @@ import { Textarea } from '@/components/ui/textarea';
 import { Input } from '@/components/ui/input';
 import { Apontamento, getDisciplinasDestino } from '@/types/apontamento';
 import { formatDate } from '@/lib/utils';
-import { supabase, isSupabaseConfigured, uploadImageToClashesBucket } from '@/lib/supabase/client';
+import { uploadImage } from '@/lib/api/upload';
+import { unwrap } from '@/lib/backend/action-result';
+import { updateApontamentoAction } from '@/lib/actions/apontamentos';
 import { compressImage, formatFileSize, rotateImageUrl, rotateImageFile } from '@/lib/image-compression';
 import { ImageLightboxModal } from './ImageLightboxModal';
 
@@ -122,7 +124,7 @@ export function ApontamentoDetailModal({
 
       for (const item of newSolucaoFiles) {
         if (item.file) {
-          const url = await uploadImageToClashesBucket(item.file);
+          const url = await uploadImage(item.file);
           if (url) uploadedUrls.push(url);
         } else if (item.previewUrl) {
           uploadedUrls.push(item.previewUrl);
@@ -132,20 +134,17 @@ export function ApontamentoDetailModal({
       const finalSolucaoList = [...solucaoImagesList, ...uploadedUrls];
       const primarySolucaoUrl = finalSolucaoList[0] || null;
 
+      unwrap(
+        await updateApontamentoAction(apontamento.id, {
+          solucao: solucaoTexto.trim() || null,
+          url_imagem_solucao: primarySolucaoUrl,
+          imagens_solucao: finalSolucaoList,
+        })
+      );
+
       apontamento.solucao = solucaoTexto.trim();
       apontamento.url_imagem_solucao = primarySolucaoUrl;
       apontamento.imagens_solucao = finalSolucaoList;
-
-      if (isSupabaseConfigured() && supabase) {
-        await supabase
-          .from('apontamentos')
-          .update({
-            solucao: solucaoTexto.trim() || null,
-            url_imagem_solucao: primarySolucaoUrl,
-            imagens_solucao: finalSolucaoList,
-          })
-          .eq('id', apontamento.id);
-      }
 
       if (onUpdateSolucao) {
         onUpdateSolucao(apontamento.id, solucaoTexto.trim(), primarySolucaoUrl, finalSolucaoList);
@@ -164,22 +163,21 @@ export function ApontamentoDetailModal({
       setIsRotating(true);
       const targetUrl = allApontamentoImages[selectedApontamentoImageIdx];
       const rotatedDataUrl = await rotateImageUrl(targetUrl, 90);
+      // Envia a imagem girada ao storage em vez de gravar o base64 no banco.
+      const rotatedUrl = await uploadImage(rotatedDataUrl, 'rotacionada');
 
       const updatedList = [...allApontamentoImages];
-      updatedList[selectedApontamentoImageIdx] = rotatedDataUrl;
+      updatedList[selectedApontamentoImageIdx] = rotatedUrl;
+
+      unwrap(
+        await updateApontamentoAction(apontamento.id, {
+          imagens_apontamento: updatedList,
+          url_imagem: updatedList[0] || null,
+        })
+      );
 
       apontamento.imagens_apontamento = updatedList;
       apontamento.url_imagem = updatedList[0] || null;
-
-      if (isSupabaseConfigured() && supabase) {
-        await supabase
-          .from('apontamentos')
-          .update({
-            imagens_apontamento: updatedList,
-            url_imagem: updatedList[0] || null,
-          })
-          .eq('id', apontamento.id);
-      }
       setPasteNotice('Imagem girada 90° com sucesso! 🔄');
       setTimeout(() => setPasteNotice(''), 3000);
     } catch (err) {
@@ -224,7 +222,7 @@ export function ApontamentoDetailModal({
                 </Badge>
               )}
             </div>
-            <div className="flex items-center gap-1.5 text-xs text-slate-500">
+            <div className="flex items-center gap-1.5 text-xs text-neutral-500">
               <Calendar className="h-3.5 w-3.5" />
               {formatDate(apontamento.created_at)}
             </div>
@@ -237,13 +235,13 @@ export function ApontamentoDetailModal({
 
         {/* Informações da Rota de Disciplina e Localização */}
         <div className="space-y-2">
-          <div className="flex flex-wrap items-center gap-3 bg-slate-50 dark:bg-brand-bg p-3 rounded-xl border border-slate-200/80 dark:border-brand-surface text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-300">
-            <span className="text-slate-500 uppercase text-[11px] font-bold tracking-wider shrink-0">Origem:</span>
-            <span className="px-2.5 py-1 rounded bg-white dark:bg-brand border border-slate-200 dark:border-brand-surface shadow-2xs font-extrabold text-brand-accent dark:text-brand-accent-light">
+          <div className="flex flex-wrap items-center gap-3 bg-neutral-50 dark:bg-brand-bg p-3 rounded-xl border border-neutral-200/80 dark:border-brand-surface text-xs sm:text-sm font-medium text-neutral-700 dark:text-neutral-300">
+            <span className="text-neutral-500 uppercase text-[11px] font-bold tracking-wider shrink-0">Origem:</span>
+            <span className="px-2.5 py-1 rounded bg-white dark:bg-brand border border-neutral-200 dark:border-brand-surface shadow-2xs font-extrabold text-brand-accent dark:text-brand-accent-light">
               {apontamento.disciplina_origem}
             </span>
-            <ArrowRight className="h-4 w-4 text-slate-400 shrink-0" />
-            <span className="text-slate-500 uppercase text-[11px] font-bold tracking-wider shrink-0">
+            <ArrowRight className="h-4 w-4 text-neutral-400 shrink-0" />
+            <span className="text-neutral-500 uppercase text-[11px] font-bold tracking-wider shrink-0">
               {getDisciplinasDestino(apontamento).length > 1 ? 'Destinos:' : 'Destino:'}
             </span>
             <div className="flex flex-wrap items-center gap-1.5">
@@ -260,20 +258,20 @@ export function ApontamentoDetailModal({
 
           {/* Pavimento e Localização */}
           {(apontamento.pavimento || apontamento.localizacao) && (
-            <div className="flex flex-wrap items-center gap-2 px-3 py-2 rounded-xl bg-slate-100/70 dark:bg-brand border border-slate-200/70 dark:border-brand-surface text-xs">
+            <div className="flex flex-wrap items-center gap-2 px-3 py-2 rounded-xl bg-neutral-100/70 dark:bg-brand border border-neutral-200/70 dark:border-brand-surface text-xs">
               {apontamento.pavimento && (
-                <span className="inline-flex items-center gap-1 font-semibold text-brand dark:text-slate-200">
+                <span className="inline-flex items-center gap-1 font-semibold text-brand dark:text-neutral-200">
                   <Layers className="h-3.5 w-3.5 text-brand-accent" />
-                  <span className="text-slate-500 font-normal">Pavimento:</span> {apontamento.pavimento}
+                  <span className="text-neutral-500 font-normal">Pavimento:</span> {apontamento.pavimento}
                 </span>
               )}
               {apontamento.pavimento && apontamento.localizacao && (
-                <span className="text-slate-300 dark:text-slate-600">•</span>
+                <span className="text-neutral-300 dark:text-neutral-600">•</span>
               )}
               {apontamento.localizacao && (
-                <span className="inline-flex items-center gap-1 font-semibold text-brand dark:text-slate-200">
+                <span className="inline-flex items-center gap-1 font-semibold text-brand dark:text-neutral-200">
                   <MapPin className="h-3.5 w-3.5 text-brand-accent" />
-                  <span className="text-slate-500 font-normal">Local:</span> {apontamento.localizacao}
+                  <span className="text-neutral-500 font-normal">Local:</span> {apontamento.localizacao}
                 </span>
               )}
             </div>
@@ -284,7 +282,7 @@ export function ApontamentoDetailModal({
         {allApontamentoImages.length > 0 && (
           <div className="space-y-2">
             <div className="flex items-center justify-between">
-              <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider flex items-center gap-1.5">
+              <span className="text-[11px] font-bold text-neutral-500 uppercase tracking-wider flex items-center gap-1.5">
                 <Images className="h-3.5 w-3.5 text-brand-accent dark:text-brand-accent-light" />
                 Galeria de Fotos do Apontamento ({allApontamentoImages.length})
               </span>
@@ -335,7 +333,7 @@ export function ApontamentoDetailModal({
                 );
                 setIsLightboxOpen(true);
               }}
-              className="relative rounded-2xl border border-slate-200 dark:border-brand-surface overflow-hidden bg-brand-bg group cursor-zoom-in"
+              className="relative rounded-2xl border border-neutral-200 dark:border-brand-surface overflow-hidden bg-brand-bg group cursor-zoom-in"
               title="Clique para ampliar a foto"
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -378,7 +376,7 @@ export function ApontamentoDetailModal({
                     className={`relative rounded-lg overflow-hidden border-2 shrink-0 w-16 h-16 transition-all ${
                       selectedApontamentoImageIdx === idx
                         ? 'border-brand-accent ring-2 ring-brand-accent/30 scale-105'
-                        : 'border-slate-300 dark:border-brand-surface opacity-60 hover:opacity-100'
+                        : 'border-neutral-300 dark:border-brand-surface opacity-60 hover:opacity-100'
                     }`}
                   >
                     {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -392,8 +390,8 @@ export function ApontamentoDetailModal({
 
         {/* Descrição Técnica */}
         <div className="space-y-1.5 py-1">
-          <h4 className="text-xs font-semibold text-slate-500 uppercase tracking-wider">Descrição Técnica</h4>
-          <p className="text-slate-700 dark:text-slate-300 text-sm whitespace-pre-wrap leading-relaxed bg-slate-50/50 dark:bg-slate-900/50 p-3.5 rounded-xl border border-slate-200/60 dark:border-slate-800">
+          <h4 className="text-xs font-semibold text-neutral-500 uppercase tracking-wider">Descrição Técnica</h4>
+          <p className="text-neutral-700 dark:text-neutral-300 text-sm whitespace-pre-wrap leading-relaxed bg-neutral-50/50 dark:bg-neutral-900/50 p-3.5 rounded-xl border border-neutral-200/60 dark:border-neutral-800">
             {apontamento.descricao}
           </p>
         </div>
@@ -430,7 +428,7 @@ export function ApontamentoDetailModal({
                 value={solucaoTexto}
                 onChange={(e) => setSolucaoTexto(e.target.value)}
                 rows={3}
-                className="text-xs bg-white dark:bg-slate-950 border-emerald-300 dark:border-emerald-800 rounded-xl"
+                className="text-xs bg-white dark:bg-neutral-950 border-emerald-300 dark:border-emerald-800 rounded-xl"
               />
 
               {/* Upload ou Ctrl + V de Múltiplas Fotos da Solução */}
@@ -463,7 +461,7 @@ export function ApontamentoDetailModal({
                     variant="outline"
                     size="sm"
                     onClick={() => solucaoFileInputRef.current?.click()}
-                    className="text-xs h-8 border-emerald-300 dark:border-emerald-800 bg-white dark:bg-slate-950 text-emerald-800 dark:text-emerald-200"
+                    className="text-xs h-8 border-emerald-300 dark:border-emerald-800 bg-white dark:bg-neutral-950 text-emerald-800 dark:text-emerald-200"
                   >
                     <Upload className="h-3 w-3 mr-1" /> Selecionar Imagens
                   </Button>
@@ -473,7 +471,7 @@ export function ApontamentoDetailModal({
                       placeholder="URL da imagem da solução..."
                       value={urlInputSolucao}
                       onChange={(e) => setUrlInputSolucao(e.target.value)}
-                      className="h-8 text-xs rounded-xl bg-white dark:bg-slate-950"
+                      className="h-8 text-xs rounded-xl bg-white dark:bg-neutral-950"
                     />
                     <Button
                       type="button"
@@ -495,7 +493,7 @@ export function ApontamentoDetailModal({
                 {/* Dropzone para colar com Ctrl + V */}
                 <div
                   onClick={() => solucaoFileInputRef.current?.click()}
-                  className="border-2 border-dashed border-emerald-300 dark:border-emerald-800 hover:border-emerald-500 rounded-xl p-3 text-center cursor-pointer bg-white dark:bg-slate-950 transition-colors"
+                  className="border-2 border-dashed border-emerald-300 dark:border-emerald-800 hover:border-emerald-500 rounded-xl p-3 text-center cursor-pointer bg-white dark:bg-neutral-950 transition-colors"
                 >
                   <p className="text-xs text-emerald-700 dark:text-emerald-300 flex items-center justify-center gap-1.5 font-medium">
                     <Upload className="h-3.5 w-3.5" /> Clique para selecionar ou cole prints da Solução com <kbd className="font-mono bg-emerald-100 dark:bg-emerald-900 px-1 rounded">Ctrl + V</kbd>
@@ -506,7 +504,7 @@ export function ApontamentoDetailModal({
                 {(solucaoImagesList.length > 0 || newSolucaoFiles.length > 0) && (
                   <div className="flex flex-wrap gap-2 pt-1">
                     {solucaoImagesList.map((url, idx) => (
-                      <div key={`existing-sol-${idx}`} className="relative rounded-lg overflow-hidden border border-emerald-300 w-14 h-14 bg-slate-950">
+                      <div key={`existing-sol-${idx}`} className="relative rounded-lg overflow-hidden border border-emerald-300 w-14 h-14 bg-neutral-950">
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img src={url} alt="Solução" className="w-full h-full object-cover" />
                         <button
@@ -520,7 +518,7 @@ export function ApontamentoDetailModal({
                       </div>
                     ))}
                     {newSolucaoFiles.map((item, idx) => (
-                      <div key={`new-sol-${idx}`} className="relative rounded-lg overflow-hidden border border-emerald-400 w-14 h-14 bg-slate-950">
+                      <div key={`new-sol-${idx}`} className="relative rounded-lg overflow-hidden border border-emerald-400 w-14 h-14 bg-neutral-950">
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img src={item.previewUrl} alt="Nova Solução" className="w-full h-full object-cover" />
                         <button
@@ -561,7 +559,7 @@ export function ApontamentoDetailModal({
             </div>
           ) : (
             <div className="space-y-3">
-              <p className="text-slate-800 dark:text-slate-200 text-xs leading-relaxed font-normal whitespace-pre-wrap">
+              <p className="text-neutral-800 dark:text-neutral-200 text-xs leading-relaxed font-normal whitespace-pre-wrap">
                 {solucaoTexto || 'Nenhuma solução técnica por texto registrada ainda.'}
               </p>
 
@@ -580,7 +578,7 @@ export function ApontamentoDetailModal({
                       setLightboxSubtitle(apontamento.projetos?.nome || 'Foto da Solução Proposta');
                       setIsLightboxOpen(true);
                     }}
-                    className="relative rounded-xl border border-emerald-300 dark:border-emerald-800 overflow-hidden bg-slate-950 group cursor-zoom-in"
+                    className="relative rounded-xl border border-emerald-300 dark:border-emerald-800 overflow-hidden bg-neutral-950 group cursor-zoom-in"
                     title="Clique para ampliar a foto da solução"
                   >
                     {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -590,7 +588,7 @@ export function ApontamentoDetailModal({
                       className="w-full h-56 object-contain object-center max-h-72 group-hover:scale-[1.02] transition-transform duration-300"
                     />
                     <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity bg-black/25 pointer-events-none">
-                      <span className="px-3 py-1.5 rounded-full bg-slate-900/90 border border-emerald-500/60 text-emerald-300 text-xs font-bold flex items-center gap-1.5 shadow-xl backdrop-blur-xs">
+                      <span className="px-3 py-1.5 rounded-full bg-neutral-900/90 border border-emerald-500/60 text-emerald-300 text-xs font-bold flex items-center gap-1.5 shadow-xl backdrop-blur-xs">
                         <Maximize2 className="h-3.5 w-3.5" /> Clique para ampliar
                       </span>
                     </div>
@@ -604,7 +602,7 @@ export function ApontamentoDetailModal({
                         setLightboxSubtitle(apontamento.projetos?.nome || 'Foto da Solução Proposta');
                         setIsLightboxOpen(true);
                       }}
-                      className="absolute bottom-2 right-2 bg-slate-900/90 hover:bg-brand-accent text-white text-[11px] font-bold px-2 py-1 rounded backdrop-blur-sm flex items-center gap-1 z-10 transition-colors cursor-pointer"
+                      className="absolute bottom-2 right-2 bg-neutral-900/90 hover:bg-brand-accent text-white text-[11px] font-bold px-2 py-1 rounded backdrop-blur-sm flex items-center gap-1 z-10 transition-colors cursor-pointer"
                       title="Ampliar foto da solução"
                     >
                       <Maximize2 className="h-3 w-3" /> Ampliar

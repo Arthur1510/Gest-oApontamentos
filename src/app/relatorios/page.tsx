@@ -29,8 +29,9 @@ import {
   SlidersHorizontal,
 } from 'lucide-react';
 import { Apontamento, Projeto, DISCIPLINAS_OPCOES, TIPOS_CONFLITO_OPCOES, getDisciplinasDestino } from '@/types/apontamento';
-import { supabase, isSupabaseConfigured, MOCK_APONTAMENTOS, MOCK_PROJETOS } from '@/lib/supabase/client';
-import { SupabaseStatusBanner } from '@/components/apontamentos/SupabaseStatusBanner';
+import { unwrap } from '@/lib/backend/action-result';
+import { loadApontamentosAction } from '@/lib/actions/apontamentos';
+import { BackendStatusBanner } from '@/components/apontamentos/BackendStatusBanner';
 import { Button } from '@/components/ui/button';
 import { MultiSelectFilter } from '@/components/ui/multi-select-filter';
 import { DateRangeFilter } from '@/components/ui/date-range-filter';
@@ -194,47 +195,17 @@ export default function RelatoriosPage() {
   // Carregar Apontamentos e Projetos
   const fetchData = useCallback(async () => {
     setIsLoading(true);
-
-    if (isSupabaseConfigured() && supabase) {
-      try {
-        const { data: projData } = await supabase
-          .from('projetos')
-          .select('*')
-          .order('nome', { ascending: true });
-
-        if (projData) {
-          setProjetosList(projData as Projeto[]);
-        } else {
-          setProjetosList(MOCK_PROJETOS);
-        }
-
-        const { data, error } = await supabase
-          .from('apontamentos')
-          .select('*, projetos(nome)')
-          .order('created_at', { ascending: false });
-
-        if (error) {
-          console.error('Erro ao buscar apontamentos:', error);
-          setApontamentos(MOCK_APONTAMENTOS);
-        } else if (data) {
-          setApontamentos(data as Apontamento[]);
-        }
-      } catch (err) {
-        console.error('Falha de conexão:', err);
-        setApontamentos(MOCK_APONTAMENTOS);
-        setProjetosList(MOCK_PROMOTES_FALLBACK(MOCK_PROJETOS));
-      }
-    } else {
-      setApontamentos(MOCK_APONTAMENTOS);
-      setProjetosList(MOCK_PROJETOS);
+    try {
+      const { projetos, apontamentos: lista } = unwrap(await loadApontamentosAction());
+      setProjetosList(projetos);
+      setApontamentos(lista);
+    } catch (err) {
+      console.error('Erro ao carregar apontamentos:', err);
+      setApontamentos([]);
+    } finally {
+      setIsLoading(false);
     }
-
-    setIsLoading(false);
   }, []);
-
-  function MOCK_PROMOTES_FALLBACK(mock: Projeto[]) {
-    return mock;
-  }
 
   useEffect(() => {
     const init = async () => {
@@ -426,15 +397,15 @@ export default function RelatoriosPage() {
   const totalPaginasPDF = orderedApontamentos.length + 1; // 1 Capa + N Páginas
 
   return (
-    <main className="min-h-screen bg-slate-100 dark:bg-slate-950 text-slate-900 dark:text-slate-100 py-8 px-3 sm:px-6 lg:px-8">
+    <main className="min-h-screen bg-neutral-100 dark:bg-neutral-950 text-neutral-900 dark:text-neutral-100 py-8 px-3 sm:px-6 lg:px-8">
       <div className="max-w-7xl mx-auto space-y-6">
-        {/* Banner de status Supabase (no-print) */}
+        {/* Banner de status do banco de dados (no-print) */}
         <div className="no-print">
-          <SupabaseStatusBanner />
+          <BackendStatusBanner />
         </div>
 
         {/* Cabeçalho do Relatório */}
-        <div className="no-print flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-200/80 dark:border-brand-surface">
+        <div className="no-print flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-neutral-200/80 dark:border-brand-surface">
           <div>
             <div className="flex items-center gap-2 text-brand-accent dark:text-brand-accent-light font-bold text-xs uppercase tracking-wider">
               <FileText className="h-4 w-4" /> Gestão BIM • Relatórios & Exportação PDF
@@ -442,7 +413,7 @@ export default function RelatoriosPage() {
             <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-brand dark:text-white mt-1">
               Relatórios de Compatibilização Técnica
             </h1>
-            <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">
+            <p className="text-sm text-neutral-500 dark:text-neutral-400 mt-1">
               Geração de relatórios executivos no padrão A4 oficial para reuniões de projeto e diretoria.
             </p>
           </div>
@@ -459,9 +430,9 @@ export default function RelatoriosPage() {
         </div>
 
         {/* 1. Painel de Filtros (no-print) */}
-        <div className="no-print bg-white dark:bg-brand/90 border border-slate-200/80 dark:border-brand-surface rounded-2xl p-4 shadow-2xs space-y-3">
+        <div className="no-print bg-white dark:bg-brand/90 border border-neutral-200/80 dark:border-brand-surface rounded-2xl p-4 shadow-2xs space-y-3">
           <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2 text-xs font-extrabold text-brand dark:text-slate-100 uppercase tracking-wider">
+            <div className="flex items-center gap-2 text-xs font-extrabold text-brand dark:text-neutral-100 uppercase tracking-wider">
               <Filter className="h-3.5 w-3.5 text-brand-accent dark:text-brand-accent-light" /> 1. Filtrar Conteúdo do Relatório (Multi-Seleção & Data)
             </div>
             {(selectedProjetos.length > 0 || selectedStatus.length > 0 || selectedDisciplinasOrigem.length > 0 || selectedDisciplinasDestino.length > 0 || selectedTiposConflito.length > 0 || Boolean(dataInicio || dataFim)) && (
@@ -469,7 +440,7 @@ export default function RelatoriosPage() {
                 variant="ghost"
                 size="sm"
                 onClick={resetFilters}
-                className="text-xs font-semibold text-slate-500 hover:text-rose-500 dark:text-slate-400 dark:hover:text-rose-400 h-7 gap-1"
+                className="text-xs font-semibold text-neutral-500 hover:text-rose-500 dark:text-neutral-400 dark:hover:text-rose-400 h-7 gap-1"
               >
                 <RefreshCw className="h-3 w-3" /> Limpar Filtros
               </Button>
@@ -479,7 +450,7 @@ export default function RelatoriosPage() {
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3">
             {/* Multi-Select de Projeto */}
             <div>
-              <label className="block text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-1 uppercase tracking-wider">Projetos:</label>
+              <label className="block text-[11px] font-bold text-neutral-500 dark:text-neutral-400 mb-1 uppercase tracking-wider">Projetos:</label>
               <MultiSelectFilter
                 label="Projeto"
                 placeholder="Todos"
@@ -493,7 +464,7 @@ export default function RelatoriosPage() {
 
             {/* Multi-Select de Tipo de Apontamento */}
             <div>
-              <label className="block text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-1 uppercase tracking-wider">Tipo:</label>
+              <label className="block text-[11px] font-bold text-neutral-500 dark:text-neutral-400 mb-1 uppercase tracking-wider">Tipo:</label>
               <MultiSelectFilter
                 label="Tipo"
                 placeholder="Todos"
@@ -507,7 +478,7 @@ export default function RelatoriosPage() {
 
             {/* Multi-Select de Status */}
             <div>
-              <label className="block text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-1 uppercase tracking-wider">Status:</label>
+              <label className="block text-[11px] font-bold text-neutral-500 dark:text-neutral-400 mb-1 uppercase tracking-wider">Status:</label>
               <MultiSelectFilter
                 label="Status"
                 placeholder="Todos"
@@ -523,7 +494,7 @@ export default function RelatoriosPage() {
 
             {/* Multi-Select de Disciplina de Origem */}
             <div>
-              <label className="block text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-1 uppercase tracking-wider">Disc. Origem:</label>
+              <label className="block text-[11px] font-bold text-neutral-500 dark:text-neutral-400 mb-1 uppercase tracking-wider">Disc. Origem:</label>
               <MultiSelectFilter
                 label="Disc. Origem"
                 placeholder="Todas"
@@ -537,7 +508,7 @@ export default function RelatoriosPage() {
 
             {/* Multi-Select de Disciplina de Destino */}
             <div>
-              <label className="block text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-1 uppercase tracking-wider">Disc. Destino:</label>
+              <label className="block text-[11px] font-bold text-neutral-500 dark:text-neutral-400 mb-1 uppercase tracking-wider">Disc. Destino:</label>
               <MultiSelectFilter
                 label="Disc. Destino"
                 placeholder="Todas"
@@ -551,7 +522,7 @@ export default function RelatoriosPage() {
 
             {/* Filtro de Intervalo de Datas */}
             <div>
-              <label className="block text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-1 uppercase tracking-wider">Período / Data:</label>
+              <label className="block text-[11px] font-bold text-neutral-500 dark:text-neutral-400 mb-1 uppercase tracking-wider">Período / Data:</label>
               <DateRangeFilter
                 label="Data"
                 placeholder="Todas"
@@ -568,21 +539,21 @@ export default function RelatoriosPage() {
         </div>
 
         {/* 2. Painel de Organização, Sequência, Tamanho e Quantidade de Fotos (no-print) */}
-        <div className="no-print bg-white dark:bg-brand/90 border border-slate-200/80 dark:border-brand-surface rounded-2xl p-4 shadow-2xs flex flex-col xl:flex-row xl:items-center justify-between gap-4">
+        <div className="no-print bg-white dark:bg-brand/90 border border-neutral-200/80 dark:border-brand-surface rounded-2xl p-4 shadow-2xs flex flex-col xl:flex-row xl:items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <div className="p-2.5 rounded-xl bg-brand-accent/15 text-brand-accent-hover dark:text-brand-accent-light shrink-0 border border-brand-accent/20 shadow-2xs">
               <ListOrdered className="h-5 w-5" />
             </div>
             <div>
-              <div className="text-xs font-black text-brand dark:text-slate-100 uppercase tracking-wider flex items-center gap-2">
+              <div className="text-xs font-black text-brand dark:text-neutral-100 uppercase tracking-wider flex items-center gap-2">
                 2. Configurações de Imagens & Sequência ({orderedApontamentos.length} Pranchas)
                 {sortCriteria === 'manual' && (
-                  <span className="text-[10px] bg-cyan-100 dark:bg-brand-accent/30 text-brand-accent-hover dark:text-brand-accent-light px-2 py-0.2 rounded-full font-bold">
+                  <span className="text-[10px] bg-neutral-100 dark:bg-brand-accent/30 text-brand-accent-hover dark:text-brand-accent-light px-2 py-0.2 rounded-full font-bold">
                     Ordem Manual
                   </span>
                 )}
               </div>
-              <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
+              <p className="text-[11px] text-neutral-500 dark:text-neutral-400 mt-0.5">
                 Defina o padrão global de quantidade e tamanho das imagens no A4 ou personalize prancha por prancha.
               </p>
             </div>
@@ -591,7 +562,7 @@ export default function RelatoriosPage() {
           <div className="flex flex-wrap items-center gap-2.5 w-full xl:w-auto">
             {/* Seletor Global de Fotos Padrão no Quadro */}
             <div className="flex items-center gap-1.5">
-              <label htmlFor="global-photo-count" className="font-bold text-slate-600 dark:text-slate-300 text-[11px] uppercase tracking-wider shrink-0 flex items-center gap-1">
+              <label htmlFor="global-photo-count" className="font-bold text-neutral-600 dark:text-neutral-300 text-[11px] uppercase tracking-wider shrink-0 flex items-center gap-1">
                 <Images className="h-3.5 w-3.5 text-brand-accent" /> Fotos:
               </label>
               <div className="w-36 sm:w-40">
@@ -601,7 +572,7 @@ export default function RelatoriosPage() {
                   onChange={(e) => {
                     setGlobalDefaultImageCount(e.target.value);
                   }}
-                  className="h-8 text-xs font-semibold rounded-xl bg-slate-50 dark:bg-brand-bg border-slate-200 dark:border-brand-surface"
+                  className="h-8 text-xs font-semibold rounded-xl bg-neutral-50 dark:bg-brand-bg border-neutral-200 dark:border-brand-surface"
                 >
                   <option value="2">2 Fotos (Padrão)</option>
                   <option value="1">1 Foto (Foco Único)</option>
@@ -614,8 +585,8 @@ export default function RelatoriosPage() {
             </div>
 
             {/* Seletor Global de Tamanho das Imagens de Conflito em Botões Pílula Compactos */}
-            <div className="flex items-center gap-1.5 bg-slate-50 dark:bg-brand-bg px-2 py-1 rounded-xl border border-slate-200 dark:border-brand-surface">
-              <span className="font-bold text-slate-600 dark:text-slate-300 text-[11px] uppercase tracking-wider shrink-0 flex items-center gap-1">
+            <div className="flex items-center gap-1.5 bg-neutral-50 dark:bg-brand-bg px-2 py-1 rounded-xl border border-neutral-200 dark:border-brand-surface">
+              <span className="font-bold text-neutral-600 dark:text-neutral-300 text-[11px] uppercase tracking-wider shrink-0 flex items-center gap-1">
                 <SlidersHorizontal className="h-3.5 w-3.5 text-brand-accent" /> Conflito:
               </span>
               <div className="flex items-center gap-0.5">
@@ -665,7 +636,7 @@ export default function RelatoriosPage() {
 
             {/* Seletor de Ordenação */}
             <div className="flex items-center gap-1.5">
-              <label htmlFor="sort-criteria" className="font-bold text-slate-600 dark:text-slate-300 text-[11px] uppercase tracking-wider shrink-0">
+              <label htmlFor="sort-criteria" className="font-bold text-neutral-600 dark:text-neutral-300 text-[11px] uppercase tracking-wider shrink-0">
                 Ordem:
               </label>
               <div className="w-36 sm:w-40">
@@ -676,7 +647,7 @@ export default function RelatoriosPage() {
                     const val = e.target.value as SortCriteria;
                     setSortCriteria(val);
                   }}
-                  className="h-8 text-xs font-semibold rounded-xl bg-slate-50 dark:bg-brand-bg border-slate-200 dark:border-brand-surface"
+                  className="h-8 text-xs font-semibold rounded-xl bg-neutral-50 dark:bg-brand-bg border-neutral-200 dark:border-brand-surface"
                 >
                   {SORT_OPTIONS.map((opt) => (
                     <option key={opt.value} value={opt.value}>
@@ -703,13 +674,13 @@ export default function RelatoriosPage() {
         {isLoading ? (
           <div className="flex flex-col items-center justify-center py-20 gap-3">
             <Loader2 className="h-8 w-8 animate-spin text-brand-accent" />
-            <p className="text-xs text-slate-500 font-medium">Montando relatório técnico A4...</p>
+            <p className="text-xs text-neutral-500 font-medium">Montando relatório técnico A4...</p>
           </div>
         ) : orderedApontamentos.length === 0 ? (
           /* Estado Vazio */
-          <div className="bg-white dark:bg-brand/80 border border-dashed border-slate-300 dark:border-brand-surface rounded-2xl p-12 text-center flex flex-col items-center justify-center gap-3">
+          <div className="bg-white dark:bg-brand/80 border border-dashed border-neutral-300 dark:border-brand-surface rounded-2xl p-12 text-center flex flex-col items-center justify-center gap-3">
             <p className="text-sm font-bold text-brand dark:text-white">Nenhum apontamento encontrado para este filtro.</p>
-            <p className="text-xs text-slate-500">Tente ajustar ou limpar os filtros para gerar o relatório impresso.</p>
+            <p className="text-xs text-neutral-500">Tente ajustar ou limpar os filtros para gerar o relatório impresso.</p>
             <Button variant="outline" size="sm" onClick={resetFilters} className="text-xs mt-2">
               Limpar Filtros
             </Button>
@@ -718,7 +689,7 @@ export default function RelatoriosPage() {
           /* CONTEUDO DO RELATORIO PARA VISUALIZAR E IMPRIMIR */
           <div className="space-y-4">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 no-print px-1">
-              <span className="text-xs font-bold text-slate-500 dark:text-slate-400">
+              <span className="text-xs font-bold text-neutral-500 dark:text-neutral-400">
                 Visualização do Documento A4 ({orderedApontamentos.length} apontamentos • {totalPaginasPDF} páginas)
               </span>
               <span className="text-[11px] text-brand-accent font-semibold flex items-center gap-1.5">
@@ -731,13 +702,13 @@ export default function RelatoriosPage() {
               {/* PAGINA 1: CAPA INSTITUCIONAL (FOLHA A4 PADRÃO) */}
               <div
                 style={{ color: 'var(--color-brand)', backgroundColor: '#ffffff' }}
-                className="report-a4-page w-[210mm] min-h-[296mm] max-h-[296.8mm] h-[296.8mm] p-5 sm:p-6 bg-white text-brand mx-auto flex flex-col justify-between border border-slate-300 shadow-xl print:shadow-none print:border-none print:m-0 box-border rounded-none dark:bg-white dark:text-brand break-after-page font-sans relative overflow-hidden shrink-0"
+                className="report-a4-page w-[210mm] min-h-[296mm] max-h-[296.8mm] h-[296.8mm] p-5 sm:p-6 bg-white text-brand mx-auto flex flex-col justify-between border border-neutral-300 shadow-xl print:shadow-none print:border-none print:m-0 box-border rounded-none dark:bg-white dark:text-brand break-after-page font-sans relative overflow-hidden shrink-0"
               >
                 {/* Faixa decorativa topo */}
                 <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-brand-accent to-brand-secondary" />
 
                 {/* Topo da Capa */}
-                <div className="flex items-center justify-between border-b border-slate-300 pb-2 text-[11px] text-slate-600 font-sans shrink-0">
+                <div className="flex items-center justify-between border-b border-neutral-300 pb-2 text-[11px] text-neutral-600 font-sans shrink-0">
                   <span className="font-bold text-brand uppercase">RELATÓRIO TÉCNICO DE COMPATIBILIZAÇÃO</span>
                   <span className="font-extrabold text-brand-accent uppercase truncate max-w-[220px]">{projetoSelecionadoNome}</span>
                   <span>{dataAtualFormatada}</span>
@@ -749,9 +720,7 @@ export default function RelatoriosPage() {
                     <div className="px-4 py-1.5 rounded-xl bg-brand text-white flex items-center justify-center shadow-md border border-brand-accent/30">
                       <span className="text-2xl font-black tracking-widest">{brand.shortName}</span>
                     </div>
-                    <div className="text-[11px] font-black tracking-[0.25em] text-brand uppercase">
-                      PARTICIPAÇÕES
-                    </div>
+                    {brand.tagline && <div className="text-[11px] font-black tracking-[0.25em] text-brand uppercase">{brand.tagline}</div>}
                   </div>
 
                   <div className="space-y-1.5 py-1">
@@ -762,19 +731,19 @@ export default function RelatoriosPage() {
                     <p className="text-base sm:text-lg font-bold text-brand-accent uppercase tracking-wide pt-1">
                       {projetoSelecionadoNome}
                     </p>
-                    <p className="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">
+                    <p className="text-[11px] font-semibold text-neutral-500 uppercase tracking-wider">
                       GESTÃO E CONTROLE DE APONTAMENTOS BIM 2026
                     </p>
                   </div>
 
                   {/* Resumo e Filtros da Capa */}
-                  <div className="max-w-md w-full mx-auto bg-slate-50 p-4 rounded-xl border border-slate-200 text-xs space-y-2 font-sans">
-                    <div className="font-bold text-xs text-brand border-b border-slate-200 pb-1.5 flex items-center justify-between">
+                  <div className="max-w-md w-full mx-auto bg-neutral-50 p-4 rounded-xl border border-neutral-200 text-xs space-y-2 font-sans">
+                    <div className="font-bold text-xs text-brand border-b border-neutral-200 pb-1.5 flex items-center justify-between">
                       <span>Total de Apontamentos Selecionados:</span>
                       <span className="text-brand-accent font-black text-sm">{orderedApontamentos.length}</span>
                     </div>
 
-                    <div className="space-y-1 text-slate-600 text-left text-[11px]">
+                    <div className="space-y-1 text-neutral-600 text-left text-[11px]">
                       <p className="font-bold text-brand">Filtros Aplicados no Documento:</p>
                       <p>• <strong>Projetos:</strong> {selectedProjetos.length > 0 ? projetosList.filter(p => selectedProjetos.includes(p.id)).map(p => p.nome).join(', ') : 'Todos os Projetos'}</p>
                       <p>• <strong>Status:</strong> {selectedStatus.length > 0 ? selectedStatus.join(', ') : 'Todos os Status'}</p>
@@ -787,8 +756,8 @@ export default function RelatoriosPage() {
                 </div>
 
                 {/* Rodapé da Capa */}
-                <div className="flex items-center justify-between border-t border-slate-300 pt-2 text-[10px] text-slate-600 font-sans shrink-0">
-                  <span className="font-semibold text-slate-600 uppercase">{projetoSelecionadoNome}</span>
+                <div className="flex items-center justify-between border-t border-neutral-300 pt-2 text-[10px] text-neutral-600 font-sans shrink-0">
+                  <span className="font-semibold text-neutral-600 uppercase">{projetoSelecionadoNome}</span>
                   <span className="font-bold text-brand">Pág 1 de {totalPaginasPDF}</span>
                 </div>
               </div>
@@ -848,20 +817,20 @@ export default function RelatoriosPage() {
                 return (
                   <div key={`rel-page-container-${apontamento.id}`} className="w-full flex flex-col items-center group print:block print:w-[210mm] print:m-0 print:p-0">
                     {/* Barra Superior de Controle e Customização da Prancha (no-print) */}
-                    <div className="no-print w-full max-w-[210mm] flex flex-col gap-2 mb-2 px-3.5 py-2.5 bg-white/95 dark:bg-brand/95 backdrop-blur-xs rounded-xl border border-slate-200/90 dark:border-brand-surface text-xs shadow-2xs">
+                    <div className="no-print w-full max-w-[210mm] flex flex-col gap-2 mb-2 px-3.5 py-2.5 bg-white/95 dark:bg-brand/95 backdrop-blur-xs rounded-xl border border-neutral-200/90 dark:border-brand-surface text-xs shadow-2xs">
                       {/* Linha 1: Identificação da Prancha & Navegação */}
-                      <div className="flex items-center justify-between gap-2 border-b border-slate-200/70 dark:border-brand-surface/70 pb-2">
+                      <div className="flex items-center justify-between gap-2 border-b border-neutral-200/70 dark:border-brand-surface/70 pb-2">
                         <div className="flex items-center gap-2 min-w-0">
                           <span className="px-2 py-0.5 rounded-md bg-brand text-brand-accent-light text-[10.5px] font-black font-mono shrink-0">
                             Prancha #{index + 1}
                           </span>
-                          <span className="font-bold text-brand dark:text-slate-200 text-xs truncate max-w-[240px] sm:max-w-[420px]" title={apontamento.titulo}>
+                          <span className="font-bold text-brand dark:text-neutral-200 text-xs truncate max-w-[240px] sm:max-w-[420px]" title={apontamento.titulo}>
                             {apontamento.titulo}
                           </span>
                         </div>
 
                         {/* Botões de Posição da Prancha no Relatório */}
-                        <div className="flex items-center gap-0.5 shrink-0 bg-slate-100 dark:bg-brand-bg p-0.5 rounded-lg border border-slate-200 dark:border-brand-surface">
+                        <div className="flex items-center gap-0.5 shrink-0 bg-neutral-100 dark:bg-brand-bg p-0.5 rounded-lg border border-neutral-200 dark:border-brand-surface">
                           <Button
                             type="button"
                             variant="ghost"
@@ -869,7 +838,7 @@ export default function RelatoriosPage() {
                             onClick={() => handleMoveItemToExtreme(index, 'top')}
                             disabled={isFirst}
                             title="Mover para a primeira posição (Topo)"
-                            className="h-6 w-6 p-0 text-slate-500 hover:text-brand-accent disabled:opacity-20 cursor-pointer"
+                            className="h-6 w-6 p-0 text-neutral-500 hover:text-brand-accent disabled:opacity-20 cursor-pointer"
                           >
                             <ChevronsUp className="h-3.5 w-3.5" />
                           </Button>
@@ -880,7 +849,7 @@ export default function RelatoriosPage() {
                             onClick={() => handleMoveItem(index, 'up')}
                             disabled={isFirst}
                             title="Subir uma posição"
-                            className="h-6 text-[11px] px-1.5 gap-1 font-semibold text-slate-600 dark:text-slate-300 hover:text-brand-accent disabled:opacity-20 cursor-pointer"
+                            className="h-6 text-[11px] px-1.5 gap-1 font-semibold text-neutral-600 dark:text-neutral-300 hover:text-brand-accent disabled:opacity-20 cursor-pointer"
                           >
                             <ArrowUp className="h-3 w-3" /> Subir
                           </Button>
@@ -891,7 +860,7 @@ export default function RelatoriosPage() {
                             onClick={() => handleMoveItem(index, 'down')}
                             disabled={isLast}
                             title="Descer uma posição"
-                            className="h-6 text-[11px] px-1.5 gap-1 font-semibold text-slate-600 dark:text-slate-300 hover:text-brand-accent disabled:opacity-20 cursor-pointer"
+                            className="h-6 text-[11px] px-1.5 gap-1 font-semibold text-neutral-600 dark:text-neutral-300 hover:text-brand-accent disabled:opacity-20 cursor-pointer"
                           >
                             <ArrowDown className="h-3 w-3" /> Descer
                           </Button>
@@ -902,7 +871,7 @@ export default function RelatoriosPage() {
                             onClick={() => handleMoveItemToExtreme(index, 'bottom')}
                             disabled={isLast}
                             title="Mover para a última posição (Fim)"
-                            className="h-6 w-6 p-0 text-slate-500 hover:text-brand-accent disabled:opacity-20 cursor-pointer"
+                            className="h-6 w-6 p-0 text-neutral-500 hover:text-brand-accent disabled:opacity-20 cursor-pointer"
                           >
                             <ChevronsDown className="h-3.5 w-3.5" />
                           </Button>
@@ -913,13 +882,13 @@ export default function RelatoriosPage() {
                       <div className="flex flex-wrap items-center justify-between gap-2 pt-0.5">
                         {/* 1. Controle de Quantidade de Fotos */}
                         {totalAvailablePhotos > 0 && (
-                          <div className="flex items-center gap-1 bg-slate-100 dark:bg-brand-bg p-1 rounded-lg border border-slate-200 dark:border-brand-surface">
-                            <span className="text-[10px] font-bold text-slate-600 dark:text-slate-300 px-1 flex items-center gap-1 shrink-0">
+                          <div className="flex items-center gap-1 bg-neutral-100 dark:bg-brand-bg p-1 rounded-lg border border-neutral-200 dark:border-brand-surface">
+                            <span className="text-[10px] font-bold text-neutral-600 dark:text-neutral-300 px-1 flex items-center gap-1 shrink-0">
                               <Images className="h-3.5 w-3.5 text-brand-accent" />
                               <span>{countToShow}/{totalAvailablePhotos} fotos</span>
                             </span>
 
-                            <div className="flex items-center gap-0.5 pl-1 border-l border-slate-200 dark:border-brand-surface">
+                            <div className="flex items-center gap-0.5 pl-1 border-l border-neutral-200 dark:border-brand-surface">
                               {/* Botão 1 Foto */}
                               <Button
                                 type="button"
@@ -996,7 +965,7 @@ export default function RelatoriosPage() {
                                   size="sm"
                                   onClick={() => handleSetImageCount(apontamento.id, 0)}
                                   title="Ocultar fotos nesta prancha"
-                                  className="h-6 text-[10px] px-1 py-0 text-slate-400 hover:text-rose-500"
+                                  className="h-6 text-[10px] px-1 py-0 text-neutral-400 hover:text-rose-500"
                                 >
                                   0
                                 </Button>
@@ -1010,7 +979,7 @@ export default function RelatoriosPage() {
                                   size="sm"
                                   onClick={() => handleToggleImageLayout(apontamento.id)}
                                   title={layoutMode === 'grid2x2' ? 'Mudar para 4 colunas em linha' : 'Mudar para Grade 2x2'}
-                                  className="h-6 text-[10px] px-1.5 py-0 gap-1 border-slate-300 dark:border-brand-surface"
+                                  className="h-6 text-[10px] px-1.5 py-0 gap-1 border-neutral-300 dark:border-brand-surface"
                                 >
                                   {layoutMode === 'grid2x2' ? (
                                     <>
@@ -1032,7 +1001,7 @@ export default function RelatoriosPage() {
                                   size="sm"
                                   onClick={() => handleResetImageOrder(apontamento.id)}
                                   title="Restaurar ordem original das fotos"
-                                  className="h-6 text-[10px] px-1 py-0 text-slate-500 hover:text-rose-500"
+                                  className="h-6 text-[10px] px-1 py-0 text-neutral-500 hover:text-rose-500"
                                 >
                                   <RotateCcw className="h-3 w-3" />
                                 </Button>
@@ -1045,8 +1014,8 @@ export default function RelatoriosPage() {
                         <div className="flex flex-wrap items-center gap-2">
                           {/* 2. Controle de Tamanho das Fotos de Conflito na Prancha (P, M, G, XG) */}
                           {countToShow > 0 && (
-                            <div className="flex items-center gap-1 bg-slate-100 dark:bg-brand-bg p-1 rounded-lg border border-slate-200 dark:border-brand-surface">
-                              <span className="text-[10px] font-bold text-slate-500 dark:text-slate-400 px-1 uppercase tracking-wider shrink-0 flex items-center gap-1">
+                            <div className="flex items-center gap-1 bg-neutral-100 dark:bg-brand-bg p-1 rounded-lg border border-neutral-200 dark:border-brand-surface">
+                              <span className="text-[10px] font-bold text-neutral-500 dark:text-neutral-400 px-1 uppercase tracking-wider shrink-0 flex items-center gap-1">
                                 <SlidersHorizontal className="h-3 w-3 text-brand-accent" /> Tam:
                               </span>
                               <div className="flex items-center gap-0.5">
@@ -1103,10 +1072,10 @@ export default function RelatoriosPage() {
                     {/* PRANCHA A4 (PÁGINA DO APONTAMENTO) */}
                     <div
                       style={{ color: 'var(--color-brand)', backgroundColor: '#ffffff' }}
-                      className="report-a4-page w-[210mm] min-h-[296mm] max-h-[296.8mm] h-[296.8mm] p-4 sm:p-5 bg-white text-brand mx-auto flex flex-col justify-between border border-slate-300 shadow-xl print:shadow-none print:border-none print:m-0 box-border rounded-none dark:bg-white dark:text-brand break-after-page font-sans overflow-hidden shrink-0"
+                      className="report-a4-page w-[210mm] min-h-[296mm] max-h-[296.8mm] h-[296.8mm] p-4 sm:p-5 bg-white text-brand mx-auto flex flex-col justify-between border border-neutral-300 shadow-xl print:shadow-none print:border-none print:m-0 box-border rounded-none dark:bg-white dark:text-brand break-after-page font-sans overflow-hidden shrink-0"
                     >
                       {/* Header Fixo do Topo da Prancha A4 */}
-                      <div className="border-b border-slate-400 pb-1.5 flex items-center justify-between text-[11px] text-slate-700 shrink-0">
+                      <div className="border-b border-neutral-400 pb-1.5 flex items-center justify-between text-[11px] text-neutral-700 shrink-0">
                         <span className="font-bold text-brand uppercase">RELATÓRIO DE COMPATIBILIZAÇÃO TÉCNICA</span>
                         <span className="font-black text-brand-accent uppercase truncate max-w-[200px]">
                           {nomeProjetoItem}
@@ -1117,7 +1086,7 @@ export default function RelatoriosPage() {
                       {/* Conteudo Principal do Apontamento com Fluxo Contínuo e Espaçamento Natural */}
                       <div className="space-y-2 py-1.5 flex-1 flex flex-col justify-start overflow-hidden">
                         {/* 1. Titulo do Apontamento (Quebra de Linha Natural + Status) */}
-                        <div className="flex items-center justify-between gap-3 border-b border-slate-300 pb-1.5 shrink-0">
+                        <div className="flex items-center justify-between gap-3 border-b border-neutral-300 pb-1.5 shrink-0">
                           <div className="flex items-center gap-2 flex-1 min-w-0">
                             <span className="inline-flex items-center justify-center px-2 py-0.5 rounded bg-brand text-white text-[11px] font-black shrink-0 leading-normal">
                               #{index + 1}
@@ -1143,12 +1112,12 @@ export default function RelatoriosPage() {
                         </div>
 
                         {/* 2. Metadados e Tags em 2 Linhas no Topo (Largura Total 100%) */}
-                        <div className="bg-slate-50 p-2 rounded-lg border border-slate-200 space-y-1 text-xs shrink-0">
+                        <div className="bg-neutral-50 p-2 rounded-lg border border-neutral-200 space-y-1 text-xs shrink-0">
                           {/* Linha 1 de Metadados: Prioridade | Tipo de Conflito | Disciplina Origem -> Destino */}
                           <div className="grid grid-cols-12 gap-2 items-center">
                             {/* Prioridade */}
                             <div className="col-span-3 flex items-center gap-1.5">
-                              <span className="text-[9px] text-slate-500 font-bold uppercase">Prioridade:</span>
+                              <span className="text-[9px] text-neutral-500 font-bold uppercase">Prioridade:</span>
                               <span
                                 className={`font-bold px-1.5 py-0.2 rounded text-[9.5px] inline-block ${
                                   apontamento.prioridade === 'Alta'
@@ -1164,7 +1133,7 @@ export default function RelatoriosPage() {
 
                             {/* Tipo de Apontamento */}
                             <div className="col-span-4 flex items-center gap-1 truncate">
-                              <span className="text-[9px] text-slate-500 font-bold uppercase shrink-0">Tipo:</span>
+                              <span className="text-[9px] text-neutral-500 font-bold uppercase shrink-0">Tipo:</span>
                               <span className="font-bold text-amber-900 text-[10px] truncate flex items-center gap-1">
                                 <ShieldAlert className="h-3 w-3 text-amber-600 shrink-0" />
                                 <span className="truncate">{apontamento.tipo_conflito || 'Conflito Físico'}</span>
@@ -1173,9 +1142,9 @@ export default function RelatoriosPage() {
 
                             {/* Disciplinas Origem -> Destinos */}
                             <div className="col-span-5 flex items-center gap-1.5 justify-end truncate">
-                              <span className="text-[9px] text-slate-500 font-bold uppercase shrink-0">Disciplinas:</span>
+                              <span className="text-[9px] text-neutral-500 font-bold uppercase shrink-0">Disciplinas:</span>
                               <span className="font-extrabold text-brand-accent-hover text-[10px] truncate">{apontamento.disciplina_origem}</span>
-                              <span className="text-slate-400 font-bold">➔</span>
+                              <span className="text-neutral-400 font-bold">➔</span>
                               <span className="font-extrabold text-rose-900 text-[10px] truncate" title={getDisciplinasDestino(apontamento).join(', ')}>
                                 {getDisciplinasDestino(apontamento).join(', ')}
                               </span>
@@ -1183,17 +1152,17 @@ export default function RelatoriosPage() {
                           </div>
 
                           {/* Linha 2 de Metadados: Localização / Pavimento | Data */}
-                          <div className="flex items-center justify-between border-t border-slate-200/80 pt-1 text-[10px]">
+                          <div className="flex items-center justify-between border-t border-neutral-200/80 pt-1 text-[10px]">
                             <div className="flex items-center gap-1.5 truncate max-w-[480px]">
-                              <span className="text-[9px] text-slate-500 font-bold uppercase shrink-0">Localização / Pavimento:</span>
+                              <span className="text-[9px] text-neutral-500 font-bold uppercase shrink-0">Localização / Pavimento:</span>
                               <span className="font-extrabold text-brand truncate" title={[apontamento.pavimento, apontamento.localizacao].filter(Boolean).join(' • ')}>
                                 {[apontamento.pavimento, apontamento.localizacao].filter(Boolean).join(' • ') || 'Geral / Não especificado'}
                               </span>
                             </div>
 
-                            <div className="flex items-center gap-1 text-slate-500 shrink-0 text-[9.5px]">
+                            <div className="flex items-center gap-1 text-neutral-500 shrink-0 text-[9.5px]">
                               <span className="font-bold uppercase text-[9px]">Data:</span>
-                              <span className="font-semibold text-slate-800">{formatDate(apontamento.created_at)}</span>
+                              <span className="font-semibold text-neutral-800">{formatDate(apontamento.created_at)}</span>
                             </div>
                           </div>
                         </div>
@@ -1202,11 +1171,11 @@ export default function RelatoriosPage() {
                         {countToShow > 0 && (
                           <div className="w-full shrink-0">
                             {displayedImages.length === 0 ? (
-                              <div className={`border-2 border-dashed border-slate-300 rounded-lg overflow-hidden bg-slate-50 flex flex-col items-center justify-center p-3 text-center ${
+                              <div className={`border-2 border-dashed border-neutral-300 rounded-lg overflow-hidden bg-neutral-50 flex flex-col items-center justify-center p-3 text-center ${
                                 isLongText ? 'h-[40mm]' : 'h-[50mm]'
                               }`}>
-                                <ImageIcon className="h-7 w-7 text-slate-400 opacity-60" />
-                                <p className="text-[9.5px] font-bold uppercase tracking-wider text-slate-400 mt-1">
+                                <ImageIcon className="h-7 w-7 text-neutral-400 opacity-60" />
+                                <p className="text-[9.5px] font-bold uppercase tracking-wider text-neutral-400 mt-1">
                                   Sem Imagem Anexada
                                 </p>
                               </div>
@@ -1318,11 +1287,11 @@ export default function RelatoriosPage() {
                         )}
 
                         {/* 4. Descrição Técnica do Conflito */}
-                        <div className="bg-slate-50 p-2 rounded-lg border border-slate-300 space-y-0.5 shrink-0">
-                          <span className="text-[10px] text-slate-700 font-bold uppercase block tracking-wider">
+                        <div className="bg-neutral-50 p-2 rounded-lg border border-neutral-300 space-y-0.5 shrink-0">
+                          <span className="text-[10px] text-neutral-700 font-bold uppercase block tracking-wider">
                             Descrição Técnica do Conflito:
                           </span>
-                          <p className="text-[11.5px] text-slate-800 leading-relaxed font-normal whitespace-pre-wrap break-words">
+                          <p className="text-[11.5px] text-neutral-800 leading-relaxed font-normal whitespace-pre-wrap break-words">
                             {apontamento.descricao}
                           </p>
                         </div>
@@ -1428,8 +1397,8 @@ export default function RelatoriosPage() {
                       </div>
 
                       {/* Rodape Fixo da Folha A4 */}
-                      <div className="border-t border-slate-400 pt-1.5 flex items-center justify-between text-[10px] text-slate-600 shrink-0">
-                        <span className="font-semibold text-slate-600 uppercase">{nomeProjetoItem}</span>
+                      <div className="border-t border-neutral-400 pt-1.5 flex items-center justify-between text-[10px] text-neutral-600 shrink-0">
+                        <span className="font-semibold text-neutral-600 uppercase">{nomeProjetoItem}</span>
                         <span className="font-bold text-brand">Pág {numPaginaAtual} de {totalPaginasPDF}</span>
                       </div>
                     </div>

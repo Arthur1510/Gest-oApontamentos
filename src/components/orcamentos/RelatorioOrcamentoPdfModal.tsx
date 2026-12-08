@@ -890,7 +890,7 @@ export function RelatorioOrcamentoPdfModal({
           margin: 0 !important;
           padding: 0 !important;
           background: #ffffff !important;
-          color: #0f172a !important;
+          color: #171717 !important;
           -webkit-print-color-adjust: exact !important;
           print-color-adjust: exact !important;
           font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !important;
@@ -951,19 +951,19 @@ export function RelatorioOrcamentoPdfModal({
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-slate-900/70 backdrop-blur-xs animate-in fade-in-0">
-      <div className="bg-white dark:bg-brand rounded-2xl border border-slate-200 dark:border-brand-surface max-w-6xl w-full max-h-[96vh] flex flex-col shadow-2xl overflow-hidden">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-neutral-900/70 backdrop-blur-xs animate-in fade-in-0">
+      <div className="bg-white dark:bg-brand rounded-2xl border border-neutral-200 dark:border-brand-surface max-w-6xl w-full max-h-[96vh] flex flex-col shadow-2xl overflow-hidden">
         {/* 1. BARRA SUPERIOR DE AÇÕES */}
-        <div className="p-4 border-b border-slate-200 dark:border-brand-surface flex items-center justify-between gap-4 bg-slate-50 dark:bg-brand-deep">
+        <div className="p-4 border-b border-neutral-200 dark:border-brand-surface flex items-center justify-between gap-4 bg-neutral-50 dark:bg-brand-deep">
           <div className="flex items-center gap-2.5">
             <div className="p-2 rounded-xl bg-brand-accent/15 text-brand-accent dark:text-brand-accent-light">
               <Printer className="h-5 w-5" />
             </div>
             <div>
-              <h3 className="font-extrabold text-slate-900 dark:text-white text-base">
+              <h3 className="font-extrabold text-neutral-900 dark:text-white text-base">
                 Relatório Executivo PDF (Diretoria Financeira)
               </h3>
-              <p className="text-xs text-slate-500 dark:text-slate-400">
+              <p className="text-xs text-neutral-500 dark:text-neutral-400">
                 Clique no ícone de expandir em qualquer card ou seção abaixo para aumentar seu destaque antes de imprimir.
               </p>
             </div>
@@ -974,7 +974,7 @@ export function RelatorioOrcamentoPdfModal({
               variant="outline"
               size="sm"
               onClick={() => setShowConfig(!showConfig)}
-              className="text-xs font-bold gap-1.5 h-9 rounded-xl border-slate-200 dark:border-brand-surface"
+              className="text-xs font-bold gap-1.5 h-9 rounded-xl border-neutral-200 dark:border-brand-surface"
             >
               <SlidersHorizontal className="h-3.5 w-3.5 text-brand-accent" />
               Personalizar
@@ -1001,7 +1001,7 @@ export function RelatorioOrcamentoPdfModal({
               variant="ghost"
               size="icon"
               onClick={onClose}
-              className="h-9 w-9 text-slate-400 hover:text-slate-900 dark:hover:text-white rounded-xl"
+              className="h-9 w-9 text-neutral-400 hover:text-neutral-900 dark:hover:text-white rounded-xl"
             >
               <X className="h-4 w-4" />
             </Button>
@@ -1010,17 +1010,17 @@ export function RelatorioOrcamentoPdfModal({
 
         {/* 2. PAINEL DE PERSONALIZAÇÃO */}
         {showConfig && (
-          <div className="p-3 sm:p-4 bg-slate-100/80 dark:bg-brand-raised border-b border-slate-200 dark:border-brand-surface text-xs space-y-3">
+          <div className="p-3 sm:p-4 bg-neutral-100/80 dark:bg-brand-raised border-b border-neutral-200 dark:border-brand-surface text-xs space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-3">
               {/* Filtro de Obra / Modo de Relatório */}
               <div className="flex flex-wrap items-center gap-2">
-                <span className="font-bold text-slate-700 dark:text-slate-300 text-xs flex items-center gap-1">
+                <span className="font-bold text-neutral-700 dark:text-neutral-300 text-xs flex items-center gap-1">
                   <Building className="h-3.5 w-3.5 text-brand-accent" /> Obra / Formato:
                 </span>
                 <select
                   value={localFiltroObra}
                   onChange={(e) => setLocalFiltroObra(e.target.value)}
-                  className="text-xs font-semibold px-2.5 py-1.5 rounded-xl bg-white dark:bg-brand border border-slate-200 dark:border-brand-surface text-slate-800 dark:text-slate-100 h-9 min-w-[220px] max-w-[340px] focus:outline-none focus:ring-2 focus:ring-brand-accent truncate shadow-2xs"
+                  className="text-xs font-semibold px-2.5 py-1.5 rounded-xl bg-white dark:bg-brand border border-neutral-200 dark:border-brand-surface text-neutral-800 dark:text-neutral-100 h-9 min-w-[220px] max-w-[340px] focus:outline-none focus:ring-2 focus:ring-brand-accent truncate shadow-2xs"
                 >
                   <optgroup label="Visão de Portfólio (Todas as Obras)">
                     <option value="">🏢 Todas as Obras — Consolidado (Somado)</option>
@@ -1038,14 +1038,14 @@ export function RelatorioOrcamentoPdfModal({
                 </select>
 
                 {/* Atalho rápido entre os modos de Todas as Obras */}
-                <div className="flex items-center rounded-xl bg-white dark:bg-brand p-0.5 border border-slate-200 dark:border-brand-surface h-9">
+                <div className="flex items-center rounded-xl bg-white dark:bg-brand p-0.5 border border-neutral-200 dark:border-brand-surface h-9">
                   <button
                     type="button"
                     onClick={() => setLocalFiltroObra('')}
                     className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition-all ${
                       localFiltroObra === ''
                         ? 'bg-brand-accent text-white shadow-2xs'
-                        : 'text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white'
+                        : 'text-neutral-600 hover:text-neutral-900 dark:text-neutral-300 dark:hover:text-white'
                     }`}
                     title="Compila a soma de todas as obras juntas"
                   >
@@ -1057,7 +1057,7 @@ export function RelatorioOrcamentoPdfModal({
                     className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition-all ${
                       isModoResumoEObras
                         ? 'bg-brand-accent text-white shadow-2xs'
-                        : 'text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white'
+                        : 'text-neutral-600 hover:text-neutral-900 dark:text-neutral-300 dark:hover:text-white'
                     }`}
                     title="Apresenta 1ª página de Resumo Executivo Geral e logo abaixo detalha cada obra individualmente"
                   >
@@ -1068,8 +1068,8 @@ export function RelatorioOrcamentoPdfModal({
 
               {/* Filtro de Categoria */}
               <div className="flex items-center gap-2">
-                <span className="font-bold text-slate-700 dark:text-slate-300 text-xs">Categoria:</span>
-                <div className="flex flex-wrap items-center rounded-xl bg-white dark:bg-brand p-0.5 border border-slate-200 dark:border-brand-surface min-h-9">
+                <span className="font-bold text-neutral-700 dark:text-neutral-300 text-xs">Categoria:</span>
+                <div className="flex flex-wrap items-center rounded-xl bg-white dark:bg-brand p-0.5 border border-neutral-200 dark:border-brand-surface min-h-9">
                   {(['Todos', ...CATEGORIA_CONTRATO_OPCOES] as const).map((cat) => (
                     <button
                       key={cat}
@@ -1078,7 +1078,7 @@ export function RelatorioOrcamentoPdfModal({
                       className={`px-2.5 py-1 rounded-lg text-xs font-bold transition-all ${
                         filtroCategoria === cat
                           ? 'bg-brand-accent text-white shadow-2xs'
-                          : 'text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white'
+                          : 'text-neutral-600 hover:text-neutral-900 dark:text-neutral-300 dark:hover:text-white'
                       }`}
                     >
                       {cat === 'Projeto' ? 'Projetos' : cat}
@@ -1089,8 +1089,8 @@ export function RelatorioOrcamentoPdfModal({
 
               {/* Ordenação de Disciplinas e Contratos */}
               <div className="flex items-center gap-2">
-                <span className="font-bold text-slate-700 dark:text-slate-300 text-xs">Ordenar:</span>
-                <div className="flex items-center rounded-xl bg-white dark:bg-brand p-0.5 border border-slate-200 dark:border-brand-surface h-9">
+                <span className="font-bold text-neutral-700 dark:text-neutral-300 text-xs">Ordenar:</span>
+                <div className="flex items-center rounded-xl bg-white dark:bg-brand p-0.5 border border-neutral-200 dark:border-brand-surface h-9">
                   {(
                     [
                       { id: 'valor', label: 'Maior Valor' },
@@ -1105,7 +1105,7 @@ export function RelatorioOrcamentoPdfModal({
                       className={`px-2.5 py-1 rounded-lg text-xs font-bold transition-all ${
                         ordemListas === opt.id
                           ? 'bg-brand-accent text-white shadow-2xs'
-                          : 'text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white'
+                          : 'text-neutral-600 hover:text-neutral-900 dark:text-neutral-300 dark:hover:text-white'
                       }`}
                     >
                       {opt.label}
@@ -1123,7 +1123,7 @@ export function RelatorioOrcamentoPdfModal({
                 >
                   Marcar Todas
                 </button>
-                <span className="text-slate-300 dark:text-slate-600">|</span>
+                <span className="text-neutral-300 dark:text-neutral-600">|</span>
                 <button
                   type="button"
                   onClick={() => selecionarTodasSecoes(false)}
@@ -1135,8 +1135,8 @@ export function RelatorioOrcamentoPdfModal({
             </div>
 
             {/* Checkboxes de Seções */}
-            <div className="flex flex-wrap items-center gap-2 pt-1 border-t border-slate-200/60 dark:border-brand-surface/60">
-              <span className="font-bold text-slate-600 dark:text-slate-400 text-[11px] mr-1">Seções a imprimir:</span>
+            <div className="flex flex-wrap items-center gap-2 pt-1 border-t border-neutral-200/60 dark:border-brand-surface/60">
+              <span className="font-bold text-neutral-600 dark:text-neutral-400 text-[11px] mr-1">Seções a imprimir:</span>
 
               {[
                 { key: 'kpis', label: '1. Cards Principais' },
@@ -1158,14 +1158,14 @@ export function RelatorioOrcamentoPdfModal({
                     onClick={() => toggleSecao(item.key as keyof typeof secoes)}
                     className={`flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-all border ${
                       ativo
-                        ? 'bg-white dark:bg-brand text-slate-900 dark:text-white border-brand-accent'
-                        : 'bg-transparent text-slate-400 border-dashed border-slate-300 dark:border-slate-700'
+                        ? 'bg-white dark:bg-brand text-neutral-900 dark:text-white border-brand-accent'
+                        : 'bg-transparent text-neutral-400 border-dashed border-neutral-300 dark:border-neutral-700'
                     }`}
                   >
                     {ativo ? (
                       <CheckSquare className="h-3.5 w-3.5 text-brand-accent" />
                     ) : (
-                      <Square className="h-3.5 w-3.5 text-slate-400" />
+                      <Square className="h-3.5 w-3.5 text-neutral-400" />
                     )}
                     <span>{item.label}</span>
                   </button>
@@ -1176,7 +1176,7 @@ export function RelatorioOrcamentoPdfModal({
         )}
 
         {/* 3. ÁREA DE VISUALIZAÇÃO E IMPRESSÃO (A4 Retrato Multi-Páginas Automático) */}
-        <div className="flex-1 overflow-y-auto p-4 sm:p-6 bg-slate-200 dark:bg-slate-950/80 flex justify-center">
+        <div className="flex-1 overflow-y-auto p-4 sm:p-6 bg-neutral-200 dark:bg-neutral-950/80 flex justify-center">
           <div
             ref={contentRef}
             className="print-report-root flex flex-col items-center gap-8 w-full max-w-[210mm]"
@@ -1278,7 +1278,7 @@ export function RelatorioOrcamentoPdfModal({
                     maxHeight: `${PDF_LAYOUT.pageHeight}px`,
                     padding: '48px 52px',
                   }}
-                  className="folha-a4 bg-white text-slate-900 shadow-2xl border border-slate-200 rounded-lg text-xs font-sans w-full max-w-[210mm] flex flex-col justify-between box-border overflow-hidden"
+                  className="folha-a4 bg-white text-neutral-900 shadow-2xl border border-neutral-200 rounded-lg text-xs font-sans w-full max-w-[210mm] flex flex-col justify-between box-border overflow-hidden"
                 >
                   {/* 1. CABEÇALHO FIXO NO TOPO DA PÁGINA */}
                   {isSectionFirstPage ? (
@@ -1292,7 +1292,7 @@ export function RelatorioOrcamentoPdfModal({
                             {brand.name} - Engenharia
                           </span>
                           {page.headerSubBadge && (
-                            <span className="font-mono text-[9px] font-bold px-2 py-0.5 rounded bg-slate-100 text-slate-700 border border-slate-200">
+                            <span className="font-mono text-[9px] font-bold px-2 py-0.5 rounded bg-neutral-100 text-neutral-700 border border-neutral-200">
                               {page.headerSubBadge}
                             </span>
                           )}
@@ -1307,7 +1307,7 @@ export function RelatorioOrcamentoPdfModal({
                           <Building className="h-3.5 w-3.5 shrink-0" />
                           <span className="truncate">{page.headerObraBadge}</span>
                         </span>
-                        <span className="inline-flex items-center px-2.5 py-1 rounded-lg bg-purple-50 text-purple-700 font-bold border border-purple-200">
+                        <span className="inline-flex items-center px-2.5 py-1 rounded-lg bg-neutral-50 text-neutral-700 font-bold border border-neutral-200">
                           {page.headerCategoryBadge ||
                             (filtroCategoria === 'Todos'
                               ? 'Todas as Categorias'
@@ -1326,13 +1326,13 @@ export function RelatorioOrcamentoPdfModal({
                         <span className="font-mono text-[9px] font-black tracking-wider px-2 py-0.5 rounded bg-brand text-white shrink-0">
                           {brand.name} - Engenharia
                         </span>
-                        <span className="text-[10px] text-slate-700 font-bold truncate">
+                        <span className="text-[10px] text-neutral-700 font-bold truncate">
                           {page.headerTitle}
                         </span>
                       </div>
                       <div className="flex items-center gap-1.5 shrink-0 text-[9.5px]">
                         {page.headerSubBadge && (
-                          <span className="font-mono text-[8.5px] font-bold px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 border border-slate-200">
+                          <span className="font-mono text-[8.5px] font-bold px-1.5 py-0.5 rounded bg-neutral-100 text-neutral-600 border border-neutral-200">
                             {page.headerSubBadge}
                           </span>
                         )}
@@ -1340,7 +1340,7 @@ export function RelatorioOrcamentoPdfModal({
                           <Building className="h-2.5 w-2.5 shrink-0" />
                           <span className="truncate">{page.headerObraBadge}</span>
                         </span>
-                        <span className="inline-flex items-center px-2 py-0.5 rounded-md bg-purple-50 text-purple-700 font-bold border border-purple-200">
+                        <span className="inline-flex items-center px-2 py-0.5 rounded-md bg-neutral-50 text-neutral-700 font-bold border border-neutral-200">
                           {page.headerCategoryBadge ||
                             (filtroCategoria === 'Todos'
                               ? 'Todas as Categorias'
@@ -1384,19 +1384,19 @@ export function RelatorioOrcamentoPdfModal({
                             >
                               {/* Card 1: Já Contratado */}
                               <div
-                                className={`h-[88px] px-3 py-2 rounded-xl border border-sky-200 bg-sky-50/40 flex flex-col justify-between box-border ${
+                                className={`h-[88px] px-3 py-2 rounded-xl border border-neutral-200 bg-neutral-50/40 flex flex-col justify-between box-border ${
                                   expandedPdfBlocks.kpiContratado ? 'sm:col-span-2' : ''
                                 }`}
                               >
                                 <div>
                                   <div className="flex items-center justify-between">
-                                    <span className="text-[9px] font-bold text-sky-900 uppercase tracking-wider leading-none">
+                                    <span className="text-[9px] font-bold text-neutral-900 uppercase tracking-wider leading-none">
                                       Já Contratado
                                     </span>
                                     <button
                                       type="button"
                                       onClick={() => toggleBlockExpand('kpiContratado')}
-                                      className="no-print-btn text-slate-400 hover:text-slate-700"
+                                      className="no-print-btn text-neutral-400 hover:text-neutral-700"
                                       title="Aumentar/Reduzir card"
                                     >
                                       {expandedPdfBlocks.kpiContratado ? (
@@ -1415,7 +1415,7 @@ export function RelatorioOrcamentoPdfModal({
                                   </span>
                                 </div>
                                 <div className="space-y-1 mt-auto">
-                                  <div className="w-full h-1.5 rounded-full bg-sky-200/70 overflow-hidden flex">
+                                  <div className="w-full h-1.5 rounded-full bg-neutral-200/70 overflow-hidden flex">
                                     <div
                                       className="h-full bg-brand-accent"
                                       style={{ width: `${pctContratadoBarra}%` }}
@@ -1433,7 +1433,7 @@ export function RelatorioOrcamentoPdfModal({
                                       />
                                     )}
                                   </div>
-                                  <div className="flex items-center justify-between gap-1 text-[8.5px] text-slate-600 leading-none whitespace-nowrap">
+                                  <div className="flex items-center justify-between gap-1 text-[8.5px] text-neutral-600 leading-none whitespace-nowrap">
                                     <span className="truncate">Orçado Base:</span>
                                     <strong className="shrink-0">{formatCurrency(pageKpis.totalOrcado)}</strong>
                                   </div>
@@ -1456,7 +1456,7 @@ export function RelatorioOrcamentoPdfModal({
                                     <button
                                       type="button"
                                       onClick={() => toggleBlockExpand('kpiFalta')}
-                                      className="no-print-btn text-slate-400 hover:text-slate-700"
+                                      className="no-print-btn text-neutral-400 hover:text-neutral-700"
                                       title="Aumentar/Reduzir card"
                                     >
                                       {expandedPdfBlocks.kpiFalta ? (
@@ -1477,7 +1477,7 @@ export function RelatorioOrcamentoPdfModal({
                                   </span>
                                 </div>
                                 <div className="space-y-1 mt-auto">
-                                  <div className="w-full h-1.5 rounded-full bg-slate-200 overflow-hidden flex">
+                                  <div className="w-full h-1.5 rounded-full bg-neutral-200 overflow-hidden flex">
                                     <div
                                       className="h-full bg-brand-accent"
                                       style={{ width: `${pctContratadoBarra}%` }}
@@ -1496,7 +1496,7 @@ export function RelatorioOrcamentoPdfModal({
                                     )}
                                     {pctSuspensoBarra > 0 && (
                                       <div
-                                        className="h-full bg-slate-400"
+                                        className="h-full bg-neutral-400"
                                         style={{ width: `${pctSuspensoBarra}%` }}
                                       />
                                     )}
@@ -1507,9 +1507,9 @@ export function RelatorioOrcamentoPdfModal({
                                       />
                                     )}
                                   </div>
-                                  <div className="flex items-center justify-between gap-1 text-[8.5px] text-slate-600 leading-none whitespace-nowrap">
+                                  <div className="flex items-center justify-between gap-1 text-[8.5px] text-neutral-600 leading-none whitespace-nowrap">
                                     <span className="truncate">Tendência Total:</span>
-                                    <strong className="text-slate-800 shrink-0">
+                                    <strong className="text-neutral-800 shrink-0">
                                       {formatCurrency(pageKpis.totalTendencia || pageKpis.totalOrcado)}
                                     </strong>
                                   </div>
@@ -1530,7 +1530,7 @@ export function RelatorioOrcamentoPdfModal({
                                     <button
                                       type="button"
                                       onClick={() => toggleBlockExpand('kpiMedido')}
-                                      className="no-print-btn text-slate-400 hover:text-slate-700"
+                                      className="no-print-btn text-neutral-400 hover:text-neutral-700"
                                       title="Aumentar/Reduzir card"
                                     >
                                       {expandedPdfBlocks.kpiMedido ? (
@@ -1555,7 +1555,7 @@ export function RelatorioOrcamentoPdfModal({
                                       style={{ width: `${pctMedidoBarra}%` }}
                                     />
                                   </div>
-                                  <div className="flex items-center justify-between gap-1 text-[8.5px] text-slate-600 leading-none whitespace-nowrap">
+                                  <div className="flex items-center justify-between gap-1 text-[8.5px] text-neutral-600 leading-none whitespace-nowrap">
                                     <span className="truncate">Avanço Físico:</span>
                                     <strong className="text-emerald-700 shrink-0">{formatPercent(pageKpis.percentualMedido)}</strong>
                                   </div>
@@ -1564,13 +1564,13 @@ export function RelatorioOrcamentoPdfModal({
 
                               {/* Card 4: Valor a Medir */}
                               <div
-                                className={`h-[88px] px-3 py-2 rounded-xl border border-purple-200 bg-purple-50/40 flex flex-col justify-between box-border ${
+                                className={`h-[88px] px-3 py-2 rounded-xl border border-neutral-200 bg-neutral-50/40 flex flex-col justify-between box-border ${
                                   expandedPdfBlocks.kpiAMedir ? 'sm:col-span-2' : ''
                                 }`}
                               >
                                 <div>
                                   <div className="flex items-center justify-between">
-                                    <span className="text-[9px] font-bold text-purple-900 uppercase tracking-wider leading-none">
+                                    <span className="text-[9px] font-bold text-neutral-900 uppercase tracking-wider leading-none">
                                       {pageKpis.saldoAMedir === 0 && (pageKpis.saldoADistratar || 0) > 0
                                         ? 'Saldo a Distratar'
                                         : pageKpis.saldoAMedir === 0 && (pageKpis.saldoPausado || 0) > 0
@@ -1580,7 +1580,7 @@ export function RelatorioOrcamentoPdfModal({
                                     <button
                                       type="button"
                                       onClick={() => toggleBlockExpand('kpiAMedir')}
-                                      className="no-print-btn text-slate-400 hover:text-slate-700"
+                                      className="no-print-btn text-neutral-400 hover:text-neutral-700"
                                       title="Aumentar/Reduzir card"
                                     >
                                       {expandedPdfBlocks.kpiAMedir ? (
@@ -1598,7 +1598,7 @@ export function RelatorioOrcamentoPdfModal({
                                         ? 'text-rose-700'
                                         : pageKpis.saldoAMedir === 0 && (pageKpis.saldoPausado || 0) > 0
                                         ? 'text-amber-700'
-                                        : 'text-purple-700'
+                                        : 'text-neutral-700'
                                     }`}
                                   >
                                     {pageKpis.saldoAMedir === 0 && (pageKpis.saldoADistratar || 0) > 0
@@ -1609,9 +1609,9 @@ export function RelatorioOrcamentoPdfModal({
                                   </span>
                                 </div>
                                 <div className="space-y-1 mt-auto">
-                                  <div className="w-full h-1.5 rounded-full bg-purple-200/70 overflow-hidden flex">
+                                  <div className="w-full h-1.5 rounded-full bg-neutral-200/70 overflow-hidden flex">
                                     <div
-                                      className="h-full bg-purple-500"
+                                      className="h-full bg-neutral-500"
                                       style={{ width: `${pctAMedirBarra}%` }}
                                     />
                                     {pctPausadoBarra > 0 && (
@@ -1627,7 +1627,7 @@ export function RelatorioOrcamentoPdfModal({
                                       />
                                     )}
                                   </div>
-                                  <div className="flex items-center justify-between gap-1 text-[8.5px] text-slate-600 leading-none whitespace-nowrap">
+                                  <div className="flex items-center justify-between gap-1 text-[8.5px] text-neutral-600 leading-none whitespace-nowrap">
                                     {(pageKpis.saldoPausado || 0) > 0 && (pageKpis.saldoADistratar || 0) > 0 ? (
                                       <>
                                         <span className="text-amber-700 font-semibold truncate">
@@ -1643,7 +1643,7 @@ export function RelatorioOrcamentoPdfModal({
                                           Pausado: {formatCurrencyShort(pageKpis.saldoPausado)}
                                         </span>
                                         <span className="truncate">
-                                          Pago: <strong className="text-slate-800">{formatCurrencyShort(pageKpis.totalPago)}</strong>
+                                          Pago: <strong className="text-neutral-800">{formatCurrencyShort(pageKpis.totalPago)}</strong>
                                         </span>
                                       </>
                                     ) : (pageKpis.saldoADistratar || 0) > 0 && pageKpis.saldoAMedir > 0 ? (
@@ -1652,13 +1652,13 @@ export function RelatorioOrcamentoPdfModal({
                                           Distratar: {formatCurrencyShort(pageKpis.saldoADistratar)}
                                         </span>
                                         <span className="truncate">
-                                          Pago: <strong className="text-slate-800">{formatCurrencyShort(pageKpis.totalPago)}</strong>
+                                          Pago: <strong className="text-neutral-800">{formatCurrencyShort(pageKpis.totalPago)}</strong>
                                         </span>
                                       </>
                                     ) : (
                                       <>
                                         <span className="truncate">Já Pago (Caixa):</span>
-                                        <strong className="text-slate-800 shrink-0">
+                                        <strong className="text-neutral-800 shrink-0">
                                           {formatCurrency(pageKpis.totalPago)}
                                         </strong>
                                       </>
@@ -1690,9 +1690,9 @@ export function RelatorioOrcamentoPdfModal({
                               <h2 className="text-[11px] font-black uppercase tracking-wider text-brand leading-none">
                                 2. Previsão de Desembolso: 30 / 60 / 90 Dias
                               </h2>
-                              <div className="flex items-center gap-3 text-[9px] text-slate-500">
+                              <div className="flex items-center gap-3 text-[9px] text-neutral-500">
                                 <span className="flex items-center gap-1">
-                                  <span className="w-2 h-2 rounded-full bg-indigo-500" /> Medido / Com NF
+                                  <span className="w-2 h-2 rounded-full bg-neutral-500" /> Medido / Com NF
                                 </span>
                                 <span className="flex items-center gap-1">
                                   <span className="w-2 h-2 rounded-full bg-amber-500" /> Previsto a Medir
@@ -1700,7 +1700,7 @@ export function RelatorioOrcamentoPdfModal({
                                 <button
                                   type="button"
                                   onClick={() => toggleBlockExpand('pdf306090')}
-                                  className="no-print-btn text-slate-400 hover:text-slate-700"
+                                  className="no-print-btn text-neutral-400 hover:text-neutral-700"
                                   title="Aumentar/Detalhar 30/60/90 dias"
                                 >
                                   {expandedPdfBlocks.pdf306090 ? (
@@ -1739,27 +1739,27 @@ export function RelatorioOrcamentoPdfModal({
                                     className={`px-3 py-2 rounded-xl border flex flex-col justify-between box-border ${
                                       destaque
                                         ? 'border-brand-accent/40 bg-brand-accent/10'
-                                        : 'border-slate-200 bg-slate-50/70'
+                                        : 'border-neutral-200 bg-neutral-50/70'
                                     }`}
                                   >
                                     <div className="flex items-center justify-between">
-                                      <span className="text-[9px] font-bold uppercase text-slate-500 leading-none">
+                                      <span className="text-[9px] font-bold uppercase text-neutral-500 leading-none">
                                         {prazo}
                                       </span>
-                                      <span className="text-[8.5px] font-extrabold px-1.5 py-0.5 rounded bg-white text-brand border border-slate-200 leading-none">
+                                      <span className="text-[8.5px] font-extrabold px-1.5 py-0.5 rounded bg-white text-brand border border-neutral-200 leading-none">
                                         {item.mesFormatado}
                                       </span>
                                     </div>
                                     <div
-                                      className={`font-black text-slate-900 leading-tight ${
+                                      className={`font-black text-neutral-900 leading-tight ${
                                         expandedPdfBlocks.pdf306090 ? 'text-[15px]' : 'text-[13px]'
                                       }`}
                                     >
                                       {formatCurrency(item.total)}
                                     </div>
-                                    <div className="w-full h-2 rounded-full bg-slate-200 overflow-hidden flex">
+                                    <div className="w-full h-2 rounded-full bg-neutral-200 overflow-hidden flex">
                                       <div
-                                        className="h-full bg-indigo-500 flex items-center justify-center"
+                                        className="h-full bg-neutral-500 flex items-center justify-center"
                                         style={{ width: `${pctNF}%` }}
                                       >
                                         {pctNF >= 15 && (
@@ -1780,8 +1780,8 @@ export function RelatorioOrcamentoPdfModal({
                                       </div>
                                     </div>
 
-                                    <div className="pt-0.5 border-t border-slate-200 flex justify-between text-[7.5px] leading-none">
-                                      <span className="text-indigo-700 font-bold">
+                                    <div className="pt-0.5 border-t border-neutral-200 flex justify-between text-[7.5px] leading-none">
+                                      <span className="text-neutral-700 font-bold">
                                         NF: {formatCurrencyShort(item.medidoComNF)}
                                       </span>
                                       <span className="text-amber-700 font-bold">
@@ -1809,20 +1809,20 @@ export function RelatorioOrcamentoPdfModal({
                         const getCatBadge = (cat: string) => {
                           switch (cat) {
                             case 'Projeto':
-                              return 'bg-blue-50 text-blue-700 border-blue-200';
+                              return 'bg-neutral-50 text-neutral-700 border-neutral-200';
                             case 'Legalização':
-                              return 'bg-purple-50 text-purple-700 border-purple-200';
+                              return 'bg-neutral-50 text-neutral-700 border-neutral-200';
                             case 'Qualidade':
                               return 'bg-emerald-50 text-emerald-700 border-emerald-200';
                             case 'Orçamento':
                               return 'bg-amber-50 text-amber-700 border-amber-200';
                             case 'Novos Negócios':
                             case 'Negócios':
-                              return 'bg-indigo-50 text-indigo-700 border-indigo-200';
+                              return 'bg-neutral-50 text-neutral-700 border-neutral-200';
                             case 'Obra':
                               return 'bg-orange-50 text-orange-700 border-orange-200';
                             default:
-                              return 'bg-slate-50 text-slate-700 border-slate-200';
+                              return 'bg-neutral-50 text-neutral-700 border-neutral-200';
                           }
                         };
 
@@ -1833,27 +1833,27 @@ export function RelatorioOrcamentoPdfModal({
                           >
                             <div
                               style={{ height: '20px', marginBottom: '8px' }}
-                              className="flex items-center justify-between border-l-4 border-indigo-500 pl-2.5 shrink-0"
+                              className="flex items-center justify-between border-l-4 border-neutral-500 pl-2.5 shrink-0"
                             >
                               <div className="flex items-center gap-2">
                                 <h2 className="text-[11px] font-black uppercase tracking-wider text-brand leading-none">
                                   Quadro para Viabilidade por Categoria
                                 </h2>
-                                <span className="text-[8.5px] font-bold px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-700 border border-indigo-200 leading-none">
+                                <span className="text-[8.5px] font-bold px-1.5 py-0.5 rounded bg-neutral-50 text-neutral-700 border border-neutral-200 leading-none">
                                   Todas as Categorias
                                 </span>
                               </div>
                             </div>
 
-                            <div className="border border-slate-200 rounded-xl overflow-hidden shadow-2xs">
+                            <div className="border border-neutral-200 rounded-xl overflow-hidden shadow-2xs">
                               <table className="w-full text-left border-collapse">
-                                <thead className="bg-slate-50 text-slate-700 font-bold uppercase tracking-wider text-[8px] border-b border-slate-200">
+                                <thead className="bg-neutral-50 text-neutral-700 font-bold uppercase tracking-wider text-[8px] border-b border-neutral-200">
                                   <tr>
                                     <th className="py-1 px-2.5">Categoria</th>
                                     <th className="py-1 px-2.5 text-right">Orçamento Base</th>
                                     <th className="py-1 px-2.5 text-right">Contratado</th>
                                     <th className="py-1 px-2.5 text-right">Falta Contratar</th>
-                                    <th className="py-1 px-2.5 text-right font-black text-indigo-700 bg-indigo-50/50">
+                                    <th className="py-1 px-2.5 text-right font-black text-neutral-700 bg-neutral-50/50">
                                       Tendência Final
                                     </th>
                                     <th className="py-1 px-2.5 text-right">Desvio vs. Base</th>
@@ -1861,12 +1861,12 @@ export function RelatorioOrcamentoPdfModal({
                                     <th className="py-1 px-2.5 text-center">Contratado (%)</th>
                                   </tr>
                                 </thead>
-                                <tbody className="divide-y divide-slate-100 text-[8.5px] text-slate-700">
+                                <tbody className="divide-y divide-neutral-100 text-[8.5px] text-neutral-700">
                                   {rows.map((row) => {
                                     const isDesvioPos = row.desvioValor > 1;
                                     const isDesvioNeg = row.desvioValor < -1;
                                     return (
-                                      <tr key={row.categoria} className="hover:bg-slate-50/40">
+                                      <tr key={row.categoria} className="hover:bg-neutral-50/40">
                                         <td className="py-1 px-2.5 font-bold whitespace-nowrap">
                                           <span className={`inline-block px-1.5 py-0.5 rounded border text-[7.5px] font-bold ${getCatBadge(row.categoria)}`}>
                                             {row.categoria === 'Projeto' ? 'Projetos' : row.categoria}
@@ -1875,9 +1875,9 @@ export function RelatorioOrcamentoPdfModal({
                                         <td className="py-1 px-2.5 text-right font-mono font-medium">{formatCurrency(row.orcamentoBase)}</td>
                                         <td className="py-1 px-2.5 text-right font-mono font-semibold text-brand-accent-hover">{formatCurrency(row.valorContratado)}</td>
                                         <td className="py-1 px-2.5 text-right font-mono font-medium text-amber-700">{formatCurrency(row.saldoAContratar)}</td>
-                                        <td className="py-1 px-2.5 text-right font-mono font-black text-indigo-700 bg-indigo-50/30">{formatCurrency(row.valorTendencia)}</td>
+                                        <td className="py-1 px-2.5 text-right font-mono font-black text-neutral-700 bg-neutral-50/30">{formatCurrency(row.valorTendencia)}</td>
                                         <td className={`py-1 px-2.5 text-right font-mono font-bold ${
-                                          isDesvioPos ? 'text-rose-600' : isDesvioNeg ? 'text-emerald-600' : 'text-slate-500'
+                                          isDesvioPos ? 'text-rose-600' : isDesvioNeg ? 'text-emerald-600' : 'text-neutral-500'
                                         }`}>
                                           {isDesvioPos
                                             ? `+${formatCurrency(row.desvioValor)}`
@@ -1886,26 +1886,26 @@ export function RelatorioOrcamentoPdfModal({
                                             : 'R$ 0,00'}
                                         </td>
                                         <td className={`py-1 px-2.5 text-right font-mono font-semibold ${
-                                          isDesvioPos ? 'text-rose-600' : isDesvioNeg ? 'text-emerald-600' : 'text-slate-500'
+                                          isDesvioPos ? 'text-rose-600' : isDesvioNeg ? 'text-emerald-600' : 'text-neutral-500'
                                         }`}>
                                           {row.orcamentoBase > 0 ? `${row.desvioPercentual > 0 ? '+' : ''}${row.desvioPercentual.toFixed(1)}%` : '-'}
                                         </td>
-                                        <td className="py-1 px-2.5 text-center font-mono font-semibold text-slate-600">
+                                        <td className="py-1 px-2.5 text-center font-mono font-semibold text-neutral-600">
                                           {formatPercent(row.percentualContratado / 100)}
                                         </td>
                                       </tr>
                                     );
                                   })}
                                 </tbody>
-                                <tfoot className="bg-slate-100 text-slate-900 font-black border-t-2 border-slate-300 text-[9px]">
+                                <tfoot className="bg-neutral-100 text-neutral-900 font-black border-t-2 border-neutral-300 text-[9px]">
                                   <tr>
                                     <td className="py-1.5 px-2.5 uppercase tracking-wider font-black">TOTAL VIABILIDADE</td>
                                     <td className="py-1.5 px-2.5 text-right font-mono">{formatCurrency(baseTotal)}</td>
                                     <td className="py-1.5 px-2.5 text-right font-mono text-brand-accent-hover">{formatCurrency(contratadoTotal)}</td>
                                     <td className="py-1.5 px-2.5 text-right font-mono text-amber-700">{formatCurrency(saldoTotal)}</td>
-                                    <td className="py-1.5 px-2.5 text-right font-mono font-black text-indigo-700 bg-indigo-50/50">{formatCurrency(tendenciaTotal)}</td>
+                                    <td className="py-1.5 px-2.5 text-right font-mono font-black text-neutral-700 bg-neutral-50/50">{formatCurrency(tendenciaTotal)}</td>
                                     <td className={`py-1.5 px-2.5 text-right font-mono font-bold ${
-                                      desvioTotal > 1 ? 'text-rose-600' : desvioTotal < -1 ? 'text-emerald-600' : 'text-slate-900'
+                                      desvioTotal > 1 ? 'text-rose-600' : desvioTotal < -1 ? 'text-emerald-600' : 'text-neutral-900'
                                     }`}>
                                       {desvioTotal > 1
                                         ? `+${formatCurrency(desvioTotal)}`
@@ -1914,7 +1914,7 @@ export function RelatorioOrcamentoPdfModal({
                                         : 'R$ 0,00'}
                                     </td>
                                     <td className={`py-1.5 px-2.5 text-right font-mono font-bold ${
-                                      desvioTotal > 1 ? 'text-rose-600' : desvioTotal < -1 ? 'text-emerald-600' : 'text-slate-900'
+                                      desvioTotal > 1 ? 'text-rose-600' : desvioTotal < -1 ? 'text-emerald-600' : 'text-neutral-900'
                                     }`}>
                                       {baseTotal > 0 ? `${desvioPctTotal > 0 ? '+' : ''}${desvioPctTotal.toFixed(1)}%` : '0.0%'}
                                     </td>
@@ -1941,54 +1941,54 @@ export function RelatorioOrcamentoPdfModal({
                           >
                             <div
                               style={{ height: '20px', marginBottom: '8px' }}
-                              className="flex items-center justify-between border-l-4 border-indigo-600 pl-2.5 shrink-0"
+                              className="flex items-center justify-between border-l-4 border-neutral-600 pl-2.5 shrink-0"
                             >
                               <div className="flex items-center gap-2">
                                 <h2 className="text-[11px] font-black uppercase tracking-wider text-brand flex items-center gap-1.5 leading-none">
-                                  <TrendingUp className="h-3.5 w-3.5 text-indigo-600" />
+                                  <TrendingUp className="h-3.5 w-3.5 text-neutral-600" />
                                   {block.isContinuation
                                     ? `Premissas e Justificativas de Tendência — Continuação (${block.totalCount} itens)`
                                     : `Premissas e Justificativas de Tendência (${block.totalCount} itens)`}
                                 </h2>
-                                <span className="text-[8.5px] font-bold px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-700 border border-indigo-200 leading-none">
+                                <span className="text-[8.5px] font-bold px-1.5 py-0.5 rounded bg-neutral-50 text-neutral-700 border border-neutral-200 leading-none">
                                   Desvios & Justificativas
                                 </span>
                               </div>
                             </div>
 
-                            <div className="border border-slate-200 rounded-xl overflow-hidden shadow-2xs">
+                            <div className="border border-neutral-200 rounded-xl overflow-hidden shadow-2xs">
                               <table className="w-full text-left border-collapse">
-                                <thead className="bg-slate-50 text-slate-700 font-bold uppercase tracking-wider text-[8px] border-b border-slate-200">
+                                <thead className="bg-neutral-50 text-neutral-700 font-bold uppercase tracking-wider text-[8px] border-b border-neutral-200">
                                   <tr>
                                     <th className="py-1 px-2.5 w-[28%]">Disciplina / Subdisciplina</th>
                                     <th className="py-1 px-2 text-right w-[14%]">Orçado Base</th>
-                                    <th className="py-1 px-2 text-right w-[14%] font-black text-indigo-700 bg-indigo-50/50">
+                                    <th className="py-1 px-2 text-right w-[14%] font-black text-neutral-700 bg-neutral-50/50">
                                       Tendência Final
                                     </th>
                                     <th className="py-1 px-2 text-right w-[14%]">Desvio Projetado</th>
                                     <th className="py-1 px-2.5 w-[30%]">Premissa / Justificativa</th>
                                   </tr>
                                 </thead>
-                                <tbody className="divide-y divide-slate-100 text-[8.5px] text-slate-700">
+                                <tbody className="divide-y divide-neutral-100 text-[8.5px] text-neutral-700">
                                   {block.items.map((item) => {
                                     const isPos = item.desvio > 1;
                                     const isNeg = item.desvio < -1;
                                     return (
-                                      <tr key={item.id} className="hover:bg-slate-50/40">
+                                      <tr key={item.id} className="hover:bg-neutral-50/40">
                                         <td className="py-1 px-2.5 font-bold truncate max-w-[180px]">
                                           <div className="flex flex-col">
                                             <span className="text-brand">{item.disciplina}</span>
                                             {item.subdisciplina && (
-                                              <span className="text-[7.5px] font-normal text-slate-500">
+                                              <span className="text-[7.5px] font-normal text-neutral-500">
                                                 {item.subdisciplina}
                                               </span>
                                             )}
                                           </div>
                                         </td>
-                                        <td className="py-1 px-2 text-right font-mono text-slate-600 whitespace-nowrap">
+                                        <td className="py-1 px-2 text-right font-mono text-neutral-600 whitespace-nowrap">
                                           {formatCurrency(item.orcamentoBase)}
                                         </td>
-                                        <td className="py-1 px-2 text-right font-mono font-black text-indigo-700 bg-indigo-50/30 whitespace-nowrap">
+                                        <td className="py-1 px-2 text-right font-mono font-black text-neutral-700 bg-neutral-50/30 whitespace-nowrap">
                                           {formatCurrency(item.valorTendencia)}
                                         </td>
                                         <td className="py-1 px-2 text-right font-mono font-bold whitespace-nowrap">
@@ -1997,10 +1997,10 @@ export function RelatorioOrcamentoPdfModal({
                                           ) : isNeg ? (
                                             <span className="text-emerald-600">-{formatCurrency(Math.abs(item.desvio))}</span>
                                           ) : (
-                                            <span className="text-slate-400">R$ 0,00</span>
+                                            <span className="text-neutral-400">R$ 0,00</span>
                                           )}
                                         </td>
-                                        <td className="py-1 px-2.5 text-slate-600 text-[8px] italic">
+                                        <td className="py-1 px-2.5 text-neutral-600 text-[8px] italic">
                                           <span className="line-clamp-2" title={item.justificativa}>
                                             {item.justificativa}
                                           </span>
@@ -2010,19 +2010,19 @@ export function RelatorioOrcamentoPdfModal({
                                   })}
                                 </tbody>
                                 {block.items.length > 1 && (
-                                  <tfoot className="bg-slate-50 text-slate-900 font-black border-t border-slate-200 text-[8.5px]">
+                                  <tfoot className="bg-neutral-50 text-neutral-900 font-black border-t border-neutral-200 text-[8.5px]">
                                     <tr>
-                                      <td className="py-1 px-2.5 uppercase tracking-wider font-black text-slate-700">
+                                      <td className="py-1 px-2.5 uppercase tracking-wider font-black text-neutral-700">
                                         Total dos Itens Ajustados
                                       </td>
-                                      <td className="py-1 px-2 text-right font-mono text-slate-700">
+                                      <td className="py-1 px-2 text-right font-mono text-neutral-700">
                                         {formatCurrency(totalBase)}
                                       </td>
-                                      <td className="py-1 px-2 text-right font-mono font-black text-indigo-700 bg-indigo-50/40">
+                                      <td className="py-1 px-2 text-right font-mono font-black text-neutral-700 bg-neutral-50/40">
                                         {formatCurrency(totalTend)}
                                       </td>
                                       <td className={`py-1 px-2 text-right font-mono font-bold ${
-                                        totalDesv > 1 ? 'text-rose-600' : totalDesv < -1 ? 'text-emerald-600' : 'text-slate-900'
+                                        totalDesv > 1 ? 'text-rose-600' : totalDesv < -1 ? 'text-emerald-600' : 'text-neutral-900'
                                       }`}>
                                         {totalDesv > 1
                                           ? `+${formatCurrency(totalDesv)}`
@@ -2057,7 +2057,7 @@ export function RelatorioOrcamentoPdfModal({
                                   ? `Quadro Resumo por Obra — Continuação (${block.totalCount} obras)`
                                   : `Quadro Resumo por Obra (${block.totalCount} obras)`}
                               </h2>
-                              <div className="flex items-center gap-3 text-[8.5px] text-slate-500">
+                              <div className="flex items-center gap-3 text-[8.5px] text-neutral-500">
                                 <span className="flex items-center gap-1">
                                   <span className="w-2 h-2 rounded-full bg-brand-accent" /> Contratado
                                 </span>
@@ -2073,7 +2073,7 @@ export function RelatorioOrcamentoPdfModal({
                                 <button
                                   type="button"
                                   onClick={() => toggleBlockExpand('pdfQuadroObras')}
-                                  className="no-print-btn text-slate-400 hover:text-slate-700 flex items-center gap-1 text-[10px]"
+                                  className="no-print-btn text-neutral-400 hover:text-neutral-700 flex items-center gap-1 text-[10px]"
                                   title="Aumentar/Reduzir altura dos cards de obras"
                                 >
                                   {expandedPdfBlocks.pdfQuadroObras ? (
@@ -2143,12 +2143,12 @@ export function RelatorioOrcamentoPdfModal({
                                   <div
                                     key={ob.codigo}
                                     style={{ height: `${cardH}px` }}
-                                    className="px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-50/50 flex flex-col justify-between box-border overflow-hidden page-break-avoid"
+                                    className="px-3 py-1.5 rounded-xl border border-neutral-200 bg-neutral-50/50 flex flex-col justify-between box-border overflow-hidden page-break-avoid"
                                   >
                                     <div className="flex items-center justify-between text-[10px] leading-none">
                                       <div className="flex items-center gap-2 min-w-0">
                                         <span className="font-bold text-brand truncate">{ob.label}</span>
-                                        <span className="px-1.5 py-0.5 rounded text-[8px] font-bold bg-slate-200/80 text-slate-700 leading-none shrink-0">
+                                        <span className="px-1.5 py-0.5 rounded text-[8px] font-bold bg-neutral-200/80 text-neutral-700 leading-none shrink-0">
                                           {ob.contratosCount} {ob.contratosCount === 1 ? 'contrato' : 'contratos'}
                                         </span>
                                         {ob.status === 'Paralisada' && (
@@ -2172,13 +2172,13 @@ export function RelatorioOrcamentoPdfModal({
                                             -{formatCurrencyShort(valorEconomia)} de economia
                                           </span>
                                         ) : null}
-                                        <span className="font-black text-slate-900">
+                                        <span className="font-black text-neutral-900">
                                           {formatCurrency(ob.totalPrevisto)}
                                         </span>
                                       </div>
                                     </div>
 
-                                    <div className="w-full h-1.5 rounded-full bg-slate-200 overflow-hidden flex">
+                                    <div className="w-full h-1.5 rounded-full bg-neutral-200 overflow-hidden flex">
                                       {pctContratado > 0 && (
                                         <div
                                           className="h-full bg-brand-accent"
@@ -2199,7 +2199,7 @@ export function RelatorioOrcamentoPdfModal({
                                       )}
                                       {faltaSuspensoOb > 0 && pctSuspenso > 0 && (
                                         <div
-                                          className="h-full bg-slate-400"
+                                          className="h-full bg-neutral-400"
                                           style={{ width: `${pctSuspenso}%` }}
                                         />
                                       )}
@@ -2211,11 +2211,11 @@ export function RelatorioOrcamentoPdfModal({
                                       )}
                                     </div>
 
-                                    <div className="flex items-center justify-between text-[8.5px] text-slate-500 leading-none">
+                                    <div className="flex items-center justify-between text-[8.5px] text-neutral-500 leading-none">
                                       <div className="flex items-center gap-2.5">
                                         <span>
                                           Orçado:{' '}
-                                          <strong className="text-slate-700">{formatCurrency(ob.orcamentoBase)}</strong>
+                                          <strong className="text-neutral-700">{formatCurrency(ob.orcamentoBase)}</strong>
                                         </span>
                                         <span>
                                           Contratado:{' '}
@@ -2242,7 +2242,7 @@ export function RelatorioOrcamentoPdfModal({
                                         {faltaSuspensoOb > 0 && (
                                           <span>
                                             Suspenso:{' '}
-                                            <strong className="text-slate-700">
+                                            <strong className="text-neutral-700">
                                               {formatCurrency(faltaSuspensoOb)}
                                             </strong>
                                           </span>
@@ -2275,7 +2275,7 @@ export function RelatorioOrcamentoPdfModal({
                                           <>
                                             <span>
                                               A Medir:{' '}
-                                              <strong className="text-purple-700">{formatCurrency(ob.valorAMedir)}</strong>
+                                              <strong className="text-neutral-700">{formatCurrency(ob.valorAMedir)}</strong>
                                             </span>
                                             <span>
                                               Pausado:{' '}
@@ -2292,7 +2292,7 @@ export function RelatorioOrcamentoPdfModal({
                                         ) : (
                                           <span>
                                             A Medir:{' '}
-                                            <strong className="text-purple-700">{formatCurrency(ob.valorAMedir)}</strong>
+                                            <strong className="text-neutral-700">{formatCurrency(ob.valorAMedir)}</strong>
                                           </span>
                                         )}
                                       </div>
@@ -2322,7 +2322,7 @@ export function RelatorioOrcamentoPdfModal({
                                   ? `Consolidação por Disciplina — Continuação (${block.totalCount})`
                                   : `Consolidação por Disciplina (${block.totalCount})`}
                               </h2>
-                              <div className="flex items-center gap-3 text-[8.5px] text-slate-500">
+                              <div className="flex items-center gap-3 text-[8.5px] text-neutral-500">
                                 <span className="flex items-center gap-1">
                                   <span className="w-2 h-2 rounded-full bg-brand-accent" /> Contratado
                                 </span>
@@ -2338,7 +2338,7 @@ export function RelatorioOrcamentoPdfModal({
                                 <button
                                   type="button"
                                   onClick={() => toggleBlockExpand('pdfDisciplinas')}
-                                  className="no-print-btn text-slate-400 hover:text-slate-700 flex items-center gap-1 text-[10px]"
+                                  className="no-print-btn text-neutral-400 hover:text-neutral-700 flex items-center gap-1 text-[10px]"
                                   title="Aumentar/Reduzir altura dos cards de disciplinas"
                                 >
                                   {expandedPdfBlocks.pdfDisciplinas ? (
@@ -2407,10 +2407,10 @@ export function RelatorioOrcamentoPdfModal({
                                   <div
                                     key={d.disciplina}
                                     style={{ height: `${cardH}px` }}
-                                    className="px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-50/50 flex flex-col justify-between box-border overflow-hidden page-break-avoid"
+                                    className="px-3 py-1.5 rounded-xl border border-neutral-200 bg-neutral-50/50 flex flex-col justify-between box-border overflow-hidden page-break-avoid"
                                   >
                                     <div className="flex items-center justify-between text-[10px] leading-none">
-                                      <span className="font-bold text-slate-800 truncate">{discLabel}</span>
+                                      <span className="font-bold text-neutral-800 truncate">{discLabel}</span>
                                       <div className="flex items-center gap-2 shrink-0">
                                         {estourouProjecao ? (
                                           <span className="px-1.5 py-0.5 rounded text-[8.5px] font-bold bg-rose-100 text-rose-700 leading-none">
@@ -2425,13 +2425,13 @@ export function RelatorioOrcamentoPdfModal({
                                             Suspenso ({formatCurrencyShort(faltaSuspensoDisc)})
                                           </span>
                                         ) : null}
-                                        <span className="font-black text-slate-900">
+                                        <span className="font-black text-neutral-900">
                                           {formatCurrency(d.totalPrevisto)}
                                         </span>
                                       </div>
                                     </div>
 
-                                    <div className="w-full h-1.5 rounded-full bg-slate-200 overflow-hidden flex">
+                                    <div className="w-full h-1.5 rounded-full bg-neutral-200 overflow-hidden flex">
                                       {pctContratado > 0 && (
                                         <div
                                           className="h-full bg-brand-accent"
@@ -2452,7 +2452,7 @@ export function RelatorioOrcamentoPdfModal({
                                       )}
                                       {faltaSuspensoDisc > 0 && pctSuspenso > 0 && (
                                         <div
-                                          className="h-full bg-slate-400"
+                                          className="h-full bg-neutral-400"
                                           style={{ width: `${pctSuspenso}%` }}
                                         />
                                       )}
@@ -2464,7 +2464,7 @@ export function RelatorioOrcamentoPdfModal({
                                       )}
                                     </div>
 
-                                    <div className="flex items-center justify-between text-[8.5px] text-slate-500 leading-none">
+                                    <div className="flex items-center justify-between text-[8.5px] text-neutral-500 leading-none">
                                       <div className="flex items-center gap-3">
                                         <span>
                                           Contratado:{' '}
@@ -2491,7 +2491,7 @@ export function RelatorioOrcamentoPdfModal({
                                         {faltaSuspensoDisc > 0 && (
                                           <span>
                                             Suspenso:{' '}
-                                            <strong className="text-slate-700">
+                                            <strong className="text-neutral-700">
                                               {formatCurrency(faltaSuspensoDisc)}
                                             </strong>
                                           </span>
@@ -2507,7 +2507,7 @@ export function RelatorioOrcamentoPdfModal({
                                       </div>
                                       <span>
                                         Orçado Base:{' '}
-                                        <strong className="text-slate-700">{formatCurrency(d.orcamentoBase)}</strong>
+                                        <strong className="text-neutral-700">{formatCurrency(d.orcamentoBase)}</strong>
                                       </span>
                                     </div>
                                   </div>
@@ -2535,12 +2535,12 @@ export function RelatorioOrcamentoPdfModal({
                                   ? `Consolidação dos Contratos — Continuação (${block.totalCount} contratos)`
                                   : `Consolidação dos Contratos (${block.totalCount} contratos)`}
                               </h2>
-                              <div className="flex items-center gap-3 text-[8.5px] text-slate-500">
+                              <div className="flex items-center gap-3 text-[8.5px] text-neutral-500">
                                 <span className="flex items-center gap-1">
                                   <span className="w-2 h-2 rounded-full bg-emerald-500" /> Pago
                                 </span>
                                 <span className="flex items-center gap-1">
-                                  <span className="w-2 h-2 rounded-full bg-indigo-500" /> Medido a Pagar
+                                  <span className="w-2 h-2 rounded-full bg-neutral-500" /> Medido a Pagar
                                 </span>
                                 <span className="flex items-center gap-1">
                                   <span className="w-2 h-2 rounded-full bg-rose-500" /> Aditivos / Distratos
@@ -2548,7 +2548,7 @@ export function RelatorioOrcamentoPdfModal({
                                 <button
                                   type="button"
                                   onClick={() => toggleBlockExpand('pdfContratos')}
-                                  className="no-print-btn text-slate-400 hover:text-slate-700"
+                                  className="no-print-btn text-neutral-400 hover:text-neutral-700"
                                   title="Aumentar/Reduzir altura dos cards de contratos"
                                 >
                                   {expandedPdfBlocks.pdfContratos ? (
@@ -2585,12 +2585,12 @@ export function RelatorioOrcamentoPdfModal({
                                   <div
                                     key={c.id}
                                     style={{ height: `${cardH}px` }}
-                                    className="px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-50/50 flex flex-col justify-between box-border overflow-hidden page-break-avoid"
+                                    className="px-3 py-1.5 rounded-xl border border-neutral-200 bg-neutral-50/50 flex flex-col justify-between box-border overflow-hidden page-break-avoid"
                                   >
                                     <div className="flex items-center justify-between text-[10px] leading-none">
                                       <div className="flex items-center gap-2 min-w-0">
-                                        <span className="font-bold text-slate-800 truncate">{c.empresa}</span>
-                                        <span className="px-1.5 py-0.5 rounded text-[8.5px] font-bold bg-slate-200 text-slate-700 leading-none shrink-0">
+                                        <span className="font-bold text-neutral-800 truncate">{c.empresa}</span>
+                                        <span className="px-1.5 py-0.5 rounded text-[8.5px] font-bold bg-neutral-200 text-neutral-700 leading-none shrink-0">
                                           {discLabel}
                                         </span>
                                         {isDistratado && (
@@ -2625,15 +2625,15 @@ export function RelatorioOrcamentoPdfModal({
                                             -{formatCurrencyShort(valorDesvioContrato)} distrato
                                           </span>
                                         )}
-                                        <span className="font-black text-slate-900">
+                                        <span className="font-black text-neutral-900">
                                           {formatCurrency(c.valorContrato)}
                                         </span>
                                       </div>
                                     </div>
 
-                                    <div className="w-full h-1.5 rounded-full bg-slate-200 overflow-hidden flex">
+                                    <div className="w-full h-1.5 rounded-full bg-neutral-200 overflow-hidden flex">
                                       <div className="h-full bg-emerald-500" style={{ width: `${pctPago}%` }} />
-                                      <div className="h-full bg-indigo-500" style={{ width: `${pctAPagar}%` }} />
+                                      <div className="h-full bg-neutral-500" style={{ width: `${pctAPagar}%` }} />
                                       {temAditivo && pctRestanteBase > 0 && (
                                         <div
                                           className="h-full bg-transparent"
@@ -2648,7 +2648,7 @@ export function RelatorioOrcamentoPdfModal({
                                       )}
                                     </div>
 
-                                    <div className="flex items-center justify-between text-[8.5px] text-slate-500 leading-none">
+                                    <div className="flex items-center justify-between text-[8.5px] text-neutral-500 leading-none">
                                       <div className="flex items-center gap-3">
                                         <span>
                                           Medido:{' '}
@@ -2699,7 +2699,7 @@ export function RelatorioOrcamentoPdfModal({
                                       ) : (
                                         <span>
                                           A Medir:{' '}
-                                          <strong className="text-purple-700">{formatCurrency(c.valorAMedir)}</strong>
+                                          <strong className="text-neutral-700">{formatCurrency(c.valorAMedir)}</strong>
                                         </span>
                                       )}
                                     </div>
@@ -2727,14 +2727,14 @@ export function RelatorioOrcamentoPdfModal({
                                 Curva S de Desembolso Financeiro
                               </h2>
                               <div className="flex items-center gap-3 text-[9px]">
-                                <span className="text-slate-500">
+                                <span className="text-neutral-500">
                                   Pago: <strong className="text-emerald-700">{formatCurrency(pageTotaisCurva.pago)}</strong>
                                 </span>
-                                <span className="text-slate-500">
+                                <span className="text-neutral-500">
                                   A Pagar:{' '}
-                                  <strong className="text-indigo-600">{formatCurrency(pageTotaisCurva.aPagar)}</strong>
+                                  <strong className="text-neutral-600">{formatCurrency(pageTotaisCurva.aPagar)}</strong>
                                 </span>
-                                <span className="text-slate-500">
+                                <span className="text-neutral-500">
                                   A Medir:{' '}
                                   <strong className="text-amber-600">{formatCurrency(pageTotaisCurva.aMedir)}</strong>
                                 </span>
@@ -2743,7 +2743,7 @@ export function RelatorioOrcamentoPdfModal({
 
                             <div
                               style={{ height: '196px' }}
-                              className="p-2.5 rounded-xl border border-slate-200 bg-white box-border shrink-0"
+                              className="p-2.5 rounded-xl border border-neutral-200 bg-white box-border shrink-0"
                             >
                               <div className="h-full w-full">
                                 <ResponsiveContainer width="100%" height="100%">
@@ -2754,7 +2754,7 @@ export function RelatorioOrcamentoPdfModal({
                                     <CartesianGrid strokeDasharray="3 3" opacity={0.15} />
                                     <XAxis
                                       dataKey="mesFormatado"
-                                      tick={{ fontSize: 8.5, fill: '#64748b' }}
+                                      tick={{ fontSize: 8.5, fill: '#8C8C8C' }}
                                       interval={0}
                                       angle={-20}
                                       textAnchor="end"
@@ -2763,13 +2763,13 @@ export function RelatorioOrcamentoPdfModal({
                                     <YAxis
                                       yAxisId="left"
                                       tickFormatter={formatCurrencyShort}
-                                      tick={{ fontSize: 8.5, fill: '#64748b' }}
+                                      tick={{ fontSize: 8.5, fill: '#8C8C8C' }}
                                     />
                                     <YAxis
                                       yAxisId="right"
                                       orientation="right"
                                       tickFormatter={formatCurrencyShort}
-                                      tick={{ fontSize: 8.5, fill: '#64748b' }}
+                                      tick={{ fontSize: 8.5, fill: '#8C8C8C' }}
                                     />
                                     <Tooltip
                                       formatter={(value: any, name: any) => [formatCurrency(Number(value) || 0), name]}
@@ -2780,7 +2780,7 @@ export function RelatorioOrcamentoPdfModal({
                                       yAxisId="left"
                                       dataKey="pago"
                                       name="Pago"
-                                      fill="var(--color-brand-secondary)"
+                                      fill="#10B981"
                                       isAnimationActive={false}
                                       barSize={11}
                                       radius={[3, 3, 0, 0]}
@@ -2789,7 +2789,7 @@ export function RelatorioOrcamentoPdfModal({
                                       yAxisId="left"
                                       dataKey="aPagar"
                                       name="A Pagar (Com NF)"
-                                      fill="#6366F1"
+                                      fill="#4A4A4A"
                                       isAnimationActive={false}
                                       barSize={11}
                                       radius={[3, 3, 0, 0]}
@@ -2808,9 +2808,9 @@ export function RelatorioOrcamentoPdfModal({
                                       type="monotone"
                                       dataKey="acumuladoTotal"
                                       name="Acumulado"
-                                      stroke="#0284C7"
+                                      stroke="#A8A8A8"
                                       strokeWidth={2.5}
-                                      dot={{ r: 2.5, fill: '#0284C7' }}
+                                      dot={{ r: 2.5, fill: '#A8A8A8' }}
                                       isAnimationActive={false}
                                     />
                                   </ComposedChart>
@@ -2836,36 +2836,36 @@ export function RelatorioOrcamentoPdfModal({
                               </h2>
                             </div>
 
-                            <div className="border border-slate-200 rounded-xl overflow-hidden">
+                            <div className="border border-neutral-200 rounded-xl overflow-hidden">
                               <table className="w-full text-[9px] border-collapse">
                                 <thead className="bg-brand text-white font-bold">
                                   <tr style={{ height: '26px' }}>
                                     <th className="px-2.5 text-left">Mês</th>
                                     <th className="px-2.5 text-right">Pago</th>
-                                    <th className="px-2.5 text-right text-indigo-200">A Pagar (NF)</th>
+                                    <th className="px-2.5 text-right text-neutral-200">A Pagar (NF)</th>
                                     <th className="px-2.5 text-right text-amber-200">A Medir</th>
                                     <th className="px-2.5 text-right">Total Mês</th>
                                     <th className="px-2.5 text-right">Acumulado</th>
                                   </tr>
                                 </thead>
-                                <tbody className="divide-y divide-slate-100">
+                                <tbody className="divide-y divide-neutral-100">
                                   {block.items.map((p) => (
                                     <tr
                                       key={p.mesSortKey || p.mes}
                                       style={{ height: `${PDF_LAYOUT.tableRow}px` }}
-                                      className="even:bg-slate-50/50"
+                                      className="even:bg-neutral-50/50"
                                     >
-                                      <td className="px-2.5 font-semibold text-slate-800">{p.mesFormatado}</td>
+                                      <td className="px-2.5 font-semibold text-neutral-800">{p.mesFormatado}</td>
                                       <td className="px-2.5 text-right text-emerald-700 font-semibold">
                                         {(p.pago || 0) > 0 ? formatCurrency(p.pago || 0) : '-'}
                                       </td>
-                                      <td className="px-2.5 text-right text-indigo-700 font-semibold">
+                                      <td className="px-2.5 text-right text-neutral-700 font-semibold">
                                         {(p.aPagar || 0) > 0 ? formatCurrency(p.aPagar || 0) : '-'}
                                       </td>
                                       <td className="px-2.5 text-right text-amber-700 font-semibold">
                                         {(p.aMedir || 0) > 0 ? formatCurrency(p.aMedir || 0) : '-'}
                                       </td>
-                                      <td className="px-2.5 text-right font-bold text-slate-900">
+                                      <td className="px-2.5 text-right font-bold text-neutral-900">
                                         {formatCurrency(p.total)}
                                       </td>
                                       <td className="px-2.5 text-right font-bold text-brand-accent-hover">
@@ -2894,9 +2894,9 @@ export function RelatorioOrcamentoPdfModal({
                               </h2>
                             </div>
                             {block.items.length > 0 && (
-                              <div className="border border-slate-200 rounded-xl overflow-hidden">
+                              <div className="border border-neutral-200 rounded-xl overflow-hidden">
                                 <table className="w-full text-[9px] border-collapse">
-                                  <thead className="bg-slate-100 text-slate-700 font-bold">
+                                  <thead className="bg-neutral-100 text-neutral-700 font-bold">
                                     <tr style={{ height: '26px' }}>
                                       <th className="px-2 text-left">Fornecedor</th>
                                       <th className="px-2 text-center">Aditivo</th>
@@ -2905,14 +2905,14 @@ export function RelatorioOrcamentoPdfModal({
                                       <th className="px-2 text-left">Motivo</th>
                                     </tr>
                                   </thead>
-                                  <tbody className="divide-y divide-slate-100">
+                                  <tbody className="divide-y divide-neutral-100">
                                     {block.items.map((a) => (
                                       <tr key={a.id} style={{ height: `${PDF_LAYOUT.tableRow}px` }}>
                                         <td className="px-2 font-medium">{a.empresa}</td>
                                         <td className="px-2 text-center font-bold">#{a.numero}</td>
                                         <td className="px-2 text-center">{formatDateBR(a.data)}</td>
                                         <td className="px-2 text-right font-bold">{formatCurrency(a.valor)}</td>
-                                        <td className="px-2 text-slate-600 truncate max-w-xs">{a.descricao}</td>
+                                        <td className="px-2 text-neutral-600 truncate max-w-xs">{a.descricao}</td>
                                       </tr>
                                     ))}
                                   </tbody>
@@ -2930,10 +2930,10 @@ export function RelatorioOrcamentoPdfModal({
                   {/* 3. RODAPÉ FIXO NO FINAL DA PÁGINA (SEMPRE NO MESMO ESPAÇO DEDICADO) */}
                   <div
                     style={{ height: '20px', marginTop: '16px' }}
-                    className="pt-1.5 border-t border-slate-200 flex items-center justify-between text-[8.5px] text-slate-400 shrink-0 box-border page-break-avoid"
+                    className="pt-1.5 border-t border-neutral-200 flex items-center justify-between text-[8.5px] text-neutral-400 shrink-0 box-border page-break-avoid"
                   >
                     <span>Emitido em {dataAtual} às {horaAtual}</span>
-                    <span className="font-semibold text-slate-500">
+                    <span className="font-semibold text-neutral-500">
                       Página {pageNumber} de {totalPages}
                     </span>
                   </div>
@@ -2944,8 +2944,8 @@ export function RelatorioOrcamentoPdfModal({
         </div>
 
         {/* 4. FOOTER DO MODAL */}
-        <div className="p-3 border-t border-slate-200 dark:border-brand-surface flex items-center justify-between bg-slate-50 dark:bg-brand-deep">
-          <span className="text-xs text-slate-500 dark:text-slate-400 hidden sm:inline">
+        <div className="p-3 border-t border-neutral-200 dark:border-brand-surface flex items-center justify-between bg-neutral-50 dark:bg-brand-deep">
+          <span className="text-xs text-neutral-500 dark:text-neutral-400 hidden sm:inline">
             Dica: No diálogo de impressão, selecione <b>&quot;Salvar como PDF&quot;</b> e ative <b>&quot;Gráficos de segundo plano&quot;</b>.
           </span>
           <Button

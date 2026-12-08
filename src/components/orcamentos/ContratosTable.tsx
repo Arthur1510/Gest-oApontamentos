@@ -163,16 +163,16 @@ export function ContratosTable({
   return (
     <div className="space-y-4">
       {/* Barra de Filtros e Ação */}
-      <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-3 p-3.5 sm:p-4 rounded-2xl bg-white dark:bg-brand border border-slate-200 dark:border-brand-surface shadow-sm">
+      <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-3 p-3.5 sm:p-4 rounded-2xl bg-white dark:bg-brand border border-neutral-200 dark:border-brand-surface shadow-sm">
         <div className="flex flex-1 flex-wrap items-center gap-2.5">
           {/* Busca por texto */}
           <div className="relative w-full sm:w-64 md:w-72">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-neutral-400" />
             <Input
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Buscar ID, empresa, Sienge..."
-              className="pl-9 text-xs h-9 rounded-xl bg-slate-50 dark:bg-brand-surface border-slate-200 dark:border-brand-surface"
+              className="pl-9 text-xs h-9 rounded-xl bg-neutral-50 dark:bg-brand-surface border-neutral-200 dark:border-brand-surface"
             />
           </div>
 
@@ -180,7 +180,7 @@ export function ContratosTable({
           <select
             value={filtroObra}
             onChange={(e) => setFiltroObra(e.target.value)}
-            className="text-xs font-semibold px-3 py-2 rounded-xl bg-slate-50 dark:bg-brand-surface border border-slate-200 dark:border-brand-surface text-slate-800 dark:text-slate-100 h-9 min-w-[140px] max-w-[200px] focus:outline-none focus:ring-2 focus:ring-brand-accent truncate"
+            className="text-xs font-semibold px-3 py-2 rounded-xl bg-neutral-50 dark:bg-brand-surface border border-neutral-200 dark:border-brand-surface text-neutral-800 dark:text-neutral-100 h-9 min-w-[140px] max-w-[200px] focus:outline-none focus:ring-2 focus:ring-brand-accent truncate"
           >
             <option value="">🏢 Todas as Obras</option>
             {obras.map((o) => (
@@ -194,7 +194,7 @@ export function ContratosTable({
           <select
             value={filtroFornecedor}
             onChange={(e) => setFiltroFornecedor(e.target.value)}
-            className="text-xs font-semibold px-3 py-2 rounded-xl bg-slate-50 dark:bg-brand-surface border border-slate-200 dark:border-brand-surface text-slate-800 dark:text-slate-100 h-9 min-w-[140px] max-w-[200px] focus:outline-none focus:ring-2 focus:ring-brand-accent truncate"
+            className="text-xs font-semibold px-3 py-2 rounded-xl bg-neutral-50 dark:bg-brand-surface border border-neutral-200 dark:border-brand-surface text-neutral-800 dark:text-neutral-100 h-9 min-w-[140px] max-w-[200px] focus:outline-none focus:ring-2 focus:ring-brand-accent truncate"
           >
             <option value="">🤝 Fornecedores</option>
             {fornecedores.map((f) => (
@@ -208,7 +208,7 @@ export function ContratosTable({
           <select
             value={filtroStatus}
             onChange={(e) => setFiltroStatus(e.target.value)}
-            className="text-xs font-semibold px-3 py-2 rounded-xl bg-slate-50 dark:bg-brand-surface border border-slate-200 dark:border-brand-surface text-slate-800 dark:text-slate-100 h-9 min-w-[120px] max-w-[160px] focus:outline-none focus:ring-2 focus:ring-brand-accent"
+            className="text-xs font-semibold px-3 py-2 rounded-xl bg-neutral-50 dark:bg-brand-surface border border-neutral-200 dark:border-brand-surface text-neutral-800 dark:text-neutral-100 h-9 min-w-[120px] max-w-[160px] focus:outline-none focus:ring-2 focus:ring-brand-accent"
           >
               <option value="">📋 Status</option>
               <option value="Ativo">Ativos</option>
@@ -217,14 +217,14 @@ export function ContratosTable({
             </select>
 
             {/* Filtro Categoria */}
-            <div className="flex flex-wrap items-center rounded-xl bg-slate-100 dark:bg-brand-surface p-0.5 border border-slate-200 dark:border-brand-surface min-h-9">
+            <div className="flex flex-wrap items-center rounded-xl bg-neutral-100 dark:bg-brand-surface p-0.5 border border-neutral-200 dark:border-brand-surface min-h-9">
               <button
                 type="button"
                 onClick={() => setFiltroCategoria('Todos')}
                 className={`px-2.5 py-1.5 rounded-lg text-xs font-bold transition-all ${
                   filtroCategoria === 'Todos'
                     ? 'bg-white dark:bg-brand text-brand dark:text-white shadow-2xs'
-                    : 'text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white'
+                    : 'text-neutral-500 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white'
                 }`}
               >
                 Todos ({countTodos})
@@ -240,7 +240,7 @@ export function ContratosTable({
                     className={`px-2.5 py-1.5 rounded-lg text-xs font-bold transition-all ${
                       isSelected
                         ? cfg.activeButton
-                        : 'text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white'
+                        : 'text-neutral-500 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white'
                     }`}
                   >
                     {cfg.plural} ({countsCategoria[cat] || 0})
@@ -269,7 +269,7 @@ export function ContratosTable({
 
           {/* Toggle de Visualização & Botão Novo Contrato */}
           <div className="flex items-center gap-2 self-end xl:self-center shrink-0">
-            <div className="flex items-center rounded-xl bg-slate-100 dark:bg-brand-surface p-0.5 border border-slate-200 dark:border-brand-surface h-9">
+            <div className="flex items-center rounded-xl bg-neutral-100 dark:bg-brand-surface p-0.5 border border-neutral-200 dark:border-brand-surface h-9">
               <button
                 type="button"
                 onClick={() => setViewMode('table')}
@@ -277,7 +277,7 @@ export function ContratosTable({
                 className={`p-1.5 rounded-lg transition-all ${
                   viewMode === 'table'
                     ? 'bg-white dark:bg-brand text-brand-accent shadow-2xs'
-                    : 'text-slate-400 hover:text-slate-700 dark:hover:text-white'
+                    : 'text-neutral-400 hover:text-neutral-700 dark:hover:text-white'
                 }`}
               >
                 <List className="h-4 w-4" />
@@ -289,7 +289,7 @@ export function ContratosTable({
                 className={`p-1.5 rounded-lg transition-all ${
                   viewMode === 'cards'
                     ? 'bg-white dark:bg-brand text-brand-accent shadow-2xs'
-                    : 'text-slate-400 hover:text-slate-700 dark:hover:text-white'
+                    : 'text-neutral-400 hover:text-neutral-700 dark:hover:text-white'
                 }`}
               >
                 <LayoutGrid className="h-4 w-4" />
@@ -308,14 +308,14 @@ export function ContratosTable({
 
       {/* CASO LISTA VAZIA */}
       {contratosFiltrados.length === 0 ? (
-        <div className="p-8 sm:p-12 text-center rounded-2xl border border-dashed border-slate-200 dark:border-brand-surface bg-white dark:bg-brand space-y-3">
+        <div className="p-8 sm:p-12 text-center rounded-2xl border border-dashed border-neutral-200 dark:border-brand-surface bg-white dark:bg-brand space-y-3">
           <div className="p-3 rounded-2xl bg-brand-accent/15 text-brand-accent dark:text-brand-accent-light w-fit mx-auto">
             <Briefcase className="h-6 w-6" />
           </div>
-          <h4 className="font-extrabold text-slate-800 dark:text-white text-base">
+          <h4 className="font-extrabold text-neutral-800 dark:text-white text-base">
             Nenhum contrato encontrado
           </h4>
-          <p className="text-xs text-slate-500 dark:text-slate-400 max-w-md mx-auto">
+          <p className="text-xs text-neutral-500 dark:text-neutral-400 max-w-md mx-auto">
             {contratos.length === 0
               ? 'A base de contratos está limpa para que você possa cadastrar diretamente seus contratos reais na plataforma.'
               : 'Nenhum contrato coincide com os filtros selecionados.'}
@@ -345,14 +345,14 @@ export function ContratosTable({
                 className={`p-4 rounded-2xl border bg-white dark:bg-brand shadow-sm flex flex-col justify-between transition-all hover:border-brand-accent/40 ${
                   isDistratado
                     ? 'border-rose-400/40 bg-rose-50/20 dark:bg-rose-950/10'
-                    : 'border-slate-200 dark:border-brand-surface'
+                    : 'border-neutral-200 dark:border-brand-surface'
                 }`}
               >
                 <div className="space-y-3">
                   {/* Top badges */}
                   <div className="flex items-center justify-between gap-2">
                     <div className="flex items-center gap-1.5">
-                      <span className="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-brand-surface text-brand dark:text-white font-mono text-[11px] font-bold">
+                      <span className="px-2 py-0.5 rounded-md bg-neutral-100 dark:bg-brand-surface text-brand dark:text-white font-mono text-[11px] font-bold">
                         {c.id}
                       </span>
                       <span className={`px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase ${statusConfig.bg} ${statusConfig.text}`}>
@@ -382,11 +382,11 @@ export function ContratosTable({
 
                   {/* Nome da Empresa e Disciplina */}
                   <div>
-                    <h4 className="font-extrabold text-slate-900 dark:text-white text-sm sm:text-base leading-snug break-words">
+                    <h4 className="font-extrabold text-neutral-900 dark:text-white text-sm sm:text-base leading-snug break-words">
                       {c.empresa}
                     </h4>
-                    <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5 break-words">
-                      {c.disciplina} • <span className="font-medium text-slate-700 dark:text-slate-300">{c.subdisciplina}</span>
+                    <p className="text-xs text-neutral-500 dark:text-neutral-400 mt-0.5 break-words">
+                      {c.disciplina} • <span className="font-medium text-neutral-700 dark:text-neutral-300">{c.subdisciplina}</span>
                     </p>
                     {c.num_sienge && (
                       <p className="text-[11px] font-mono text-brand-accent mt-0.5">
@@ -396,10 +396,10 @@ export function ContratosTable({
                   </div>
 
                   {/* Valores Financeiros */}
-                  <div className="grid grid-cols-3 gap-2 p-2.5 rounded-xl bg-slate-50 dark:bg-brand-surface/50 text-center">
+                  <div className="grid grid-cols-3 gap-2 p-2.5 rounded-xl bg-neutral-50 dark:bg-brand-surface/50 text-center">
                     <div>
-                      <span className="text-[10px] font-bold uppercase text-slate-400 block">Vigente</span>
-                      <span className="text-xs font-bold text-slate-900 dark:text-white font-mono block mt-0.5">
+                      <span className="text-[10px] font-bold uppercase text-neutral-400 block">Vigente</span>
+                      <span className="text-xs font-bold text-neutral-900 dark:text-white font-mono block mt-0.5">
                         {formatCurrency(c.valor_contrato)}
                       </span>
                       {isDistratado && c.valor_original && c.valor_original !== c.valor_contrato && (
@@ -409,13 +409,13 @@ export function ContratosTable({
                       )}
                     </div>
                     <div>
-                      <span className="text-[10px] font-bold uppercase text-slate-400 block">Medido</span>
+                      <span className="text-[10px] font-bold uppercase text-neutral-400 block">Medido</span>
                       <span className="text-xs font-bold text-emerald-600 dark:text-emerald-400 font-mono block mt-0.5">
                         {formatCurrency(c.valor_medido)}
                       </span>
                     </div>
                     <div>
-                      <span className="text-[10px] font-bold uppercase text-slate-400 block">
+                      <span className="text-[10px] font-bold uppercase text-neutral-400 block">
                         {!isDistratado && stObra === 'Cancelada'
                           ? 'A Distratar'
                           : !isDistratado && stObra === 'Paralisada'
@@ -428,7 +428,7 @@ export function ContratosTable({
                             ? 'text-rose-600 dark:text-rose-400'
                             : !isDistratado && stObra === 'Paralisada'
                             ? 'text-amber-600 dark:text-amber-400'
-                            : 'text-purple-600 dark:text-purple-400'
+                            : 'text-neutral-600 dark:text-neutral-400'
                         }`}
                       >
                         {formatCurrency(c.saldo_a_medir)}
@@ -439,14 +439,14 @@ export function ContratosTable({
                   {/* Barra de Progresso */}
                   <div className="space-y-1">
                     <div className="flex items-center justify-between text-[11px] font-bold">
-                      <span className={pct >= 1 ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-600 dark:text-slate-300'}>
+                      <span className={pct >= 1 ? 'text-emerald-600 dark:text-emerald-400' : 'text-neutral-600 dark:text-neutral-300'}>
                         {formatPercent(pct)} medido
                       </span>
-                      <span className="text-slate-400 text-[10px]">
+                      <span className="text-neutral-400 text-[10px]">
                         {countMed} mediç{countMed === 1 ? 'ão' : 'ões'}
                       </span>
                     </div>
-                    <div className="w-full bg-slate-200 dark:bg-brand-surface h-2 rounded-full overflow-hidden">
+                    <div className="w-full bg-neutral-200 dark:bg-brand-surface h-2 rounded-full overflow-hidden">
                       <div
                         className={`h-full transition-all duration-300 ${
                           pct >= 1
@@ -470,7 +470,7 @@ export function ContratosTable({
                 </div>
 
                 {/* Ações do Card */}
-                <div className="pt-3 mt-3 border-t border-slate-100 dark:border-brand-surface flex items-center justify-between gap-1">
+                <div className="pt-3 mt-3 border-t border-neutral-100 dark:border-brand-surface flex items-center justify-between gap-1">
                   <div className="flex items-center gap-1">
                     <Button
                       size="sm"
@@ -497,7 +497,7 @@ export function ContratosTable({
                       <button
                         onClick={() => onAbrirAditivo(c)}
                         title="Adicionar Termo Aditivo"
-                        className="p-1.5 rounded-lg text-slate-400 hover:text-brand-accent hover:bg-slate-100 dark:hover:bg-brand-surface transition-colors"
+                        className="p-1.5 rounded-lg text-neutral-400 hover:text-brand-accent hover:bg-neutral-100 dark:hover:bg-brand-surface transition-colors"
                       >
                         <FilePlus2 className="h-3.5 w-3.5" />
                       </button>
@@ -509,7 +509,7 @@ export function ContratosTable({
                         className={`p-1.5 rounded-lg transition-colors ${
                           isDistratado
                             ? 'text-rose-600 bg-rose-50 dark:bg-rose-950/40'
-                            : 'text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/30'
+                            : 'text-neutral-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/30'
                         }`}
                       >
                         <FileX2 className="h-3.5 w-3.5" />
@@ -518,14 +518,14 @@ export function ContratosTable({
                     <button
                       onClick={() => onEditarContrato(c)}
                       title="Editar Contrato"
-                      className="p-1.5 rounded-lg text-slate-400 hover:text-brand-accent hover:bg-slate-100 dark:hover:bg-brand-surface transition-colors"
+                      className="p-1.5 rounded-lg text-neutral-400 hover:text-brand-accent hover:bg-neutral-100 dark:hover:bg-brand-surface transition-colors"
                     >
                       <Edit2 className="h-3.5 w-3.5" />
                     </button>
                     <button
                       onClick={() => onExcluirContrato(c.id)}
                       title="Excluir Contrato"
-                      className="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/30 transition-colors"
+                      className="p-1.5 rounded-lg text-neutral-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/30 transition-colors"
                     >
                       <Trash2 className="h-3.5 w-3.5" />
                     </button>
@@ -537,10 +537,10 @@ export function ContratosTable({
         </div>
       ) : (
         /* VISUALIZAÇÃO EM TABELA RESPONSIVA */
-        <div className="rounded-2xl border border-slate-200 dark:border-brand-surface bg-white dark:bg-brand overflow-hidden shadow-sm">
+        <div className="rounded-2xl border border-neutral-200 dark:border-brand-surface bg-white dark:bg-brand overflow-hidden shadow-sm">
           <div className="overflow-x-auto">
             <table className="w-full text-xs text-left">
-              <thead className="bg-slate-50 dark:bg-brand-surface text-slate-600 dark:text-slate-300 font-bold uppercase tracking-wider text-[11px] border-b border-slate-200 dark:border-brand-surface">
+              <thead className="bg-neutral-50 dark:bg-brand-surface text-neutral-600 dark:text-neutral-300 font-bold uppercase tracking-wider text-[11px] border-b border-neutral-200 dark:border-brand-surface">
                 <tr>
                   <th className="py-3 px-3">Contrato</th>
                   <th className="py-3 px-3 text-center">Status</th>
@@ -556,7 +556,7 @@ export function ContratosTable({
                   <th className="py-3 px-3 text-center">Ações</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100 dark:divide-brand-surface/60 text-slate-700 dark:text-slate-200">
+              <tbody className="divide-y divide-neutral-100 dark:divide-brand-surface/60 text-neutral-700 dark:text-neutral-200">
                 {contratosFiltrados.map((c) => {
                   const pct = c.percentual_medido || 0;
                   const countMed = medicoesCountMap[c.id] || 0;
@@ -568,12 +568,12 @@ export function ContratosTable({
                   return (
                     <tr
                       key={c.id}
-                      className={`hover:bg-slate-50 dark:hover:bg-brand-surface/30 transition-colors ${
+                      className={`hover:bg-neutral-50 dark:hover:bg-brand-surface/30 transition-colors ${
                         isDistratado ? 'bg-rose-500/5' : ''
                       }`}
                     >
                       <td className="py-2.5 px-3 font-bold whitespace-nowrap">
-                        <span className="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-brand-surface text-brand dark:text-white font-mono text-[11px] border border-slate-200 dark:border-brand-accent/30">
+                        <span className="px-2 py-0.5 rounded-md bg-neutral-100 dark:bg-brand-surface text-brand dark:text-white font-mono text-[11px] border border-neutral-200 dark:border-brand-accent/30">
                           {c.id}
                         </span>
                       </td>
@@ -592,11 +592,11 @@ export function ContratosTable({
                         </span>
                       </td>
 
-                      <td className="py-2.5 px-3 font-mono text-slate-500 dark:text-slate-400 whitespace-nowrap">
+                      <td className="py-2.5 px-3 font-mono text-neutral-500 dark:text-neutral-400 whitespace-nowrap">
                         {c.num_sienge || '-'}
                       </td>
 
-                      <td className="py-2.5 px-3 font-bold text-slate-900 dark:text-white max-w-[200px] break-words">
+                      <td className="py-2.5 px-3 font-bold text-neutral-900 dark:text-white max-w-[200px] break-words">
                         <div>
                           <span>{c.empresa}</span>
                           {aditivos.length > 0 && (
@@ -625,15 +625,15 @@ export function ContratosTable({
                         </div>
                       </td>
 
-                      <td className="py-2.5 px-3 text-slate-600 dark:text-slate-300 max-w-[180px] break-words">
-                        <span className="font-semibold text-slate-800 dark:text-slate-200">{c.disciplina}</span>
-                        <span className="block text-[11px] text-slate-500">{c.subdisciplina}</span>
+                      <td className="py-2.5 px-3 text-neutral-600 dark:text-neutral-300 max-w-[180px] break-words">
+                        <span className="font-semibold text-neutral-800 dark:text-neutral-200">{c.disciplina}</span>
+                        <span className="block text-[11px] text-neutral-500">{c.subdisciplina}</span>
                       </td>
 
-                      <td className="py-2.5 px-3 text-right font-bold text-slate-900 dark:text-white font-mono whitespace-nowrap">
+                      <td className="py-2.5 px-3 text-right font-bold text-neutral-900 dark:text-white font-mono whitespace-nowrap">
                         {formatCurrency(c.valor_contrato)}
                         {isDistratado && c.valor_original && c.valor_original !== c.valor_contrato && (
-                          <span className="block text-[10px] text-slate-400 font-normal line-through">
+                          <span className="block text-[10px] text-neutral-400 font-normal line-through">
                             Orig: {formatCurrency(c.valor_original)}
                           </span>
                         )}
@@ -657,21 +657,21 @@ export function ContratosTable({
                             <span className="text-[9px] font-sans font-bold uppercase text-amber-500">Saldo Pausado</span>
                           </div>
                         ) : (
-                          <span className="text-purple-600 dark:text-purple-400">{formatCurrency(c.saldo_a_medir)}</span>
+                          <span className="text-neutral-600 dark:text-neutral-400">{formatCurrency(c.saldo_a_medir)}</span>
                         )}
                       </td>
 
                       <td className="py-2.5 px-3 text-center">
                         <div className="flex flex-col items-center gap-1 min-w-[100px]">
                           <div className="flex items-center justify-between w-full text-[10px] font-bold">
-                            <span className={pct >= 1 ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-600 dark:text-slate-300'}>
+                            <span className={pct >= 1 ? 'text-emerald-600 dark:text-emerald-400' : 'text-neutral-600 dark:text-neutral-300'}>
                               {formatPercent(pct)}
                             </span>
-                            <span className="text-[9px] text-slate-400">
+                            <span className="text-[9px] text-neutral-400">
                               {countMed} m.
                             </span>
                           </div>
-                          <div className="w-full bg-slate-200 dark:bg-brand-surface h-2 rounded-full overflow-hidden">
+                          <div className="w-full bg-neutral-200 dark:bg-brand-surface h-2 rounded-full overflow-hidden">
                             <div
                               className={`h-full transition-all duration-300 ${
                                 pct >= 1
@@ -691,7 +691,7 @@ export function ContratosTable({
                           <button
                             onClick={() => onVerMedicoesContrato(c)}
                             title="Ver Medições do Contrato"
-                            className="p-1 rounded-md text-slate-400 hover:text-brand-accent hover:bg-slate-100 dark:hover:bg-brand-surface transition-colors"
+                            className="p-1 rounded-md text-neutral-400 hover:text-brand-accent hover:bg-neutral-100 dark:hover:bg-brand-surface transition-colors"
                           >
                             <Eye className="h-3.5 w-3.5" />
                           </button>
@@ -700,7 +700,7 @@ export function ContratosTable({
                             <button
                               onClick={() => onNovaMedicaoParaContrato(c)}
                               title="Lançar Nova Medição"
-                              className="p-1 rounded-md text-slate-400 hover:text-emerald-600 hover:bg-emerald-50 dark:hover:bg-emerald-950/30 transition-colors"
+                              className="p-1 rounded-md text-neutral-400 hover:text-emerald-600 hover:bg-emerald-50 dark:hover:bg-emerald-950/30 transition-colors"
                             >
                               <PlusCircle className="h-3.5 w-3.5" />
                             </button>
@@ -710,7 +710,7 @@ export function ContratosTable({
                             <button
                               onClick={() => onAbrirAditivo(c)}
                               title="Termo Aditivo (+/- Valor, Prazo)"
-                              className="p-1 rounded-md text-slate-400 hover:text-brand-accent hover:bg-slate-100 dark:hover:bg-brand-surface transition-colors"
+                              className="p-1 rounded-md text-neutral-400 hover:text-brand-accent hover:bg-neutral-100 dark:hover:bg-brand-surface transition-colors"
                             >
                               <FilePlus2 className="h-3.5 w-3.5" />
                             </button>
@@ -723,7 +723,7 @@ export function ContratosTable({
                               className={`p-1 rounded-md transition-colors ${
                                 isDistratado
                                   ? 'text-rose-600 bg-rose-50 dark:bg-rose-950/40'
-                                  : 'text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/30'
+                                  : 'text-neutral-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/30'
                               }`}
                             >
                               <FileX2 className="h-3.5 w-3.5" />
@@ -733,7 +733,7 @@ export function ContratosTable({
                           <button
                             onClick={() => onEditarContrato(c)}
                             title="Editar Contrato"
-                            className="p-1 rounded-md text-slate-400 hover:text-brand-accent hover:bg-slate-100 dark:hover:bg-brand-surface transition-colors"
+                            className="p-1 rounded-md text-neutral-400 hover:text-brand-accent hover:bg-neutral-100 dark:hover:bg-brand-surface transition-colors"
                           >
                             <Edit2 className="h-3.5 w-3.5" />
                           </button>
@@ -741,7 +741,7 @@ export function ContratosTable({
                           <button
                             onClick={() => onExcluirContrato(c.id)}
                             title="Excluir Contrato"
-                            className="p-1 rounded-md text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/30 transition-colors"
+                            className="p-1 rounded-md text-neutral-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/30 transition-colors"
                           >
                             <Trash2 className="h-3.5 w-3.5" />
                           </button>
@@ -753,7 +753,7 @@ export function ContratosTable({
               </tbody>
 
               {/* Linha de Totais */}
-              <tfoot className="bg-slate-100/90 dark:bg-brand-deep text-slate-900 dark:text-white font-extrabold border-t-2 border-slate-300 dark:border-brand-accent/40">
+              <tfoot className="bg-neutral-100/90 dark:bg-brand-deep text-neutral-900 dark:text-white font-extrabold border-t-2 border-neutral-300 dark:border-brand-accent/40">
                 <tr>
                   <td colSpan={7} className="py-3 px-3 text-left uppercase tracking-wider text-xs">
                     Totais ({contratosFiltrados.length} contratos)
@@ -766,7 +766,7 @@ export function ContratosTable({
                   </td>
                   <td className="py-3 px-3 text-right text-xs font-mono whitespace-nowrap">
                     <div className="flex flex-col items-end gap-0.5">
-                      <span className="text-purple-600 dark:text-purple-400">
+                      <span className="text-neutral-600 dark:text-neutral-400">
                         A Medir: {formatCurrency(totais.saldoAMedir)}
                       </span>
                       {totais.saldoPausado > 0 && (

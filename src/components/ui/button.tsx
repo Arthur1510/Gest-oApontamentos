@@ -9,15 +9,15 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default:
-          "bg-brand text-white hover:bg-brand-surface shadow-sm dark:bg-white dark:text-brand dark:hover:bg-slate-100",
+          "bg-brand text-white hover:bg-brand-surface shadow-sm dark:bg-white dark:text-brand dark:hover:bg-neutral-100",
         destructive:
           "bg-rose-600 text-white hover:bg-rose-700 shadow-sm dark:bg-rose-900 dark:text-white dark:hover:bg-rose-800",
         outline:
-          "border border-slate-200 bg-white hover:bg-slate-50 hover:text-brand dark:border-slate-800 dark:bg-brand/40 dark:hover:bg-brand dark:hover:text-white",
+          "border border-neutral-200 bg-white hover:bg-neutral-50 hover:text-brand dark:border-neutral-800 dark:bg-brand/40 dark:hover:bg-brand dark:hover:text-white",
         secondary:
-          "bg-slate-100 text-brand hover:bg-slate-200 dark:bg-brand-surface dark:text-slate-100 dark:hover:bg-brand-surface-hover",
+          "bg-neutral-100 text-brand hover:bg-neutral-200 dark:bg-brand-surface dark:text-neutral-100 dark:hover:bg-brand-surface-hover",
         ghost:
-          "hover:bg-slate-100 hover:text-brand dark:hover:bg-brand-surface/50 dark:hover:text-white",
+          "hover:bg-neutral-100 hover:text-brand dark:hover:bg-brand-surface/50 dark:hover:text-white",
         link: "text-brand-accent underline-offset-4 hover:underline dark:text-brand-accent",
         brand: "bg-brand-accent text-white hover:bg-brand-accent-hover shadow-md shadow-brand-accent/25 font-semibold",
         "brand-gradient": "bg-gradient-to-r from-brand-accent to-brand-secondary text-white hover:opacity-95 shadow-md shadow-brand-accent/20 font-bold",

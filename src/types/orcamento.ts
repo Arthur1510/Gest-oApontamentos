@@ -44,7 +44,7 @@ export const CATEGORIA_CONTRATO_CONFIG: Record<
   Projeto: {
     label: 'Projeto',
     plural: 'Projetos',
-    badge: 'bg-blue-500/10 text-blue-700 dark:text-blue-300 border border-blue-500/30',
+    badge: 'bg-neutral-500/10 text-neutral-700 dark:text-neutral-300 border border-neutral-500/30',
     activeButton: 'bg-brand-accent text-white shadow-2xs',
     text: 'text-brand-accent',
     description: 'Projetos / Eng.',
@@ -52,9 +52,9 @@ export const CATEGORIA_CONTRATO_CONFIG: Record<
   Legalização: {
     label: 'Legalização',
     plural: 'Legalização',
-    badge: 'bg-purple-500/15 text-purple-700 dark:text-purple-300 border border-purple-500/30',
-    activeButton: 'bg-purple-600 text-white shadow-2xs',
-    text: 'text-purple-600 dark:text-purple-400',
+    badge: 'bg-neutral-500/15 text-neutral-700 dark:text-neutral-300 border border-neutral-500/30',
+    activeButton: 'bg-neutral-600 text-white shadow-2xs',
+    text: 'text-neutral-600 dark:text-neutral-400',
     description: 'Taxas / Órgãos',
   },
   Qualidade: {
@@ -76,9 +76,9 @@ export const CATEGORIA_CONTRATO_CONFIG: Record<
   'Novos Negócios': {
     label: 'Novos Negócios',
     plural: 'Novos Negócios',
-    badge: 'bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 border border-indigo-500/30',
-    activeButton: 'bg-indigo-600 text-white shadow-2xs',
-    text: 'text-indigo-600 dark:text-indigo-400',
+    badge: 'bg-neutral-500/15 text-neutral-700 dark:text-neutral-300 border border-neutral-500/30',
+    activeButton: 'bg-neutral-600 text-white shadow-2xs',
+    text: 'text-neutral-600 dark:text-neutral-400',
     description: 'Novos Negócios / Comercial',
   },
   Obra: {
@@ -131,18 +131,18 @@ export function getCategoriaBadgeClass(cat?: CategoriaContrato | string | null):
   const norm = normalizeCategoria(cat);
   switch (norm) {
     case 'Legalização':
-      return 'bg-purple-500/15 text-purple-700 dark:text-purple-300 border border-purple-500/30';
+      return 'bg-neutral-500/15 text-neutral-700 dark:text-neutral-300 border border-neutral-500/30';
     case 'Qualidade':
       return 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30';
     case 'Orçamento':
       return 'bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/30';
     case 'Novos Negócios':
-      return 'bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 border border-indigo-500/30';
+      return 'bg-neutral-500/15 text-neutral-700 dark:text-neutral-300 border border-neutral-500/30';
     case 'Obra':
       return 'bg-orange-500/15 text-orange-700 dark:text-orange-300 border border-orange-500/30';
     case 'Projeto':
     default:
-      return 'bg-blue-500/10 text-blue-700 dark:text-blue-300 border border-blue-500/30';
+      return 'bg-neutral-500/10 text-neutral-700 dark:text-neutral-300 border border-neutral-500/30';
   }
 }
 
@@ -174,7 +174,7 @@ export const STATUS_OBRA_COLORS: Record<StatusObra, { bg: string; text: string; 
   Ativa: { bg: 'bg-emerald-500/15', text: 'text-emerald-700 dark:text-emerald-400', border: 'border-emerald-500/30' },
   Paralisada: { bg: 'bg-amber-500/15', text: 'text-amber-700 dark:text-amber-400', border: 'border-amber-500/30' },
   Cancelada: { bg: 'bg-rose-500/15', text: 'text-rose-700 dark:text-rose-400', border: 'border-rose-500/30' },
-  Concluída: { bg: 'bg-blue-500/15', text: 'text-blue-700 dark:text-blue-400', border: 'border-blue-500/30' },
+  Concluída: { bg: 'bg-neutral-500/15', text: 'text-neutral-700 dark:text-neutral-400', border: 'border-neutral-500/30' },
 };
 
 export interface Obra {
@@ -480,16 +480,16 @@ export const STATUS_MEDICAO_COLORS: Record<StatusMedicao, { bg: string; text: st
     badge: 'bg-emerald-500 text-white',
   },
   'Medido': {
-    bg: 'bg-cyan-500/10 dark:bg-cyan-500/20',
-    text: 'text-cyan-700 dark:text-cyan-400',
-    border: 'border-cyan-500/30',
-    badge: 'bg-cyan-500 text-white',
+    bg: 'bg-neutral-500/10 dark:bg-neutral-500/20',
+    text: 'text-neutral-700 dark:text-neutral-400',
+    border: 'border-neutral-500/30',
+    badge: 'bg-neutral-500 text-white',
   },
   'A Pagar': {
-    bg: 'bg-indigo-500/10 dark:bg-indigo-500/20',
-    text: 'text-indigo-700 dark:text-indigo-400',
-    border: 'border-indigo-500/30',
-    badge: 'bg-indigo-500 text-white',
+    bg: 'bg-neutral-500/10 dark:bg-neutral-500/20',
+    text: 'text-neutral-700 dark:text-neutral-400',
+    border: 'border-neutral-500/30',
+    badge: 'bg-neutral-500 text-white',
   },
   'A Medir': {
     bg: 'bg-amber-500/10 dark:bg-amber-500/20',
@@ -498,10 +498,10 @@ export const STATUS_MEDICAO_COLORS: Record<StatusMedicao, { bg: string; text: st
     badge: 'bg-amber-500 text-white',
   },
   'Cancelado': {
-    bg: 'bg-slate-500/10 dark:bg-slate-500/20',
-    text: 'text-slate-600 dark:text-slate-400',
-    border: 'border-slate-500/30',
-    badge: 'bg-slate-500 text-white',
+    bg: 'bg-neutral-500/10 dark:bg-neutral-500/20',
+    text: 'text-neutral-600 dark:text-neutral-400',
+    border: 'border-neutral-500/30',
+    badge: 'bg-neutral-500 text-white',
   },
 };
 
@@ -512,9 +512,9 @@ export const STATUS_ORCAMENTO_COLORS: Record<StatusOrcamento, { bg: string; text
     border: 'border-emerald-500/30',
   },
   'Em contratação': {
-    bg: 'bg-blue-500/10 dark:bg-blue-500/20',
-    text: 'text-blue-700 dark:text-blue-400',
-    border: 'border-blue-500/30',
+    bg: 'bg-neutral-500/10 dark:bg-neutral-500/20',
+    text: 'text-neutral-700 dark:text-neutral-400',
+    border: 'border-neutral-500/30',
   },
   'Em cotação': {
     bg: 'bg-amber-500/10 dark:bg-amber-500/20',
@@ -522,14 +522,14 @@ export const STATUS_ORCAMENTO_COLORS: Record<StatusOrcamento, { bg: string; text
     border: 'border-amber-500/30',
   },
   'A contratar': {
-    bg: 'bg-purple-500/10 dark:bg-purple-500/20',
-    text: 'text-purple-700 dark:text-purple-400',
-    border: 'border-purple-500/30',
+    bg: 'bg-neutral-500/10 dark:bg-neutral-500/20',
+    text: 'text-neutral-700 dark:text-neutral-400',
+    border: 'border-neutral-500/30',
   },
   'Cancelado': {
-    bg: 'bg-slate-500/10 dark:bg-slate-500/20',
-    text: 'text-slate-600 dark:text-slate-400',
-    border: 'border-slate-500/30',
+    bg: 'bg-neutral-500/10 dark:bg-neutral-500/20',
+    text: 'text-neutral-600 dark:text-neutral-400',
+    border: 'border-neutral-500/30',
   },
 };
 
@@ -547,10 +547,10 @@ export const STATUS_CONTRATO_COLORS: Record<StatusContrato, { bg: string; text: 
     badge: 'bg-rose-600 text-white',
   },
   'Concluído': {
-    bg: 'bg-blue-500/10 dark:bg-blue-500/20',
-    text: 'text-blue-700 dark:text-blue-400',
-    border: 'border-blue-500/30',
-    badge: 'bg-blue-600 text-white',
+    bg: 'bg-neutral-500/10 dark:bg-neutral-500/20',
+    text: 'text-neutral-700 dark:text-neutral-400',
+    border: 'border-neutral-500/30',
+    badge: 'bg-neutral-600 text-white',
   },
 };
 

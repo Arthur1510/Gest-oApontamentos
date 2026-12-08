@@ -326,9 +326,9 @@ export function OrcamentoDashboard({
   return (
     <div className="space-y-6">
       {/* 1. BARRA DE FILTROS RÁPIDOS */}
-      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 p-3.5 sm:p-4 rounded-2xl bg-white dark:bg-brand border border-slate-200 dark:border-brand-surface shadow-sm">
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 p-3.5 sm:p-4 rounded-2xl bg-white dark:bg-brand border border-neutral-200 dark:border-brand-surface shadow-sm">
         <div className="flex flex-wrap items-center gap-2.5">
-          <div className="flex items-center gap-1.5 text-slate-500 dark:text-slate-400 text-xs font-bold uppercase tracking-wider pr-1">
+          <div className="flex items-center gap-1.5 text-neutral-500 dark:text-neutral-400 text-xs font-bold uppercase tracking-wider pr-1">
             <Filter className="h-3.5 w-3.5 text-brand-accent" />
             <span>Filtros:</span>
           </div>
@@ -337,7 +337,7 @@ export function OrcamentoDashboard({
           <select
             value={filtroObra}
             onChange={(e) => setFiltroObra(e.target.value)}
-            className="text-xs font-semibold px-3 py-2 rounded-xl bg-slate-50 dark:bg-brand-surface border border-slate-200 dark:border-brand-surface text-slate-800 dark:text-slate-100 h-9 min-w-[160px] max-w-[220px] focus:outline-none focus:ring-2 focus:ring-brand-accent truncate"
+            className="text-xs font-semibold px-3 py-2 rounded-xl bg-neutral-50 dark:bg-brand-surface border border-neutral-200 dark:border-brand-surface text-neutral-800 dark:text-neutral-100 h-9 min-w-[160px] max-w-[220px] focus:outline-none focus:ring-2 focus:ring-brand-accent truncate"
           >
             <option value="">🏢 Todas as Obras ({obras.length})</option>
             {obras.map((o) => (
@@ -351,7 +351,7 @@ export function OrcamentoDashboard({
           <select
             value={filtroFornecedor}
             onChange={(e) => setFiltroFornecedor(e.target.value)}
-            className="text-xs font-semibold px-3 py-2 rounded-xl bg-slate-50 dark:bg-brand-surface border border-slate-200 dark:border-brand-surface text-slate-800 dark:text-slate-100 h-9 min-w-[160px] max-w-[220px] focus:outline-none focus:ring-2 focus:ring-brand-accent truncate"
+            className="text-xs font-semibold px-3 py-2 rounded-xl bg-neutral-50 dark:bg-brand-surface border border-neutral-200 dark:border-brand-surface text-neutral-800 dark:text-neutral-100 h-9 min-w-[160px] max-w-[220px] focus:outline-none focus:ring-2 focus:ring-brand-accent truncate"
           >
             <option value="">🤝 Todos os Fornecedores</option>
             {fornecedores.map((f) => (
@@ -362,14 +362,14 @@ export function OrcamentoDashboard({
           </select>
 
           {/* Filtro Categoria */}
-          <div className="flex flex-wrap items-center rounded-xl bg-slate-100 dark:bg-brand-surface p-0.5 border border-slate-200 dark:border-brand-surface min-h-9">
+          <div className="flex flex-wrap items-center rounded-xl bg-neutral-100 dark:bg-brand-surface p-0.5 border border-neutral-200 dark:border-brand-surface min-h-9">
             <button
               type="button"
               onClick={() => setFiltroCategoria('Todos')}
               className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
                 filtroCategoria === 'Todos'
                   ? 'bg-white dark:bg-brand text-brand dark:text-white shadow-2xs'
-                  : 'text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white'
+                  : 'text-neutral-500 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white'
               }`}
             >
               Todas as Categorias ({countTodos})
@@ -385,7 +385,7 @@ export function OrcamentoDashboard({
                   className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
                     isSelected
                       ? cfg.activeButton
-                      : 'text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white'
+                      : 'text-neutral-500 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white'
                   }`}
                 >
                   {cfg.plural} ({countsCategoria[cat] || 0})
@@ -422,7 +422,7 @@ export function OrcamentoDashboard({
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-stretch">
         {/* Card 1: Já Contratado */}
         <Card
-          className={`flex flex-col justify-between border-slate-200 dark:border-brand-surface bg-white dark:bg-brand hover:shadow-md transition-all ${
+          className={`flex flex-col justify-between border-neutral-200 dark:border-brand-surface bg-white dark:bg-brand hover:shadow-md transition-all ${
             expandedCards.contratado ? 'sm:col-span-2 lg:col-span-2 ring-2 ring-brand-accent/40' : ''
           }`}
         >
@@ -432,7 +432,7 @@ export function OrcamentoDashboard({
                 <div className="p-2 rounded-xl bg-brand-accent/15 text-brand-accent dark:text-brand-accent-light">
                   <Briefcase className="h-4 w-4" />
                 </div>
-                <span className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                <span className="text-xs font-bold uppercase tracking-wider text-neutral-500 dark:text-neutral-400">
                   Já Contratado
                 </span>
               </div>
@@ -440,7 +440,7 @@ export function OrcamentoDashboard({
                 type="button"
                 onClick={() => toggleExpand('contratado')}
                 title={expandedCards.contratado ? 'Reduzir card' : 'Aumentar card e ver detalhes'}
-                className="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-brand-surface transition-colors"
+                className="p-1.5 rounded-lg text-neutral-400 hover:text-neutral-700 dark:hover:text-white hover:bg-neutral-100 dark:hover:bg-brand-surface transition-colors"
               >
                 {expandedCards.contratado ? <Minimize2 className="h-3.5 w-3.5" /> : <Maximize2 className="h-3.5 w-3.5" />}
               </button>
@@ -455,7 +455,7 @@ export function OrcamentoDashboard({
           </CardHeader>
           <CardContent className="pt-0 space-y-2.5 mt-auto">
             {/* Barra de Progresso com fatia de Economia ou Desvio */}
-            <div className="w-full h-2 rounded-full bg-slate-100 dark:bg-brand-surface overflow-hidden flex">
+            <div className="w-full h-2 rounded-full bg-neutral-100 dark:bg-brand-surface overflow-hidden flex">
               <div
                 className="h-full bg-brand-accent transition-all"
                 style={{ width: `${pctContratadoBarra}%` }}
@@ -476,35 +476,35 @@ export function OrcamentoDashboard({
                 />
               )}
             </div>
-            <div className="flex items-center justify-between gap-2 text-xs leading-4 whitespace-nowrap text-slate-500 dark:text-slate-400">
+            <div className="flex items-center justify-between gap-2 text-xs leading-4 whitespace-nowrap text-neutral-500 dark:text-neutral-400">
               <span className="truncate">Orçamento Base:</span>
-              <strong className="text-slate-800 dark:text-slate-200 shrink-0">{formatCurrency(kpis.totalOrcado)}</strong>
+              <strong className="text-neutral-800 dark:text-neutral-200 shrink-0">{formatCurrency(kpis.totalOrcado)}</strong>
             </div>
 
             {expandedCards.contratado && (
-              <div className="pt-2.5 border-t border-slate-100 dark:border-brand-surface grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 text-xs animate-in fade-in-0">
-                <div className="p-2.5 rounded-xl bg-slate-50 dark:bg-brand-deep">
-                  <span className="text-slate-400 block text-[11px]">Projetos</span>
-                  <strong className="text-blue-600 dark:text-blue-400 text-xs sm:text-sm">{formatCurrency(kpis.totalProjetosContratado)}</strong>
+              <div className="pt-2.5 border-t border-neutral-100 dark:border-brand-surface grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 text-xs animate-in fade-in-0">
+                <div className="p-2.5 rounded-xl bg-neutral-50 dark:bg-brand-deep">
+                  <span className="text-neutral-400 block text-[11px]">Projetos</span>
+                  <strong className="text-neutral-600 dark:text-neutral-400 text-xs sm:text-sm">{formatCurrency(kpis.totalProjetosContratado)}</strong>
                 </div>
-                <div className="p-2.5 rounded-xl bg-slate-50 dark:bg-brand-deep">
-                  <span className="text-slate-400 block text-[11px]">Legalização</span>
-                  <strong className="text-purple-600 dark:text-purple-400 text-xs sm:text-sm">{formatCurrency(kpis.totalLegalizacaoContratado)}</strong>
+                <div className="p-2.5 rounded-xl bg-neutral-50 dark:bg-brand-deep">
+                  <span className="text-neutral-400 block text-[11px]">Legalização</span>
+                  <strong className="text-neutral-600 dark:text-neutral-400 text-xs sm:text-sm">{formatCurrency(kpis.totalLegalizacaoContratado)}</strong>
                 </div>
-                <div className="p-2.5 rounded-xl bg-slate-50 dark:bg-brand-deep">
-                  <span className="text-slate-400 block text-[11px]">Qualidade</span>
+                <div className="p-2.5 rounded-xl bg-neutral-50 dark:bg-brand-deep">
+                  <span className="text-neutral-400 block text-[11px]">Qualidade</span>
                   <strong className="text-emerald-600 dark:text-emerald-400 text-xs sm:text-sm">{formatCurrency(kpis.totalQualidadeContratado || 0)}</strong>
                 </div>
-                <div className="p-2.5 rounded-xl bg-slate-50 dark:bg-brand-deep">
-                  <span className="text-slate-400 block text-[11px]">Orçamento</span>
+                <div className="p-2.5 rounded-xl bg-neutral-50 dark:bg-brand-deep">
+                  <span className="text-neutral-400 block text-[11px]">Orçamento</span>
                   <strong className="text-amber-600 dark:text-amber-400 text-xs sm:text-sm">{formatCurrency(kpis.totalOrcamentoContratado || 0)}</strong>
                 </div>
-                <div className="p-2.5 rounded-xl bg-slate-50 dark:bg-brand-deep">
-                  <span className="text-slate-400 block text-[11px]">Novos Negócios</span>
-                  <strong className="text-indigo-600 dark:text-indigo-400 text-xs sm:text-sm">{formatCurrency(kpis.totalNovosNegociosContratado || kpis.totalNegociosContratado || 0)}</strong>
+                <div className="p-2.5 rounded-xl bg-neutral-50 dark:bg-brand-deep">
+                  <span className="text-neutral-400 block text-[11px]">Novos Negócios</span>
+                  <strong className="text-neutral-600 dark:text-neutral-400 text-xs sm:text-sm">{formatCurrency(kpis.totalNovosNegociosContratado || kpis.totalNegociosContratado || 0)}</strong>
                 </div>
-                <div className="p-2.5 rounded-xl bg-slate-50 dark:bg-brand-deep">
-                  <span className="text-slate-400 block text-[11px]">Obra</span>
+                <div className="p-2.5 rounded-xl bg-neutral-50 dark:bg-brand-deep">
+                  <span className="text-neutral-400 block text-[11px]">Obra</span>
                   <strong className="text-orange-600 dark:text-orange-400 text-xs sm:text-sm">{formatCurrency(kpis.totalObraContratado || 0)}</strong>
                 </div>
               </div>
@@ -514,7 +514,7 @@ export function OrcamentoDashboard({
 
         {/* Card 2: Falta Contratar */}
         <Card
-          className={`flex flex-col justify-between border-slate-200 dark:border-brand-surface bg-white dark:bg-brand hover:shadow-md transition-all ${
+          className={`flex flex-col justify-between border-neutral-200 dark:border-brand-surface bg-white dark:bg-brand hover:shadow-md transition-all ${
             expandedCards.faltaContratar ? 'sm:col-span-2 lg:col-span-2 ring-2 ring-amber-500/40' : ''
           }`}
         >
@@ -524,7 +524,7 @@ export function OrcamentoDashboard({
                 <div className="p-2 rounded-xl bg-amber-500/15 text-amber-600 dark:text-amber-400">
                   <FilePlus2 className="h-4 w-4" />
                 </div>
-                <span className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                <span className="text-xs font-bold uppercase tracking-wider text-neutral-500 dark:text-neutral-400">
                   {statusObraSelecionada === 'Paralisada'
                     ? 'Contratação Suspensa'
                     : statusObraSelecionada === 'Cancelada'
@@ -536,7 +536,7 @@ export function OrcamentoDashboard({
                 type="button"
                 onClick={() => toggleExpand('faltaContratar')}
                 title={expandedCards.faltaContratar ? 'Reduzir card' : 'Aumentar card e ver detalhes'}
-                className="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-brand-surface transition-colors"
+                className="p-1.5 rounded-lg text-neutral-400 hover:text-neutral-700 dark:hover:text-white hover:bg-neutral-100 dark:hover:bg-brand-surface transition-colors"
               >
                 {expandedCards.faltaContratar ? <Minimize2 className="h-3.5 w-3.5" /> : <Maximize2 className="h-3.5 w-3.5" />}
               </button>
@@ -544,7 +544,7 @@ export function OrcamentoDashboard({
             <CardTitle
               className={`font-black pt-1 ${
                 statusObraSelecionada === 'Paralisada'
-                  ? 'text-slate-600 dark:text-slate-300'
+                  ? 'text-neutral-600 dark:text-neutral-300'
                   : 'text-amber-600 dark:text-amber-400'
               } ${expandedCards.faltaContratar ? 'text-3xl sm:text-4xl' : 'text-2xl'}`}
             >
@@ -559,7 +559,7 @@ export function OrcamentoDashboard({
           </CardHeader>
           <CardContent className="pt-0 space-y-2.5 mt-auto">
             {/* Barra de Proporção (Azul Contratado + Verde Economia + Âmbar A Contratar + Cinza Suspenso + Vermelho Desvio) */}
-            <div className="w-full h-2 rounded-full bg-slate-100 dark:bg-brand-surface overflow-hidden flex">
+            <div className="w-full h-2 rounded-full bg-neutral-100 dark:bg-brand-surface overflow-hidden flex">
               <div
                 className="h-full bg-brand-accent transition-all"
                 style={{ width: `${pctContratadoBarra}%` }}
@@ -581,7 +581,7 @@ export function OrcamentoDashboard({
               )}
               {pctFaltaPausadoBarra > 0 && (
                 <div
-                  className="h-full bg-slate-400 transition-all"
+                  className="h-full bg-neutral-400 transition-all"
                   style={{ width: `${pctFaltaPausadoBarra}%` }}
                   title={`Contratação Suspensa (Obras Paralisadas): ${formatCurrency(kpis.faltaContratarPausado)}`}
                 />
@@ -595,21 +595,21 @@ export function OrcamentoDashboard({
               )}
             </div>
 
-            <div className="flex items-center justify-between gap-2 text-xs leading-4 whitespace-nowrap text-slate-500 dark:text-slate-400">
+            <div className="flex items-center justify-between gap-2 text-xs leading-4 whitespace-nowrap text-neutral-500 dark:text-neutral-400">
               <span className="truncate">Tendência Total:</span>
-              <strong className="text-indigo-600 dark:text-indigo-400 font-extrabold shrink-0">
+              <strong className="text-neutral-600 dark:text-neutral-400 font-extrabold shrink-0">
                 {formatCurrency(kpis.totalTendencia || kpis.totalOrcado)}
               </strong>
             </div>
 
             {expandedCards.faltaContratar && (
-              <div className="pt-2.5 border-t border-slate-100 dark:border-brand-surface grid grid-cols-2 gap-3 text-xs animate-in fade-in-0">
-                <div className="p-2.5 rounded-xl bg-slate-50 dark:bg-brand-deep">
-                  <span className="text-slate-400 block text-[11px]">Projeção Consolidada</span>
-                  <strong className="text-slate-900 dark:text-white text-sm">{formatCurrency(kpis.custoTotalPrevisto)}</strong>
+              <div className="pt-2.5 border-t border-neutral-100 dark:border-brand-surface grid grid-cols-2 gap-3 text-xs animate-in fade-in-0">
+                <div className="p-2.5 rounded-xl bg-neutral-50 dark:bg-brand-deep">
+                  <span className="text-neutral-400 block text-[11px]">Projeção Consolidada</span>
+                  <strong className="text-neutral-900 dark:text-white text-sm">{formatCurrency(kpis.custoTotalPrevisto)}</strong>
                 </div>
-                <div className="p-2.5 rounded-xl bg-slate-50 dark:bg-brand-deep">
-                  <span className="text-slate-400 block text-[11px]">Disciplinas Ativas em Aberto</span>
+                <div className="p-2.5 rounded-xl bg-neutral-50 dark:bg-brand-deep">
+                  <span className="text-neutral-400 block text-[11px]">Disciplinas Ativas em Aberto</span>
                   <strong className="text-amber-600 dark:text-amber-400 text-sm">{kpis.qtdFaltaContratar} item(ns)</strong>
                 </div>
                 {kpis.faltaContratarPausado > 0 && (
@@ -637,9 +637,9 @@ export function OrcamentoDashboard({
                   </div>
                 )}
                 {kpis.desvioTendencia !== undefined && Math.abs(kpis.desvioTendencia) > 0.01 && (
-                  <div className="p-2.5 rounded-xl bg-indigo-500/10 border border-indigo-500/20 col-span-2">
-                    <span className="text-indigo-700 dark:text-indigo-400 block text-[11px]">Tendência de Contratação (Premissas)</span>
-                    <strong className="text-indigo-600 dark:text-indigo-400 text-sm">
+                  <div className="p-2.5 rounded-xl bg-neutral-500/10 border border-neutral-500/20 col-span-2">
+                    <span className="text-neutral-700 dark:text-neutral-400 block text-[11px]">Tendência de Contratação (Premissas)</span>
+                    <strong className="text-neutral-600 dark:text-neutral-400 text-sm">
                       {formatCurrency(kpis.totalTendencia || 0)} ({kpis.desvioTendencia > 0 ? `+${formatCurrency(kpis.desvioTendencia)} vs. Base` : `-${formatCurrency(Math.abs(kpis.desvioTendencia))} vs. Base`})
                     </strong>
                   </div>
@@ -651,7 +651,7 @@ export function OrcamentoDashboard({
 
         {/* Card 3: Valor Medido */}
         <Card
-          className={`flex flex-col justify-between border-slate-200 dark:border-brand-surface bg-white dark:bg-brand hover:shadow-md transition-all ${
+          className={`flex flex-col justify-between border-neutral-200 dark:border-brand-surface bg-white dark:bg-brand hover:shadow-md transition-all ${
             expandedCards.medido ? 'sm:col-span-2 lg:col-span-2 ring-2 ring-emerald-500/40' : ''
           }`}
         >
@@ -661,7 +661,7 @@ export function OrcamentoDashboard({
                 <div className="p-2 rounded-xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">
                   <CheckCircle2 className="h-4 w-4" />
                 </div>
-                <span className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                <span className="text-xs font-bold uppercase tracking-wider text-neutral-500 dark:text-neutral-400">
                   Valor Medido
                 </span>
               </div>
@@ -669,7 +669,7 @@ export function OrcamentoDashboard({
                 type="button"
                 onClick={() => toggleExpand('medido')}
                 title={expandedCards.medido ? 'Reduzir card' : 'Aumentar card e ver detalhes'}
-                className="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-brand-surface transition-colors"
+                className="p-1.5 rounded-lg text-neutral-400 hover:text-neutral-700 dark:hover:text-white hover:bg-neutral-100 dark:hover:bg-brand-surface transition-colors"
               >
                 {expandedCards.medido ? <Minimize2 className="h-3.5 w-3.5" /> : <Maximize2 className="h-3.5 w-3.5" />}
               </button>
@@ -684,27 +684,27 @@ export function OrcamentoDashboard({
           </CardHeader>
           <CardContent className="pt-0 space-y-2.5 mt-auto">
             {/* Barra de Progresso Medido */}
-            <div className="w-full h-2 rounded-full bg-slate-100 dark:bg-brand-surface overflow-hidden">
+            <div className="w-full h-2 rounded-full bg-neutral-100 dark:bg-brand-surface overflow-hidden">
               <div
                 className="h-full bg-emerald-500 rounded-full transition-all"
                 style={{ width: `${pctMedidoBarra}%` }}
               />
             </div>
 
-            <div className="flex items-center justify-between gap-2 text-xs leading-4 whitespace-nowrap text-slate-500 dark:text-slate-400">
+            <div className="flex items-center justify-between gap-2 text-xs leading-4 whitespace-nowrap text-neutral-500 dark:text-neutral-400">
               <span className="truncate">Avanço dos Contratos:</span>
               <strong className="text-emerald-600 dark:text-emerald-400 shrink-0">{formatPercent(kpis.percentualMedido)}</strong>
             </div>
 
             {expandedCards.medido && (
-              <div className="pt-2.5 border-t border-slate-100 dark:border-brand-surface grid grid-cols-2 gap-3 text-xs animate-in fade-in-0">
-                <div className="p-2.5 rounded-xl bg-slate-50 dark:bg-brand-deep">
-                  <span className="text-slate-400 block text-[11px]">Já Pago (Caixa)</span>
+              <div className="pt-2.5 border-t border-neutral-100 dark:border-brand-surface grid grid-cols-2 gap-3 text-xs animate-in fade-in-0">
+                <div className="p-2.5 rounded-xl bg-neutral-50 dark:bg-brand-deep">
+                  <span className="text-neutral-400 block text-[11px]">Já Pago (Caixa)</span>
                   <strong className="text-emerald-600 dark:text-emerald-400 text-sm">{formatCurrency(kpis.totalPago)}</strong>
                 </div>
-                <div className="p-2.5 rounded-xl bg-slate-50 dark:bg-brand-deep">
-                  <span className="text-slate-400 block text-[11px]">A Pagar (Com NF)</span>
-                  <strong className="text-indigo-600 dark:text-indigo-400 text-sm">{formatCurrency(kpis.totalMedidoPendente)}</strong>
+                <div className="p-2.5 rounded-xl bg-neutral-50 dark:bg-brand-deep">
+                  <span className="text-neutral-400 block text-[11px]">A Pagar (Com NF)</span>
+                  <strong className="text-neutral-600 dark:text-neutral-400 text-sm">{formatCurrency(kpis.totalMedidoPendente)}</strong>
                 </div>
               </div>
             )}
@@ -713,8 +713,8 @@ export function OrcamentoDashboard({
 
         {/* Card 4: Valor a Medir (Obras Ativas) / Saldo Pausado / Saldo a Distratar */}
         <Card
-          className={`flex flex-col justify-between border-slate-200 dark:border-brand-surface bg-white dark:bg-brand hover:shadow-md transition-all ${
-            expandedCards.aMedir ? 'sm:col-span-2 lg:col-span-2 ring-2 ring-purple-500/40' : ''
+          className={`flex flex-col justify-between border-neutral-200 dark:border-brand-surface bg-white dark:bg-brand hover:shadow-md transition-all ${
+            expandedCards.aMedir ? 'sm:col-span-2 lg:col-span-2 ring-2 ring-neutral-500/40' : ''
           }`}
         >
           <CardHeader className="pb-2">
@@ -726,12 +726,12 @@ export function OrcamentoDashboard({
                       ? 'bg-amber-500/15 text-amber-600 dark:text-amber-400'
                       : statusObraSelecionada === 'Cancelada'
                       ? 'bg-rose-500/15 text-rose-600 dark:text-rose-400'
-                      : 'bg-purple-500/15 text-purple-600 dark:text-purple-400'
+                      : 'bg-neutral-500/15 text-neutral-600 dark:text-neutral-400'
                   }`}
                 >
                   <Clock className="h-4 w-4" />
                 </div>
-                <span className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                <span className="text-xs font-bold uppercase tracking-wider text-neutral-500 dark:text-neutral-400">
                   {statusObraSelecionada === 'Paralisada'
                     ? 'Saldo Pausado'
                     : statusObraSelecionada === 'Cancelada'
@@ -743,7 +743,7 @@ export function OrcamentoDashboard({
                 type="button"
                 onClick={() => toggleExpand('aMedir')}
                 title={expandedCards.aMedir ? 'Reduzir card' : 'Aumentar card e ver detalhes'}
-                className="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-brand-surface transition-colors"
+                className="p-1.5 rounded-lg text-neutral-400 hover:text-neutral-700 dark:hover:text-white hover:bg-neutral-100 dark:hover:bg-brand-surface transition-colors"
               >
                 {expandedCards.aMedir ? <Minimize2 className="h-3.5 w-3.5" /> : <Maximize2 className="h-3.5 w-3.5" />}
               </button>
@@ -754,7 +754,7 @@ export function OrcamentoDashboard({
                   ? 'text-amber-600 dark:text-amber-400'
                   : statusObraSelecionada === 'Cancelada'
                   ? 'text-rose-600 dark:text-rose-400'
-                  : 'text-purple-600 dark:text-purple-400'
+                  : 'text-neutral-600 dark:text-neutral-400'
               } ${expandedCards.aMedir ? 'text-3xl sm:text-4xl' : 'text-2xl'}`}
             >
               {formatCurrency(
@@ -768,10 +768,10 @@ export function OrcamentoDashboard({
           </CardHeader>
           <CardContent className="pt-0 space-y-2.5 mt-auto">
             {/* Barra de Proporção: Roxo (A Medir Ativo) + Âmbar (Saldo Pausado) + Vermelho (Saldo a Distratar) */}
-            <div className="w-full h-2 rounded-full bg-slate-100 dark:bg-brand-surface overflow-hidden flex">
+            <div className="w-full h-2 rounded-full bg-neutral-100 dark:bg-brand-surface overflow-hidden flex">
               {pctAMedirBarra > 0 && (
                 <div
-                  className="h-full bg-purple-500 transition-all"
+                  className="h-full bg-neutral-500 transition-all"
                   style={{ width: `${pctAMedirBarra}%` }}
                   title={`A Medir (Obras Ativas): ${formatCurrency(kpis.saldoAMedir)}`}
                 />
@@ -792,7 +792,7 @@ export function OrcamentoDashboard({
               )}
             </div>
 
-            <div className="flex items-center justify-between gap-2 text-xs leading-4 whitespace-nowrap text-slate-500 dark:text-slate-400">
+            <div className="flex items-center justify-between gap-2 text-xs leading-4 whitespace-nowrap text-neutral-500 dark:text-neutral-400">
               {kpis.saldoPausado > 0 && kpis.saldoADistratar > 0 ? (
                 <>
                   <span
@@ -817,7 +817,7 @@ export function OrcamentoDashboard({
                     Pausado: {formatCurrencyShort(kpis.saldoPausado)}
                   </span>
                   <span className="truncate">
-                    Pago: <strong className="text-slate-800 dark:text-slate-200">{formatCurrencyShort(kpis.totalPago)}</strong>
+                    Pago: <strong className="text-neutral-800 dark:text-neutral-200">{formatCurrencyShort(kpis.totalPago)}</strong>
                   </span>
                 </>
               ) : kpis.saldoADistratar > 0 && statusObraSelecionada !== 'Cancelada' ? (
@@ -829,13 +829,13 @@ export function OrcamentoDashboard({
                     Distratar: {formatCurrencyShort(kpis.saldoADistratar)}
                   </span>
                   <span className="truncate">
-                    Pago: <strong className="text-slate-800 dark:text-slate-200">{formatCurrencyShort(kpis.totalPago)}</strong>
+                    Pago: <strong className="text-neutral-800 dark:text-neutral-200">{formatCurrencyShort(kpis.totalPago)}</strong>
                   </span>
                 </>
               ) : (
                 <>
                   <span className="truncate">Já Pago:</span>
-                  <strong className="text-slate-800 dark:text-slate-200 shrink-0">
+                  <strong className="text-neutral-800 dark:text-neutral-200 shrink-0">
                     {formatCurrency(kpis.totalPago)}
                   </strong>
                 </>
@@ -843,13 +843,13 @@ export function OrcamentoDashboard({
             </div>
 
             {expandedCards.aMedir && (
-              <div className="pt-2.5 border-t border-slate-100 dark:border-brand-surface grid grid-cols-2 gap-3 text-xs animate-in fade-in-0">
-                <div className="p-2.5 rounded-xl bg-slate-50 dark:bg-brand-deep">
-                  <span className="text-slate-400 block text-[11px]">Programado no Cronograma</span>
-                  <strong className="text-slate-800 dark:text-white text-sm">{formatCurrency(kpis.totalPrevistoAMedir)}</strong>
+              <div className="pt-2.5 border-t border-neutral-100 dark:border-brand-surface grid grid-cols-2 gap-3 text-xs animate-in fade-in-0">
+                <div className="p-2.5 rounded-xl bg-neutral-50 dark:bg-brand-deep">
+                  <span className="text-neutral-400 block text-[11px]">Programado no Cronograma</span>
+                  <strong className="text-neutral-800 dark:text-white text-sm">{formatCurrency(kpis.totalPrevistoAMedir)}</strong>
                 </div>
-                <div className="p-2.5 rounded-xl bg-slate-50 dark:bg-brand-deep">
-                  <span className="text-slate-400 block text-[11px]">Sem Cronograma Definido</span>
+                <div className="p-2.5 rounded-xl bg-neutral-50 dark:bg-brand-deep">
+                  <span className="text-neutral-400 block text-[11px]">Sem Cronograma Definido</span>
                   <strong className="text-amber-600 dark:text-amber-400 text-sm">{formatCurrency(kpis.saldoSemCronograma || 0)}</strong>
                 </div>
                 {kpis.saldoPausado > 0 && (
@@ -871,21 +871,21 @@ export function OrcamentoDashboard({
       </div>
 
       {/* 2.5 RESUMO EXECUTIVO PARA ATUALIZAÇÃO DE VIABILIDADE (EAC POR CATEGORIA) */}
-      <Card className="border-slate-200 dark:border-brand-surface bg-white dark:bg-brand shadow-sm overflow-hidden">
-        <CardHeader className="pb-3 border-b border-slate-100 dark:border-brand-surface bg-slate-50/50 dark:bg-brand-deep">
+      <Card className="border-neutral-200 dark:border-brand-surface bg-white dark:bg-brand shadow-sm overflow-hidden">
+        <CardHeader className="pb-3 border-b border-neutral-100 dark:border-brand-surface bg-neutral-50/50 dark:bg-brand-deep">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
             <div className="flex items-center gap-2.5">
-              <div className="p-2 rounded-xl bg-indigo-500/15 text-indigo-600 dark:text-indigo-400">
+              <div className="p-2 rounded-xl bg-neutral-500/15 text-neutral-600 dark:text-neutral-400">
                 <TrendingUp className="h-4 w-4" />
               </div>
               <div>
-                <CardTitle className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                <CardTitle className="text-sm font-bold text-neutral-900 dark:text-white flex items-center gap-2">
                   <span>Resumo Executivo para Atualização de Viabilidade</span>
-                  <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 border border-indigo-200 dark:border-indigo-800">
+                  <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-neutral-50 dark:bg-neutral-950/60 text-neutral-600 dark:text-neutral-400 border border-neutral-200 dark:border-neutral-800">
                     EAC por Categoria
                   </span>
                 </CardTitle>
-                <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                <p className="text-[11px] text-neutral-500 dark:text-neutral-400">
                   Consolidação da meta orçada vs. tendência de contratação para atualização do modelo econômico
                 </p>
               </div>
@@ -896,9 +896,9 @@ export function OrcamentoDashboard({
                 variant="outline"
                 size="sm"
                 onClick={handleCopiarTabelaViabilidade}
-                className="text-xs h-8 gap-1.5 font-semibold text-slate-700 dark:text-slate-200"
+                className="text-xs h-8 gap-1.5 font-semibold text-neutral-700 dark:text-neutral-200"
               >
-                {tabelaCopiada ? <Check className="h-3.5 w-3.5 text-emerald-600" /> : <Copy className="h-3.5 w-3.5 text-slate-500" />}
+                {tabelaCopiada ? <Check className="h-3.5 w-3.5 text-emerald-600" /> : <Copy className="h-3.5 w-3.5 text-neutral-500" />}
                 {tabelaCopiada ? 'Copiado!' : 'Copiar p/ Excel'}
               </Button>
             </div>
@@ -907,13 +907,13 @@ export function OrcamentoDashboard({
 
         <CardContent className="p-0 overflow-x-auto">
           <table className="w-full text-xs text-left">
-            <thead className="bg-slate-50/80 dark:bg-brand-surface/70 text-slate-600 dark:text-slate-300 font-bold uppercase tracking-wider text-[11px] border-b border-slate-200 dark:border-brand-surface">
+            <thead className="bg-neutral-50/80 dark:bg-brand-surface/70 text-neutral-600 dark:text-neutral-300 font-bold uppercase tracking-wider text-[11px] border-b border-neutral-200 dark:border-brand-surface">
               <tr>
                 <th className="py-2.5 px-4">Categoria</th>
                 <th className="py-2.5 px-4 text-right">Orçamento Base</th>
                 <th className="py-2.5 px-4 text-right">Contratado</th>
                 <th className="py-2.5 px-4 text-right">Falta Contratar</th>
-                <th className="py-2.5 px-4 text-right text-indigo-600 dark:text-indigo-400 font-extrabold bg-indigo-50/30 dark:bg-indigo-950/20">
+                <th className="py-2.5 px-4 text-right text-neutral-600 dark:text-neutral-400 font-extrabold bg-neutral-50/30 dark:bg-neutral-950/20">
                   Tendência Final (EAC)
                 </th>
                 <th className="py-2.5 px-4 text-right">Desvio vs. Base</th>
@@ -921,12 +921,12 @@ export function OrcamentoDashboard({
                 <th className="py-2.5 px-4 text-center">Contratado (%)</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100 dark:divide-brand-surface/60 text-slate-700 dark:text-slate-200">
+            <tbody className="divide-y divide-neutral-100 dark:divide-brand-surface/60 text-neutral-700 dark:text-neutral-200">
               {rowsViabilidade.map((row) => {
                 const isDesvioPositivo = row.desvioValor > 1;
                 const isDesvioNegativo = row.desvioValor < -1;
                 return (
-                  <tr key={row.categoria} className="hover:bg-slate-50/60 dark:hover:bg-brand-surface/30 transition-colors">
+                  <tr key={row.categoria} className="hover:bg-neutral-50/60 dark:hover:bg-brand-surface/30 transition-colors">
                     <td className="py-2.5 px-4 font-bold whitespace-nowrap">
                       <span className={`inline-block px-2 py-0.5 rounded-md text-[10px] font-bold ${getCategoriaBadgeClass(row.categoria)}`}>
                         {row.categoria}
@@ -935,14 +935,14 @@ export function OrcamentoDashboard({
                     <td className="py-2.5 px-4 text-right font-mono font-medium">{formatCurrency(row.orcamentoBase)}</td>
                     <td className="py-2.5 px-4 text-right font-mono font-semibold text-brand-accent-hover dark:text-brand-accent-light">{formatCurrency(row.valorContratado)}</td>
                     <td className="py-2.5 px-4 text-right font-mono font-medium text-amber-600 dark:text-amber-400">{formatCurrency(row.saldoAContratar)}</td>
-                    <td className="py-2.5 px-4 text-right font-mono font-extrabold text-indigo-600 dark:text-indigo-400 bg-indigo-50/30 dark:bg-indigo-950/20">{formatCurrency(row.valorTendencia)}</td>
-                    <td className={`py-2.5 px-4 text-right font-mono font-bold ${isDesvioPositivo ? 'text-rose-600 dark:text-rose-400' : isDesvioNegativo ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-500'}`}>
+                    <td className="py-2.5 px-4 text-right font-mono font-extrabold text-neutral-600 dark:text-neutral-400 bg-neutral-50/30 dark:bg-neutral-950/20">{formatCurrency(row.valorTendencia)}</td>
+                    <td className={`py-2.5 px-4 text-right font-mono font-bold ${isDesvioPositivo ? 'text-rose-600 dark:text-rose-400' : isDesvioNegativo ? 'text-emerald-600 dark:text-emerald-400' : 'text-neutral-500'}`}>
                       {isDesvioPositivo ? `+${formatCurrency(row.desvioValor)}` : isDesvioNegativo ? `-${formatCurrency(Math.abs(row.desvioValor))}` : 'R$ 0,00'}
                     </td>
-                    <td className={`py-2.5 px-4 text-right font-mono font-semibold ${isDesvioPositivo ? 'text-rose-600 dark:text-rose-400' : isDesvioNegativo ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-500'}`}>
+                    <td className={`py-2.5 px-4 text-right font-mono font-semibold ${isDesvioPositivo ? 'text-rose-600 dark:text-rose-400' : isDesvioNegativo ? 'text-emerald-600 dark:text-emerald-400' : 'text-neutral-500'}`}>
                       {row.orcamentoBase > 0 ? `${row.desvioPercentual > 0 ? '+' : ''}${row.desvioPercentual.toFixed(1)}%` : '-'}
                     </td>
-                    <td className="py-2.5 px-4 text-center font-mono text-[11px] font-semibold text-slate-600 dark:text-slate-300">
+                    <td className="py-2.5 px-4 text-center font-mono text-[11px] font-semibold text-neutral-600 dark:text-neutral-300">
                       {formatPercent(row.percentualContratado / 100)}
                     </td>
                   </tr>
@@ -950,13 +950,13 @@ export function OrcamentoDashboard({
               })}
             </tbody>
             {/* Linha Consolidada */}
-            <tfoot className="bg-slate-100/90 dark:bg-brand-deep text-slate-900 dark:text-white font-black border-t-2 border-slate-300 dark:border-brand-accent/40">
+            <tfoot className="bg-neutral-100/90 dark:bg-brand-deep text-neutral-900 dark:text-white font-black border-t-2 border-neutral-300 dark:border-brand-accent/40">
               <tr>
                 <td className="py-3 px-4 uppercase tracking-wider text-xs font-black">TOTAL VIABILIDADE</td>
                 <td className="py-3 px-4 text-right font-mono text-xs">{formatCurrency(totaisViabilidade.base)}</td>
                 <td className="py-3 px-4 text-right font-mono text-xs text-brand-accent-hover dark:text-brand-accent-light">{formatCurrency(totaisViabilidade.contratado)}</td>
                 <td className="py-3 px-4 text-right font-mono text-xs text-amber-600 dark:text-amber-400">{formatCurrency(totaisViabilidade.saldo)}</td>
-                <td className="py-3 px-4 text-right font-mono text-xs text-indigo-600 dark:text-indigo-400 bg-indigo-50/40 dark:bg-indigo-950/30">
+                <td className="py-3 px-4 text-right font-mono text-xs text-neutral-600 dark:text-neutral-400 bg-neutral-50/40 dark:bg-neutral-950/30">
                   {formatCurrency(totaisViabilidade.tendencia)}
                 </td>
                 <td className={`py-3 px-4 text-right font-mono text-xs ${
@@ -964,7 +964,7 @@ export function OrcamentoDashboard({
                     ? 'text-rose-600 dark:text-rose-400'
                     : totaisViabilidade.desvio < -1
                     ? 'text-emerald-600 dark:text-emerald-400'
-                    : 'text-slate-900 dark:text-white'
+                    : 'text-neutral-900 dark:text-white'
                 }`}>
                   {totaisViabilidade.desvio > 1
                     ? `+${formatCurrency(totaisViabilidade.desvio)}`
@@ -977,7 +977,7 @@ export function OrcamentoDashboard({
                     ? 'text-rose-600 dark:text-rose-400'
                     : totaisViabilidade.desvio < -1
                     ? 'text-emerald-600 dark:text-emerald-400'
-                    : 'text-slate-900 dark:text-white'
+                    : 'text-neutral-900 dark:text-white'
                 }`}>
                   {totaisViabilidade.base > 0 ? `${totaisViabilidade.desvioPct > 0 ? '+' : ''}${totaisViabilidade.desvioPct.toFixed(1)}%` : '0.0%'}
                 </td>
@@ -991,14 +991,14 @@ export function OrcamentoDashboard({
       </Card>
 
       {/* 3. RELAÇÃO 30 / 60 / 90 DIAS (VISUAL LIMPO + BOTÃO DE EXPANDIR) */}
-      <Card className="border-slate-200 dark:border-brand-surface bg-white dark:bg-brand shadow-sm">
+      <Card className="border-neutral-200 dark:border-brand-surface bg-white dark:bg-brand shadow-sm">
         <CardHeader className="pb-3">
           <div className="flex items-center justify-between gap-3">
             <div className="flex items-center gap-2.5">
               <div className="p-1.5 rounded-lg bg-brand-accent/15 text-brand-accent dark:text-brand-accent-light">
                 <Calendar className="h-4 w-4" />
               </div>
-              <CardTitle className="text-base font-bold text-slate-900 dark:text-white">
+              <CardTitle className="text-base font-bold text-neutral-900 dark:text-white">
                 Previsão de Desembolso: 30 / 60 / 90 Dias
               </CardTitle>
               {janela306090.atrasadoAnterior > 0 && (
@@ -1010,9 +1010,9 @@ export function OrcamentoDashboard({
             </div>
 
             <div className="flex items-center gap-3">
-              <div className="hidden md:flex items-center gap-3 text-xs text-slate-500 dark:text-slate-400">
+              <div className="hidden md:flex items-center gap-3 text-xs text-neutral-500 dark:text-neutral-400">
                 <span className="flex items-center gap-1.5">
-                  <span className="w-2.5 h-2.5 rounded-full bg-indigo-500" />
+                  <span className="w-2.5 h-2.5 rounded-full bg-neutral-500" />
                   Medido / Com NF
                 </span>
                 <span className="flex items-center gap-1.5">
@@ -1025,7 +1025,7 @@ export function OrcamentoDashboard({
                 type="button"
                 onClick={() => toggleExpand('janela306090')}
                 title={expandedCards.janela306090 ? 'Reduzir visualização' : 'Aumentar cards 30/60/90 dias'}
-                className="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-brand-surface transition-colors"
+                className="p-1.5 rounded-lg text-neutral-400 hover:text-neutral-700 dark:hover:text-white hover:bg-neutral-100 dark:hover:bg-brand-surface transition-colors"
               >
                 {expandedCards.janela306090 ? <Minimize2 className="h-4 w-4" /> : <Maximize2 className="h-4 w-4" />}
               </button>
@@ -1059,20 +1059,20 @@ export function OrcamentoDashboard({
                   className={`p-4 rounded-xl border transition-all ${
                     destaque
                       ? 'border-brand-accent/40 bg-brand-accent/10'
-                      : 'border-slate-200 dark:border-brand-surface bg-slate-50/60 dark:bg-brand-deep'
+                      : 'border-neutral-200 dark:border-brand-surface bg-neutral-50/60 dark:bg-brand-deep'
                   }`}
                 >
                   <div className="flex items-center justify-between mb-1">
-                    <span className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                    <span className="text-xs font-bold uppercase tracking-wider text-neutral-500 dark:text-neutral-400">
                       {prazo}
                     </span>
-                    <span className="text-xs font-extrabold px-2 py-0.5 rounded-md bg-white dark:bg-brand text-brand-accent-hover dark:text-brand-accent-light border border-slate-200 dark:border-brand-surface">
+                    <span className="text-xs font-extrabold px-2 py-0.5 rounded-md bg-white dark:bg-brand text-brand-accent-hover dark:text-brand-accent-light border border-neutral-200 dark:border-brand-surface">
                       {item.mesFormatado}
                     </span>
                   </div>
 
                   <div
-                    className={`font-black text-slate-900 dark:text-white my-2 ${
+                    className={`font-black text-neutral-900 dark:text-white my-2 ${
                       expandedCards.janela306090 ? 'text-2xl sm:text-3xl' : 'text-xl'
                     }`}
                   >
@@ -1080,9 +1080,9 @@ export function OrcamentoDashboard({
                   </div>
 
                   {/* Barra Bipartida com indicação percentual interna e visual claro */}
-                  <div className="w-full h-3 rounded-full bg-slate-200/80 dark:bg-brand-surface overflow-hidden flex shadow-inner">
+                  <div className="w-full h-3 rounded-full bg-neutral-200/80 dark:bg-brand-surface overflow-hidden flex shadow-inner">
                     <div
-                      className="h-full bg-indigo-500 flex items-center justify-center transition-all overflow-hidden"
+                      className="h-full bg-neutral-500 flex items-center justify-center transition-all overflow-hidden"
                       style={{ width: `${pctNF}%` }}
                       title={`Medido / Com NF: ${formatCurrency(item.medidoComNF)} (${pctNF.toFixed(1)}%)`}
                     >
@@ -1106,12 +1106,12 @@ export function OrcamentoDashboard({
                   </div>
 
                   {/* Detalhamento dos valores e percentuais de Medido NF e A Medir */}
-                  <div className="mt-2.5 pt-2 border-t border-slate-200/60 dark:border-brand-surface/70 flex items-center justify-between text-[11px] leading-tight">
+                  <div className="mt-2.5 pt-2 border-t border-neutral-200/60 dark:border-brand-surface/70 flex items-center justify-between text-[11px] leading-tight">
                     <span
-                      className="inline-flex items-center gap-1 font-semibold text-indigo-600 dark:text-indigo-400"
+                      className="inline-flex items-center gap-1 font-semibold text-neutral-600 dark:text-neutral-400"
                       title={`Medido / Com NF: ${formatCurrency(item.medidoComNF)} (${pctNF.toFixed(1)}% do total)`}
                     >
-                      <span className="w-1.5 h-1.5 rounded-full bg-indigo-500 shrink-0" />
+                      <span className="w-1.5 h-1.5 rounded-full bg-neutral-500 shrink-0" />
                       <span>NF: <strong>{expandedCards.janela306090 ? formatCurrency(item.medidoComNF) : formatCurrencyShort(item.medidoComNF)}</strong></span>
                       <span className="text-[10px] opacity-80 font-normal">({pctNF.toFixed(0)}%)</span>
                     </span>
@@ -1136,7 +1136,7 @@ export function OrcamentoDashboard({
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Bloco Esquerdo: Consolidação por Disciplina com Barra de Progresso */}
         <Card
-          className={`border-slate-200 dark:border-brand-surface bg-white dark:bg-brand shadow-sm transition-all ${
+          className={`border-neutral-200 dark:border-brand-surface bg-white dark:bg-brand shadow-sm transition-all ${
             expandedCards.disciplinas ? 'lg:col-span-2 ring-2 ring-brand-accent/30' : ''
           }`}
         >
@@ -1147,10 +1147,10 @@ export function OrcamentoDashboard({
                   <Layers className="h-4 w-4" />
                 </div>
                 <div>
-                  <CardTitle className="text-base font-bold text-slate-900 dark:text-white">
+                  <CardTitle className="text-base font-bold text-neutral-900 dark:text-white">
                     Consolidação por Disciplina
                   </CardTitle>
-                  <div className="flex flex-wrap items-center gap-3 mt-1 text-[10px] text-slate-500 dark:text-slate-400">
+                  <div className="flex flex-wrap items-center gap-3 mt-1 text-[10px] text-neutral-500 dark:text-neutral-400">
                     <span className="flex items-center gap-1">
                       <span className="w-2 h-2 rounded-full bg-brand-accent" /> Contratado
                     </span>
@@ -1168,7 +1168,7 @@ export function OrcamentoDashboard({
               </div>
 
               <div className="flex items-center gap-1.5">
-                <div className="flex items-center rounded-lg bg-slate-100 dark:bg-brand-surface p-0.5 border border-slate-200 dark:border-brand-surface">
+                <div className="flex items-center rounded-lg bg-neutral-100 dark:bg-brand-surface p-0.5 border border-neutral-200 dark:border-brand-surface">
                   {(
                     [
                       { id: 'valor', label: 'Maior Valor' },
@@ -1183,7 +1183,7 @@ export function OrcamentoDashboard({
                       className={`px-2 py-1 rounded-md text-[10px] font-bold transition-all ${
                         ordemDisciplinas === opt.id
                           ? 'bg-white dark:bg-brand text-brand-accent-hover dark:text-brand-accent-light shadow-2xs'
-                          : 'text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-white'
+                          : 'text-neutral-500 hover:text-neutral-800 dark:text-neutral-400 dark:hover:text-white'
                       }`}
                     >
                       {opt.label}
@@ -1203,7 +1203,7 @@ export function OrcamentoDashboard({
                   type="button"
                   onClick={() => toggleExpand('disciplinas')}
                   title={expandedCards.disciplinas ? 'Reduzir seção' : 'Expandir seção em largura total'}
-                  className="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-brand-surface transition-colors"
+                  className="p-1.5 rounded-lg text-neutral-400 hover:text-neutral-700 dark:hover:text-white hover:bg-neutral-100 dark:hover:bg-brand-surface transition-colors"
                 >
                   {expandedCards.disciplinas ? <Minimize2 className="h-4 w-4" /> : <Maximize2 className="h-4 w-4" />}
                 </button>
@@ -1251,10 +1251,10 @@ export function OrcamentoDashboard({
                 return (
                   <div
                     key={d.disciplina}
-                    className="p-3 rounded-xl border border-slate-100 dark:border-brand-surface bg-slate-50/60 dark:bg-brand-deep space-y-2"
+                    className="p-3 rounded-xl border border-neutral-100 dark:border-brand-surface bg-neutral-50/60 dark:bg-brand-deep space-y-2"
                   >
                     <div className="flex items-center justify-between gap-2">
-                      <span className="font-bold text-xs sm:text-sm text-slate-800 dark:text-white truncate">
+                      <span className="font-bold text-xs sm:text-sm text-neutral-800 dark:text-white truncate">
                         {d.disciplina}
                       </span>
                       <div className="flex items-center gap-2 shrink-0">
@@ -1271,14 +1271,14 @@ export function OrcamentoDashboard({
                             Suspenso ({formatCurrencyShort(faltaSuspenso)})
                           </span>
                         ) : null}
-                        <span className="text-xs sm:text-sm font-black text-slate-900 dark:text-white">
+                        <span className="text-xs sm:text-sm font-black text-neutral-900 dark:text-white">
                           {formatCurrency(d.totalPrevisto)}
                         </span>
                       </div>
                     </div>
 
                     {/* Barra de Progresso Visual da Disciplina (Azul Contratado + Verde Economia + Âmbar A Contratar + Slate Suspenso + Vermelho Desvio) */}
-                    <div className="w-full h-2.5 rounded-full bg-slate-200/80 dark:bg-brand-surface overflow-hidden flex">
+                    <div className="w-full h-2.5 rounded-full bg-neutral-200/80 dark:bg-brand-surface overflow-hidden flex">
                       {pctContratado > 0 && (
                         <div
                           className="h-full bg-brand-accent transition-all"
@@ -1302,7 +1302,7 @@ export function OrcamentoDashboard({
                       )}
                       {faltaSuspenso > 0 && pctSuspenso > 0 && (
                         <div
-                          className="h-full bg-slate-400/80 transition-all"
+                          className="h-full bg-neutral-400/80 transition-all"
                           style={{ width: `${pctSuspenso}%` }}
                           title={`Contratação Suspensa (Obra Paralisada): ${formatCurrency(faltaSuspenso)}`}
                         />
@@ -1316,7 +1316,7 @@ export function OrcamentoDashboard({
                       )}
                     </div>
 
-                    <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500 dark:text-slate-400">
+                    <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-neutral-500 dark:text-neutral-400">
                       <div className="flex flex-wrap items-center gap-3">
                         <span>
                           Contratado: <strong className="text-brand-accent-hover dark:text-brand-accent-light">{formatCurrency(d.valorContratado)}</strong>
@@ -1333,7 +1333,7 @@ export function OrcamentoDashboard({
                         )}
                         {faltaSuspenso > 0 && (
                           <span>
-                            Suspenso: <strong className="text-slate-600 dark:text-slate-300">{formatCurrency(faltaSuspenso)}</strong>
+                            Suspenso: <strong className="text-neutral-600 dark:text-neutral-300">{formatCurrency(faltaSuspenso)}</strong>
                           </span>
                         )}
                         {estourouProjecao && (
@@ -1343,7 +1343,7 @@ export function OrcamentoDashboard({
                         )}
                       </div>
                       <span>
-                        Orçado: <strong className="text-slate-700 dark:text-slate-300">{formatCurrency(d.orcamentoBase)}</strong>
+                        Orçado: <strong className="text-neutral-700 dark:text-neutral-300">{formatCurrency(d.orcamentoBase)}</strong>
                       </span>
                     </div>
                   </div>
@@ -1355,7 +1355,7 @@ export function OrcamentoDashboard({
 
         {/* Bloco Direito: Consolidação dos Contratos com Barra de Progresso */}
         <Card
-          className={`border-slate-200 dark:border-brand-surface bg-white dark:bg-brand shadow-sm transition-all ${
+          className={`border-neutral-200 dark:border-brand-surface bg-white dark:bg-brand shadow-sm transition-all ${
             expandedCards.contratosLista ? 'lg:col-span-2 ring-2 ring-brand-accent/30' : ''
           }`}
         >
@@ -1366,15 +1366,15 @@ export function OrcamentoDashboard({
                   <Briefcase className="h-4 w-4" />
                 </div>
                 <div>
-                  <CardTitle className="text-base font-bold text-slate-900 dark:text-white">
+                  <CardTitle className="text-base font-bold text-neutral-900 dark:text-white">
                     Consolidação dos Contratos ({consolidadoContratos.length})
                   </CardTitle>
-                  <div className="flex flex-wrap items-center gap-3 mt-1 text-[10px] text-slate-500 dark:text-slate-400">
+                  <div className="flex flex-wrap items-center gap-3 mt-1 text-[10px] text-neutral-500 dark:text-neutral-400">
                     <span className="flex items-center gap-1">
                       <span className="w-2 h-2 rounded-full bg-emerald-500" /> Pago
                     </span>
                     <span className="flex items-center gap-1">
-                      <span className="w-2 h-2 rounded-full bg-indigo-500" /> Medido a Pagar
+                      <span className="w-2 h-2 rounded-full bg-neutral-500" /> Medido a Pagar
                     </span>
                     <span className="flex items-center gap-1">
                       <span className="w-2 h-2 rounded-full bg-rose-500" /> Aditivos / Distratos
@@ -1384,7 +1384,7 @@ export function OrcamentoDashboard({
               </div>
 
               <div className="flex items-center gap-1.5">
-                <div className="flex items-center rounded-lg bg-slate-100 dark:bg-brand-surface p-0.5 border border-slate-200 dark:border-brand-surface">
+                <div className="flex items-center rounded-lg bg-neutral-100 dark:bg-brand-surface p-0.5 border border-neutral-200 dark:border-brand-surface">
                   {(
                     [
                       { id: 'valor', label: 'Maior Valor' },
@@ -1399,7 +1399,7 @@ export function OrcamentoDashboard({
                       className={`px-2 py-1 rounded-md text-[10px] font-bold transition-all ${
                         ordemContratos === opt.id
                           ? 'bg-white dark:bg-brand text-brand-accent-hover dark:text-brand-accent-light shadow-2xs'
-                          : 'text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-white'
+                          : 'text-neutral-500 hover:text-neutral-800 dark:text-neutral-400 dark:hover:text-white'
                       }`}
                     >
                       {opt.label}
@@ -1419,7 +1419,7 @@ export function OrcamentoDashboard({
                   type="button"
                   onClick={() => toggleExpand('contratosLista')}
                   title={expandedCards.contratosLista ? 'Reduzir seção' : 'Expandir seção em largura total'}
-                  className="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-brand-surface transition-colors"
+                  className="p-1.5 rounded-lg text-neutral-400 hover:text-neutral-700 dark:hover:text-white hover:bg-neutral-100 dark:hover:bg-brand-surface transition-colors"
                 >
                   {expandedCards.contratosLista ? <Minimize2 className="h-4 w-4" /> : <Maximize2 className="h-4 w-4" />}
                 </button>
@@ -1450,14 +1450,14 @@ export function OrcamentoDashboard({
                 return (
                   <div
                     key={c.id}
-                    className="p-3 rounded-xl border border-slate-100 dark:border-brand-surface bg-slate-50/60 dark:bg-brand-deep space-y-2"
+                    className="p-3 rounded-xl border border-neutral-100 dark:border-brand-surface bg-neutral-50/60 dark:bg-brand-deep space-y-2"
                   >
                     <div className="flex items-center justify-between gap-2">
                       <div className="flex items-center gap-2 min-w-0">
-                        <span className="font-bold text-xs sm:text-sm text-slate-800 dark:text-white truncate">
+                        <span className="font-bold text-xs sm:text-sm text-neutral-800 dark:text-white truncate">
                           {c.empresa}
                         </span>
-                        <span className="px-2 py-0.5 rounded-md text-[10px] font-bold bg-slate-200/70 dark:bg-brand-surface text-slate-600 dark:text-slate-300 shrink-0">
+                        <span className="px-2 py-0.5 rounded-md text-[10px] font-bold bg-neutral-200/70 dark:bg-brand-surface text-neutral-600 dark:text-neutral-300 shrink-0">
                           {c.disciplina}
                         </span>
                         {c.status === 'Distratado' && (
@@ -1492,21 +1492,21 @@ export function OrcamentoDashboard({
                             -{formatCurrencyShort(valorDesvioContrato)} distrato
                           </span>
                         )}
-                        <span className="text-xs sm:text-sm font-black text-slate-900 dark:text-white">
+                        <span className="text-xs sm:text-sm font-black text-neutral-900 dark:text-white">
                           {formatCurrency(c.valorContrato)}
                         </span>
                       </div>
                     </div>
 
                     {/* Barra de Progresso de Medição do Contrato + Fatia de Aditivo em Vermelho/Rose */}
-                    <div className="w-full h-2.5 rounded-full bg-slate-200/80 dark:bg-brand-surface overflow-hidden flex">
+                    <div className="w-full h-2.5 rounded-full bg-neutral-200/80 dark:bg-brand-surface overflow-hidden flex">
                       <div
                         className="h-full bg-emerald-500 transition-all"
                         style={{ width: `${pctPago}%` }}
                         title={`Pago: ${formatCurrency(c.valorPago)}`}
                       />
                       <div
-                        className="h-full bg-indigo-500 transition-all"
+                        className="h-full bg-neutral-500 transition-all"
                         style={{ width: `${pctAPagar}%` }}
                         title={`Medido a Pagar: ${formatCurrency(c.valorMedidoAPagar)}`}
                       />
@@ -1525,7 +1525,7 @@ export function OrcamentoDashboard({
                       )}
                     </div>
 
-                    <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500 dark:text-slate-400">
+                    <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-neutral-500 dark:text-neutral-400">
                       <div className="flex flex-wrap items-center gap-3">
                         <span>
                           Medido: <strong className="text-emerald-600 dark:text-emerald-400">{formatCurrency(c.valorMedidoTotal)}</strong> ({formatPercent(c.percentualMedidoTotal, 0)})
@@ -1556,7 +1556,7 @@ export function OrcamentoDashboard({
                         </span>
                       ) : (
                         <span>
-                          A Medir: <strong className="text-purple-600 dark:text-purple-400">{formatCurrency(c.valorAMedir)}</strong>
+                          A Medir: <strong className="text-neutral-600 dark:text-neutral-400">{formatCurrency(c.valorAMedir)}</strong>
                         </span>
                       )}
                     </div>
@@ -1569,7 +1569,7 @@ export function OrcamentoDashboard({
       </div>
 
       {/* 5. GRÁFICO PRINCIPAL: CURVA DE DESEMBOLSO / CURVA S */}
-      <Card className="border-slate-200 dark:border-brand-surface bg-white dark:bg-brand shadow-sm">
+      <Card className="border-neutral-200 dark:border-brand-surface bg-white dark:bg-brand shadow-sm">
         <CardHeader className="pb-3">
           <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-3">
             <div className="flex flex-wrap items-center gap-3">
@@ -1577,37 +1577,37 @@ export function OrcamentoDashboard({
                 <div className="p-1.5 rounded-lg bg-brand-accent/15 text-brand-accent dark:text-brand-accent-light">
                   <TrendingUp className="h-4 w-4" />
                 </div>
-                <CardTitle className="text-base sm:text-lg font-bold text-slate-900 dark:text-white">
+                <CardTitle className="text-base sm:text-lg font-bold text-neutral-900 dark:text-white">
                   Curva S de Desembolso
                 </CardTitle>
               </div>
 
-              <div className="hidden sm:inline-block h-4 w-px bg-slate-200 dark:bg-brand-surface" />
+              <div className="hidden sm:inline-block h-4 w-px bg-neutral-200 dark:bg-brand-surface" />
 
               <div className="flex flex-wrap items-center gap-2.5 text-xs">
-                <span className="text-slate-500 dark:text-slate-400">
+                <span className="text-neutral-500 dark:text-neutral-400">
                   Pago: <strong className="text-emerald-600 dark:text-emerald-400">{formatCurrency(totaisCurva.pago)}</strong>
                 </span>
-                <span className="text-slate-300 dark:text-slate-600">•</span>
-                <span className="text-slate-500 dark:text-slate-400">
-                  A Pagar: <strong className="text-indigo-600 dark:text-indigo-400">{formatCurrency(totaisCurva.aPagar)}</strong>
+                <span className="text-neutral-300 dark:text-neutral-600">•</span>
+                <span className="text-neutral-500 dark:text-neutral-400">
+                  A Pagar: <strong className="text-neutral-600 dark:text-neutral-400">{formatCurrency(totaisCurva.aPagar)}</strong>
                 </span>
-                <span className="text-slate-300 dark:text-slate-600">•</span>
-                <span className="text-slate-500 dark:text-slate-400">
+                <span className="text-neutral-300 dark:text-neutral-600">•</span>
+                <span className="text-neutral-500 dark:text-neutral-400">
                   A Medir: <strong className="text-amber-600 dark:text-amber-400">{formatCurrency(totaisCurva.aMedir)}</strong>
                 </span>
               </div>
             </div>
 
             <div className="flex flex-wrap items-center gap-2">
-              <div className="inline-flex rounded-lg p-0.5 bg-slate-100 dark:bg-brand-deep border border-slate-200 dark:border-brand-surface">
+              <div className="inline-flex rounded-lg p-0.5 bg-neutral-100 dark:bg-brand-deep border border-neutral-200 dark:border-brand-surface">
                 <button
                   type="button"
                   onClick={() => setCriterioCurva('desembolso')}
                   className={`px-2.5 py-1 text-[11px] rounded-md transition-all ${
                     criterioCurva === 'desembolso'
-                      ? 'bg-white dark:bg-brand-accent text-slate-900 dark:text-white shadow-sm font-bold'
-                      : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white font-medium'
+                      ? 'bg-white dark:bg-brand-accent text-neutral-900 dark:text-white shadow-sm font-bold'
+                      : 'text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white font-medium'
                   }`}
                 >
                   Pagamento (Caixa)
@@ -1617,8 +1617,8 @@ export function OrcamentoDashboard({
                   onClick={() => setCriterioCurva('competencia')}
                   className={`px-2.5 py-1 text-[11px] rounded-md transition-all ${
                     criterioCurva === 'competencia'
-                      ? 'bg-white dark:bg-brand-accent text-slate-900 dark:text-white shadow-sm font-bold'
-                      : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white font-medium'
+                      ? 'bg-white dark:bg-brand-accent text-neutral-900 dark:text-white shadow-sm font-bold'
+                      : 'text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white font-medium'
                   }`}
                 >
                   Competência
@@ -1628,8 +1628,8 @@ export function OrcamentoDashboard({
                   onClick={() => setCriterioCurva('medicao')}
                   className={`px-2.5 py-1 text-[11px] rounded-md transition-all ${
                     criterioCurva === 'medicao'
-                      ? 'bg-white dark:bg-brand-accent text-slate-900 dark:text-white shadow-sm font-bold'
-                      : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white font-medium'
+                      ? 'bg-white dark:bg-brand-accent text-neutral-900 dark:text-white shadow-sm font-bold'
+                      : 'text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white font-medium'
                   }`}
                 >
                   Medição (Físico)
@@ -1640,7 +1640,7 @@ export function OrcamentoDashboard({
                 variant="outline"
                 size="sm"
                 onClick={() => setShowTabelaCurva(!showTabelaCurva)}
-                className="text-xs gap-1.5 border-slate-200 dark:border-brand-surface hover:bg-slate-50 dark:hover:bg-brand-surface"
+                className="text-xs gap-1.5 border-neutral-200 dark:border-brand-surface hover:bg-neutral-50 dark:hover:bg-brand-surface"
               >
                 {showTabelaCurva ? <ChevronUp className="h-3.5 w-3.5" /> : <ChevronDown className="h-3.5 w-3.5" />}
                 {showTabelaCurva ? 'Ocultar Tabela' : 'Ver Tabela'}
@@ -1696,7 +1696,7 @@ export function OrcamentoDashboard({
                       yAxisId="left"
                       dataKey="pago"
                       name="Pago"
-                      fill="var(--color-brand-secondary)"
+                      fill="#10B981"
                       radius={[3, 3, 0, 0]}
                       barSize={16}
                     />
@@ -1704,7 +1704,7 @@ export function OrcamentoDashboard({
                       yAxisId="left"
                       dataKey="aPagar"
                       name="A Pagar (Com NF)"
-                      fill="#6366F1"
+                      fill="#4A4A4A"
                       radius={[3, 3, 0, 0]}
                       barSize={16}
                     />
@@ -1742,9 +1742,9 @@ export function OrcamentoDashboard({
                   type="monotone"
                   dataKey="acumuladoTotal"
                   name="Acumulado"
-                  stroke="#38BDF8"
+                  stroke="#A8A8A8"
                   strokeWidth={3}
-                  dot={{ r: 4, fill: '#38BDF8' }}
+                  dot={{ r: 4, fill: '#A8A8A8' }}
                   activeDot={{ r: 6 }}
                 />
               </ComposedChart>
@@ -1752,27 +1752,27 @@ export function OrcamentoDashboard({
           </div>
 
           {showTabelaCurva && (
-            <div className="mt-6 border-t border-slate-200 dark:border-brand-surface pt-4">
-              <div className="overflow-x-auto rounded-xl border border-slate-200 dark:border-brand-surface">
+            <div className="mt-6 border-t border-neutral-200 dark:border-brand-surface pt-4">
+              <div className="overflow-x-auto rounded-xl border border-neutral-200 dark:border-brand-surface">
                 <table className="w-full text-xs text-left">
-                  <thead className="bg-slate-50 dark:bg-brand-surface text-slate-600 dark:text-slate-300 font-bold border-b border-slate-200 dark:border-brand-surface">
+                  <thead className="bg-neutral-50 dark:bg-brand-surface text-neutral-600 dark:text-neutral-300 font-bold border-b border-neutral-200 dark:border-brand-surface">
                     <tr>
                       <th className="py-2.5 px-3">Mês</th>
                       <th className="py-2.5 px-3 text-right">Pago</th>
-                      <th className="py-2.5 px-3 text-right text-indigo-600 dark:text-indigo-400">A Pagar (NF)</th>
+                      <th className="py-2.5 px-3 text-right text-neutral-600 dark:text-neutral-400">A Pagar (NF)</th>
                       <th className="py-2.5 px-3 text-right text-amber-600 dark:text-amber-400">A Medir</th>
                       <th className="py-2.5 px-3 text-right">Total do Mês</th>
                       <th className="py-2.5 px-3 text-right">Acumulado</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-100 dark:divide-brand-surface/60 text-slate-700 dark:text-slate-200">
+                  <tbody className="divide-y divide-neutral-100 dark:divide-brand-surface/60 text-neutral-700 dark:text-neutral-200">
                     {curvaPontos.map((p) => (
-                      <tr key={p.mesSortKey} className="hover:bg-slate-50 dark:hover:bg-brand-surface/30">
+                      <tr key={p.mesSortKey} className="hover:bg-neutral-50 dark:hover:bg-brand-surface/30">
                         <td className="py-2 px-3 font-semibold">{p.mesFormatado}</td>
                         <td className="py-2 px-3 text-right text-emerald-600 dark:text-emerald-400">
                           {(p.pago || 0) > 0 ? formatCurrency(p.pago || 0) : '-'}
                         </td>
-                        <td className="py-2 px-3 text-right text-indigo-600 dark:text-indigo-400">
+                        <td className="py-2 px-3 text-right text-neutral-600 dark:text-neutral-400">
                           {(p.aPagar || 0) > 0 ? formatCurrency(p.aPagar || 0) : '-'}
                         </td>
                         <td className="py-2 px-3 text-right text-amber-600 dark:text-amber-400">

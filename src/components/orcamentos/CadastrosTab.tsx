@@ -310,13 +310,13 @@ export function CadastrosTab({
   return (
     <div className="space-y-6">
       {/* Sub-abas de navegação */}
-      <div className="flex items-center gap-2 border-b border-slate-200 dark:border-brand-surface pb-3 overflow-x-auto">
+      <div className="flex items-center gap-2 border-b border-neutral-200 dark:border-brand-surface pb-3 overflow-x-auto">
         <button
           onClick={() => setSubTab('fornecedores')}
           className={`flex items-center gap-2 px-3.5 sm:px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all ${
             subTab === 'fornecedores'
               ? 'bg-brand-accent text-white shadow-xs'
-              : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-brand-surface'
+              : 'text-neutral-600 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-brand-surface'
           }`}
         >
           <Users className="h-4 w-4" />
@@ -328,7 +328,7 @@ export function CadastrosTab({
           className={`flex items-center gap-2 px-3.5 sm:px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all ${
             subTab === 'obras'
               ? 'bg-brand-accent text-white shadow-xs'
-              : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-brand-surface'
+              : 'text-neutral-600 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-brand-surface'
           }`}
         >
           <Building className="h-4 w-4" />
@@ -340,7 +340,7 @@ export function CadastrosTab({
           className={`flex items-center gap-2 px-3.5 sm:px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all ${
             subTab === 'disciplinas'
               ? 'bg-brand-accent text-white shadow-xs'
-              : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-brand-surface'
+              : 'text-neutral-600 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-brand-surface'
           }`}
         >
           <Layers className="h-4 w-4" />
@@ -353,12 +353,12 @@ export function CadastrosTab({
         <div className="space-y-4">
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
             <div className="relative max-w-sm flex-1">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-neutral-400" />
               <Input
                 value={searchFornecedor}
                 onChange={(e) => setSearchFornecedor(e.target.value)}
                 placeholder="Buscar fornecedor, ID Sienge, tipo..."
-                className="pl-9 text-xs h-9 rounded-xl bg-slate-50 dark:bg-brand-surface"
+                className="pl-9 text-xs h-9 rounded-xl bg-neutral-50 dark:bg-brand-surface"
               />
             </div>
 
@@ -376,11 +376,11 @@ export function CadastrosTab({
             {fornecedoresFiltrados.map((f) => (
               <div
                 key={f.id}
-                className="p-3.5 sm:p-4 rounded-2xl border border-slate-200 dark:border-brand-surface bg-white dark:bg-brand hover:border-brand-accent/40 transition-colors shadow-xs flex flex-col justify-between"
+                className="p-3.5 sm:p-4 rounded-2xl border border-neutral-200 dark:border-brand-surface bg-white dark:bg-brand hover:border-brand-accent/40 transition-colors shadow-xs flex flex-col justify-between"
               >
                 <div>
                   <div className="flex items-center justify-between mb-2">
-                    <span className="font-mono text-[10px] px-1.5 py-0.5 rounded bg-slate-100 dark:bg-brand-surface font-bold text-slate-500 dark:text-slate-400">
+                    <span className="font-mono text-[10px] px-1.5 py-0.5 rounded bg-neutral-100 dark:bg-brand-surface font-bold text-neutral-500 dark:text-neutral-400">
                       {f.id}
                     </span>
                     {f.id_sienge && (
@@ -389,19 +389,19 @@ export function CadastrosTab({
                       </span>
                     )}
                   </div>
-                  <h4 className="font-extrabold text-slate-900 dark:text-white text-sm break-words leading-tight" title={f.fornecedor}>
+                  <h4 className="font-extrabold text-neutral-900 dark:text-white text-sm break-words leading-tight" title={f.fornecedor}>
                     {f.fornecedor}
                   </h4>
-                  <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-1 break-words">
+                  <p className="text-[11px] text-neutral-500 dark:text-neutral-400 mt-1 break-words">
                     {f.tipo}
                   </p>
                 </div>
 
-                <div className="pt-3 mt-3 border-t border-slate-100 dark:border-brand-surface flex items-center justify-end gap-1">
+                <div className="pt-3 mt-3 border-t border-neutral-100 dark:border-brand-surface flex items-center justify-end gap-1">
                   <button
                     onClick={() => handleAbrirEditarFornecedor(f)}
                     title="Editar Fornecedor"
-                    className="p-1.5 rounded-lg text-slate-400 hover:text-brand-accent hover:bg-slate-100 dark:hover:bg-brand-surface transition-colors"
+                    className="p-1.5 rounded-lg text-neutral-400 hover:text-brand-accent hover:bg-neutral-100 dark:hover:bg-brand-surface transition-colors"
                   >
                     <Edit2 className="h-3.5 w-3.5" />
                   </button>
@@ -412,7 +412,7 @@ export function CadastrosTab({
                       }
                     }}
                     title="Excluir Fornecedor"
-                    className="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/30 transition-colors"
+                    className="p-1.5 rounded-lg text-neutral-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/30 transition-colors"
                   >
                     <Trash2 className="h-3.5 w-3.5" />
                   </button>
@@ -428,12 +428,12 @@ export function CadastrosTab({
         <div className="space-y-4">
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
             <div className="relative max-w-sm flex-1">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-neutral-400" />
               <Input
                 value={searchObra}
                 onChange={(e) => setSearchObra(e.target.value)}
                 placeholder="Buscar obra, código ou centro de custo..."
-                className="pl-9 text-xs h-9 rounded-xl bg-slate-50 dark:bg-brand-surface"
+                className="pl-9 text-xs h-9 rounded-xl bg-neutral-50 dark:bg-brand-surface"
               />
             </div>
 
@@ -464,7 +464,7 @@ export function CadastrosTab({
               return (
                 <div
                   key={o.id}
-                  className="p-4 rounded-2xl border border-slate-200 dark:border-brand-surface bg-white dark:bg-brand hover:border-brand-accent/40 transition-colors shadow-xs flex flex-col justify-between space-y-3"
+                  className="p-4 rounded-2xl border border-neutral-200 dark:border-brand-surface bg-white dark:bg-brand hover:border-brand-accent/40 transition-colors shadow-xs flex flex-col justify-between space-y-3"
                 >
                   <div>
                     <div className="flex items-center justify-between mb-1.5">
@@ -479,39 +479,39 @@ export function CadastrosTab({
                         )}
                       </div>
                       {o.cc && (
-                        <span className="text-xs font-mono text-slate-500 dark:text-slate-400">
+                        <span className="text-xs font-mono text-neutral-500 dark:text-neutral-400">
                           CC: {o.cc}
                         </span>
                       )}
                     </div>
-                    <h4 className="font-extrabold text-slate-900 dark:text-white text-base break-words">
+                    <h4 className="font-extrabold text-neutral-900 dark:text-white text-base break-words">
                       {o.nome}
                     </h4>
                     {o.endereco && (
-                      <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 break-words">
+                      <p className="text-xs text-neutral-500 dark:text-neutral-400 mt-1 break-words">
                         {o.endereco}
                       </p>
                     )}
 
                     {/* Indicadores de registros vinculados no banco */}
                     <div className="flex flex-wrap items-center gap-1.5 mt-2.5">
-                      <span className="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-brand-surface text-[10px] font-bold text-slate-600 dark:text-slate-300">
+                      <span className="px-2 py-0.5 rounded-md bg-neutral-100 dark:bg-brand-surface text-[10px] font-bold text-neutral-600 dark:text-neutral-300">
                         {orcsVinculados.length} {orcsVinculados.length === 1 ? 'orçamento' : 'orçamentos'}
                       </span>
-                      <span className="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-brand-surface text-[10px] font-bold text-slate-600 dark:text-slate-300">
+                      <span className="px-2 py-0.5 rounded-md bg-neutral-100 dark:bg-brand-surface text-[10px] font-bold text-neutral-600 dark:text-neutral-300">
                         {ctsVinculados.length} {ctsVinculados.length === 1 ? 'contrato' : 'contratos'}
                       </span>
-                      <span className="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-brand-surface text-[10px] font-bold text-slate-600 dark:text-slate-300">
+                      <span className="px-2 py-0.5 rounded-md bg-neutral-100 dark:bg-brand-surface text-[10px] font-bold text-neutral-600 dark:text-neutral-300">
                         {medsVinculadas.length} {medsVinculadas.length === 1 ? 'medição' : 'medições'}
                       </span>
                     </div>
                   </div>
 
-                  <div className="pt-3 border-t border-slate-100 dark:border-brand-surface flex items-center justify-end gap-1">
+                  <div className="pt-3 border-t border-neutral-100 dark:border-brand-surface flex items-center justify-end gap-1">
                     <button
                       onClick={() => handleAbrirEditarObra(o)}
                       title="Editar Obra"
-                      className="p-1.5 rounded-lg text-slate-400 hover:text-brand-accent hover:bg-slate-100 dark:hover:bg-brand-surface transition-colors"
+                      className="p-1.5 rounded-lg text-neutral-400 hover:text-brand-accent hover:bg-neutral-100 dark:hover:bg-brand-surface transition-colors"
                     >
                       <Edit2 className="h-3.5 w-3.5" />
                     </button>
@@ -525,7 +525,7 @@ export function CadastrosTab({
                         }
                       }}
                       title="Excluir Obra e Vínculos"
-                      className="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/30 transition-colors"
+                      className="p-1.5 rounded-lg text-neutral-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/30 transition-colors"
                     >
                       <Trash2 className="h-3.5 w-3.5" />
                     </button>
@@ -542,12 +542,12 @@ export function CadastrosTab({
         <div className="space-y-4">
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
             <div className="relative max-w-sm flex-1">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-neutral-400" />
               <Input
                 value={searchSubdisciplina}
                 onChange={(e) => setSearchSubdisciplina(e.target.value)}
                 placeholder="Buscar por disciplina ou subdisciplina..."
-                className="pl-9 text-xs h-9 rounded-xl bg-slate-50 dark:bg-brand-surface"
+                className="pl-9 text-xs h-9 rounded-xl bg-neutral-50 dark:bg-brand-surface"
               />
             </div>
 
@@ -560,10 +560,10 @@ export function CadastrosTab({
             </Button>
           </div>
 
-          <div className="rounded-2xl border border-slate-200 dark:border-brand-surface bg-white dark:bg-brand overflow-hidden shadow-sm">
+          <div className="rounded-2xl border border-neutral-200 dark:border-brand-surface bg-white dark:bg-brand overflow-hidden shadow-sm">
             <div className="overflow-x-auto max-h-[550px]">
               <table className="w-full text-xs text-left">
-                <thead className="bg-slate-50 dark:bg-brand-surface text-slate-600 dark:text-slate-300 font-bold sticky top-0 border-b border-slate-200 dark:border-brand-surface">
+                <thead className="bg-neutral-50 dark:bg-brand-surface text-neutral-600 dark:text-neutral-300 font-bold sticky top-0 border-b border-neutral-200 dark:border-brand-surface">
                   <tr>
                     <th className="py-2.5 px-3">Código</th>
                     <th className="py-2.5 px-3">Disciplina Pai</th>
@@ -572,12 +572,12 @@ export function CadastrosTab({
                     <th className="py-2.5 px-3 text-center">Ações</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100 dark:divide-brand-surface/60 text-slate-700 dark:text-slate-200">
+                <tbody className="divide-y divide-neutral-100 dark:divide-brand-surface/60 text-neutral-700 dark:text-neutral-200">
                   {subdisciplinasFiltradas.map((s) => (
-                    <tr key={s.id} className="hover:bg-slate-50 dark:hover:bg-brand-surface/30 transition-colors">
-                      <td className="py-2 px-3 font-mono text-slate-500 whitespace-nowrap">{s.id}</td>
-                      <td className="py-2 px-3 font-semibold text-slate-900 dark:text-white whitespace-nowrap">
-                        {s.disciplina} <span className="text-slate-400 font-normal font-mono">({s.cod_disciplina})</span>
+                    <tr key={s.id} className="hover:bg-neutral-50 dark:hover:bg-brand-surface/30 transition-colors">
+                      <td className="py-2 px-3 font-mono text-neutral-500 whitespace-nowrap">{s.id}</td>
+                      <td className="py-2 px-3 font-semibold text-neutral-900 dark:text-white whitespace-nowrap">
+                        {s.disciplina} <span className="text-neutral-400 font-normal font-mono">({s.cod_disciplina})</span>
                       </td>
                       <td className="py-2 px-3 font-medium break-words max-w-[200px]">{s.subdisciplina}</td>
                       <td className="py-2 px-3 font-mono text-brand-accent font-bold whitespace-nowrap">{s.cod_subdisciplina}</td>
@@ -586,7 +586,7 @@ export function CadastrosTab({
                           <button
                             onClick={() => handleAbrirEditarSubdisciplina(s)}
                             title="Editar Subdisciplina"
-                            className="p-1 rounded-md text-slate-400 hover:text-brand-accent hover:bg-slate-100 dark:hover:bg-brand-surface transition-colors"
+                            className="p-1 rounded-md text-neutral-400 hover:text-brand-accent hover:bg-neutral-100 dark:hover:bg-brand-surface transition-colors"
                           >
                             <Edit2 className="h-3.5 w-3.5" />
                           </button>
@@ -597,7 +597,7 @@ export function CadastrosTab({
                               }
                             }}
                             title="Excluir Subdisciplina"
-                            className="p-1 rounded-md text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/30 transition-colors"
+                            className="p-1 rounded-md text-neutral-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/30 transition-colors"
                           >
                             <Trash2 className="h-3.5 w-3.5" />
                           </button>
@@ -616,20 +616,20 @@ export function CadastrosTab({
 
       {/* 1. Modal Fornecedor */}
       {fornModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs animate-in fade-in-0">
-          <div className="bg-white dark:bg-brand rounded-2xl border border-slate-200 dark:border-brand-surface p-5 sm:p-6 max-w-md w-full shadow-2xl space-y-4">
-            <div className="flex items-center justify-between border-b border-slate-100 dark:border-brand-surface pb-3">
-              <h3 className="font-bold text-slate-900 dark:text-white text-base">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-neutral-900/60 backdrop-blur-xs animate-in fade-in-0">
+          <div className="bg-white dark:bg-brand rounded-2xl border border-neutral-200 dark:border-brand-surface p-5 sm:p-6 max-w-md w-full shadow-2xl space-y-4">
+            <div className="flex items-center justify-between border-b border-neutral-100 dark:border-brand-surface pb-3">
+              <h3 className="font-bold text-neutral-900 dark:text-white text-base">
                 {fornecedorEditando ? 'Editar Fornecedor' : 'Novo Fornecedor'}
               </h3>
-              <button onClick={() => setFornModalOpen(false)} className="text-slate-400 hover:text-slate-600">
+              <button onClick={() => setFornModalOpen(false)} className="text-neutral-400 hover:text-neutral-600">
                 <X className="h-4 w-4" />
               </button>
             </div>
 
             <form onSubmit={handleSalvarFornecedor} className="space-y-3 text-xs">
               <div>
-                <label className="text-[11px] font-semibold text-slate-600 dark:text-slate-300 block mb-1">
+                <label className="text-[11px] font-semibold text-neutral-600 dark:text-neutral-300 block mb-1">
                   Nome da Empresa / Fornecedor *
                 </label>
                 <Input
@@ -642,7 +642,7 @@ export function CadastrosTab({
               </div>
 
               <div>
-                <label className="text-[11px] font-semibold text-slate-600 dark:text-slate-300 block mb-1">
+                <label className="text-[11px] font-semibold text-neutral-600 dark:text-neutral-300 block mb-1">
                   ID Sienge (Código no ERP)
                 </label>
                 <Input
@@ -654,7 +654,7 @@ export function CadastrosTab({
               </div>
 
               <div>
-                <label className="text-[11px] font-semibold text-slate-600 dark:text-slate-300 block mb-1">
+                <label className="text-[11px] font-semibold text-neutral-600 dark:text-neutral-300 block mb-1">
                   Tipo / Especialidade
                 </label>
                 <Input
@@ -665,7 +665,7 @@ export function CadastrosTab({
                 />
               </div>
 
-              <div className="pt-3 border-t border-slate-100 dark:border-brand-surface flex justify-end gap-2">
+              <div className="pt-3 border-t border-neutral-100 dark:border-brand-surface flex justify-end gap-2">
                 <Button type="button" variant="outline" size="sm" onClick={() => setFornModalOpen(false)} className="text-xs h-9 rounded-xl">
                   Cancelar
                 </Button>
@@ -680,20 +680,20 @@ export function CadastrosTab({
 
       {/* 2. Modal Obra */}
       {obraModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs animate-in fade-in-0">
-          <div className="bg-white dark:bg-brand rounded-2xl border border-slate-200 dark:border-brand-surface p-5 sm:p-6 max-w-md w-full shadow-2xl space-y-4">
-            <div className="flex items-center justify-between border-b border-slate-100 dark:border-brand-surface pb-3">
-              <h3 className="font-bold text-slate-900 dark:text-white text-base">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-neutral-900/60 backdrop-blur-xs animate-in fade-in-0">
+          <div className="bg-white dark:bg-brand rounded-2xl border border-neutral-200 dark:border-brand-surface p-5 sm:p-6 max-w-md w-full shadow-2xl space-y-4">
+            <div className="flex items-center justify-between border-b border-neutral-100 dark:border-brand-surface pb-3">
+              <h3 className="font-bold text-neutral-900 dark:text-white text-base">
                 {obraEditando ? 'Editar Obra' : 'Nova Obra'}
               </h3>
-              <button onClick={() => setObraModalOpen(false)} className="text-slate-400 hover:text-slate-600">
+              <button onClick={() => setObraModalOpen(false)} className="text-neutral-400 hover:text-neutral-600">
                 <X className="h-4 w-4" />
               </button>
             </div>
 
             <form onSubmit={handleSalvarObra} className="space-y-3 text-xs">
               <div>
-                <label className="text-[11px] font-semibold text-slate-600 dark:text-slate-300 block mb-1">
+                <label className="text-[11px] font-semibold text-neutral-600 dark:text-neutral-300 block mb-1">
                   Código da Obra *
                 </label>
                 <Input
@@ -706,7 +706,7 @@ export function CadastrosTab({
               </div>
 
               <div>
-                <label className="text-[11px] font-semibold text-slate-600 dark:text-slate-300 block mb-1">
+                <label className="text-[11px] font-semibold text-neutral-600 dark:text-neutral-300 block mb-1">
                   Nome do Empreendimento *
                 </label>
                 <Input
@@ -719,7 +719,7 @@ export function CadastrosTab({
               </div>
 
               <div>
-                <label className="text-[11px] font-semibold text-slate-600 dark:text-slate-300 block mb-1">
+                <label className="text-[11px] font-semibold text-neutral-600 dark:text-neutral-300 block mb-1">
                   Centro de Custo (CC Sienge)
                 </label>
                 <Input
@@ -731,7 +731,7 @@ export function CadastrosTab({
               </div>
 
               <div>
-                <label className="text-[11px] font-semibold text-slate-600 dark:text-slate-300 block mb-1">
+                <label className="text-[11px] font-semibold text-neutral-600 dark:text-neutral-300 block mb-1">
                   Endereço / Localização
                 </label>
                 <Input
@@ -743,13 +743,13 @@ export function CadastrosTab({
               </div>
 
               <div>
-                <label className="text-[11px] font-semibold text-slate-600 dark:text-slate-300 block mb-1">
+                <label className="text-[11px] font-semibold text-neutral-600 dark:text-neutral-300 block mb-1">
                   Status do Empreendimento *
                 </label>
                 <select
                   value={obraStatus}
                   onChange={(e) => setObraStatus(e.target.value as StatusObra)}
-                  className="w-full text-xs font-semibold px-3 py-2 rounded-xl bg-white dark:bg-brand border border-slate-200 dark:border-brand-surface text-slate-800 dark:text-slate-100 h-9 focus:outline-none focus:ring-2 focus:ring-brand-accent"
+                  className="w-full text-xs font-semibold px-3 py-2 rounded-xl bg-white dark:bg-brand border border-neutral-200 dark:border-brand-surface text-neutral-800 dark:text-neutral-100 h-9 focus:outline-none focus:ring-2 focus:ring-brand-accent"
                 >
                   {STATUS_OBRA_OPCOES.map((st) => (
                     <option key={st} value={st}>
@@ -880,7 +880,7 @@ export function CadastrosTab({
                 );
               })()}
 
-              <div className="pt-3 border-t border-slate-100 dark:border-brand-surface flex justify-end gap-2">
+              <div className="pt-3 border-t border-neutral-100 dark:border-brand-surface flex justify-end gap-2">
                 <Button type="button" variant="outline" size="sm" onClick={() => setObraModalOpen(false)} className="text-xs h-9 rounded-xl">
                   Cancelar
                 </Button>
@@ -895,13 +895,13 @@ export function CadastrosTab({
 
       {/* 3. Modal Subdisciplina */}
       {discModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs animate-in fade-in-0">
-          <div className="bg-white dark:bg-brand rounded-2xl border border-slate-200 dark:border-brand-surface p-5 sm:p-6 max-w-md w-full shadow-2xl space-y-4">
-            <div className="flex items-center justify-between border-b border-slate-100 dark:border-brand-surface pb-3">
-              <h3 className="font-bold text-slate-900 dark:text-white text-base">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-neutral-900/60 backdrop-blur-xs animate-in fade-in-0">
+          <div className="bg-white dark:bg-brand rounded-2xl border border-neutral-200 dark:border-brand-surface p-5 sm:p-6 max-w-md w-full shadow-2xl space-y-4">
+            <div className="flex items-center justify-between border-b border-neutral-100 dark:border-brand-surface pb-3">
+              <h3 className="font-bold text-neutral-900 dark:text-white text-base">
                 {subdisciplinaEditando ? 'Editar Subdisciplina' : 'Nova Subdisciplina'}
               </h3>
-              <button onClick={() => setDiscModalOpen(false)} className="text-slate-400 hover:text-slate-600">
+              <button onClick={() => setDiscModalOpen(false)} className="text-neutral-400 hover:text-neutral-600">
                 <X className="h-4 w-4" />
               </button>
             </div>
@@ -909,7 +909,7 @@ export function CadastrosTab({
             <form onSubmit={handleSalvarSubdisciplina} className="space-y-3 text-xs">
               <div className="grid grid-cols-2 gap-2">
                 <div>
-                  <label className="text-[11px] font-semibold text-slate-600 dark:text-slate-300 block mb-1">
+                  <label className="text-[11px] font-semibold text-neutral-600 dark:text-neutral-300 block mb-1">
                     Disciplina Pai *
                   </label>
                   <Input
@@ -921,7 +921,7 @@ export function CadastrosTab({
                   />
                 </div>
                 <div>
-                  <label className="text-[11px] font-semibold text-slate-600 dark:text-slate-300 block mb-1">
+                  <label className="text-[11px] font-semibold text-neutral-600 dark:text-neutral-300 block mb-1">
                     Sigla Disciplina
                   </label>
                   <Input
@@ -935,7 +935,7 @@ export function CadastrosTab({
 
               <div className="grid grid-cols-2 gap-2">
                 <div>
-                  <label className="text-[11px] font-semibold text-slate-600 dark:text-slate-300 block mb-1">
+                  <label className="text-[11px] font-semibold text-neutral-600 dark:text-neutral-300 block mb-1">
                     Nome da Subdisciplina *
                   </label>
                   <Input
@@ -947,7 +947,7 @@ export function CadastrosTab({
                   />
                 </div>
                 <div>
-                  <label className="text-[11px] font-semibold text-slate-600 dark:text-slate-300 block mb-1">
+                  <label className="text-[11px] font-semibold text-neutral-600 dark:text-neutral-300 block mb-1">
                     Sigla / Código
                   </label>
                   <Input
@@ -959,7 +959,7 @@ export function CadastrosTab({
                 </div>
               </div>
 
-              <div className="pt-3 border-t border-slate-100 dark:border-brand-surface flex justify-end gap-2">
+              <div className="pt-3 border-t border-neutral-100 dark:border-brand-surface flex justify-end gap-2">
                 <Button type="button" variant="outline" size="sm" onClick={() => setDiscModalOpen(false)} className="text-xs h-9 rounded-xl">
                   Cancelar
                 </Button>

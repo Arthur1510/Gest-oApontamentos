@@ -96,24 +96,24 @@ export function AditivoModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-900/60 backdrop-blur-xs animate-in fade-in-0">
-      <div className="bg-white dark:bg-brand rounded-2xl border border-slate-200 dark:border-brand-surface max-w-lg w-full shadow-2xl overflow-hidden flex flex-col max-h-[92vh]">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-neutral-900/60 backdrop-blur-xs animate-in fade-in-0">
+      <div className="bg-white dark:bg-brand rounded-2xl border border-neutral-200 dark:border-brand-surface max-w-lg w-full shadow-2xl overflow-hidden flex flex-col max-h-[92vh]">
         {/* Header */}
-        <div className="p-4 sm:p-5 border-b border-slate-100 dark:border-brand-surface flex items-center justify-between bg-slate-50/70 dark:bg-brand-deep">
+        <div className="p-4 sm:p-5 border-b border-neutral-100 dark:border-brand-surface flex items-center justify-between bg-neutral-50/70 dark:bg-brand-deep">
           <div className="flex items-center gap-3">
             <div className="p-2 sm:p-2.5 rounded-xl bg-brand-accent/15 text-brand-accent dark:text-brand-accent-light">
               <FilePlus2 className="h-5 w-5" />
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <span className="font-mono text-xs px-2 py-0.5 rounded bg-slate-200 dark:bg-brand-surface font-bold">
+                <span className="font-mono text-xs px-2 py-0.5 rounded bg-neutral-200 dark:bg-brand-surface font-bold">
                   {contrato.id}
                 </span>
                 <span className="text-xs font-bold text-brand-accent">
                   Termo Aditivo nº {proximoNumero}
                 </span>
               </div>
-              <h3 className="font-extrabold text-slate-900 dark:text-white text-sm sm:text-base leading-tight mt-0.5 break-words">
+              <h3 className="font-extrabold text-neutral-900 dark:text-white text-sm sm:text-base leading-tight mt-0.5 break-words">
                 {contrato.empresa}
               </h3>
             </div>
@@ -123,7 +123,7 @@ export function AditivoModal({
             variant="ghost"
             size="icon"
             onClick={onClose}
-            className="h-8 w-8 text-slate-400 hover:text-slate-900 dark:hover:text-white"
+            className="h-8 w-8 text-neutral-400 hover:text-neutral-900 dark:hover:text-white"
           >
             <X className="h-4 w-4" />
           </Button>
@@ -133,7 +133,7 @@ export function AditivoModal({
         <form onSubmit={handleSubmit} className="p-4 sm:p-5 overflow-y-auto space-y-4 text-xs">
           {/* Tipo de Aditivo */}
           <div>
-            <label className="text-[11px] font-bold text-slate-700 dark:text-slate-300 block mb-1.5 uppercase tracking-wider">
+            <label className="text-[11px] font-bold text-neutral-700 dark:text-neutral-300 block mb-1.5 uppercase tracking-wider">
               Tipo de Aditivo *
             </label>
             <div className="grid grid-cols-4 gap-2">
@@ -145,7 +145,7 @@ export function AditivoModal({
                   className={`py-2 px-2 rounded-xl font-bold text-center border transition-all ${
                     tipo === t
                       ? 'bg-brand-accent text-white border-brand-accent shadow-xs'
-                      : 'border-slate-200 dark:border-brand-surface text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-brand-surface'
+                      : 'border-neutral-200 dark:border-brand-surface text-neutral-600 dark:text-neutral-300 hover:bg-neutral-50 dark:hover:bg-brand-surface'
                   }`}
                 >
                   {t}
@@ -156,17 +156,17 @@ export function AditivoModal({
 
           {/* Se for Valor ou Misto */}
           {(tipo === 'Valor' || tipo === 'Misto') && (
-            <div className="p-3.5 rounded-xl border border-slate-200 dark:border-brand-surface bg-slate-50/60 dark:bg-brand-surface/40 space-y-3">
+            <div className="p-3.5 rounded-xl border border-neutral-200 dark:border-brand-surface bg-neutral-50/60 dark:bg-brand-surface/40 space-y-3">
               <div className="flex items-center justify-between">
-                <span className="font-bold text-slate-700 dark:text-slate-300">Natureza do Valor</span>
-                <div className="flex items-center gap-1.5 bg-slate-200 dark:bg-brand p-1 rounded-xl">
+                <span className="font-bold text-neutral-700 dark:text-neutral-300">Natureza do Valor</span>
+                <div className="flex items-center gap-1.5 bg-neutral-200 dark:bg-brand p-1 rounded-xl">
                   <button
                     type="button"
                     onClick={() => setIsAcrescimo(true)}
                     className={`flex items-center gap-1 px-2.5 py-1 rounded-lg font-bold text-[11px] transition-all ${
                       isAcrescimo
                         ? 'bg-emerald-600 text-white shadow-2xs'
-                        : 'text-slate-600 dark:text-slate-400'
+                        : 'text-neutral-600 dark:text-neutral-400'
                     }`}
                   >
                     <TrendingUp className="h-3 w-3" /> Acréscimo (+)
@@ -177,7 +177,7 @@ export function AditivoModal({
                     className={`flex items-center gap-1 px-2.5 py-1 rounded-lg font-bold text-[11px] transition-all ${
                       !isAcrescimo
                         ? 'bg-amber-600 text-white shadow-2xs'
-                        : 'text-slate-600 dark:text-slate-400'
+                        : 'text-neutral-600 dark:text-neutral-400'
                     }`}
                   >
                     <TrendingDown className="h-3 w-3" /> Supressão (-)
@@ -186,11 +186,11 @@ export function AditivoModal({
               </div>
 
               <div>
-                <label className="text-[11px] font-semibold text-slate-600 dark:text-slate-300 block mb-1">
+                <label className="text-[11px] font-semibold text-neutral-600 dark:text-neutral-300 block mb-1">
                   Valor do Aditivo (R$) *
                 </label>
                 <div className="relative">
-                  <span className="absolute left-3 top-1/2 -translate-y-1/2 font-bold text-slate-400">
+                  <span className="absolute left-3 top-1/2 -translate-y-1/2 font-bold text-neutral-400">
                     R$
                   </span>
                   <Input
@@ -211,7 +211,7 @@ export function AditivoModal({
           {/* Prazo e Data */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label className="text-[11px] font-semibold text-slate-600 dark:text-slate-300 block mb-1">
+              <label className="text-[11px] font-semibold text-neutral-600 dark:text-neutral-300 block mb-1">
                 Data do Aditivo *
               </label>
               <Input
@@ -225,7 +225,7 @@ export function AditivoModal({
 
             {(tipo === 'Prazo' || tipo === 'Misto') && (
               <div>
-                <label className="text-[11px] font-semibold text-slate-600 dark:text-slate-300 block mb-1">
+                <label className="text-[11px] font-semibold text-neutral-600 dark:text-neutral-300 block mb-1">
                   Novo Prazo / Conclusão
                 </label>
                 <Input
@@ -240,7 +240,7 @@ export function AditivoModal({
 
           {/* Descrição e Justificativa */}
           <div>
-            <label className="text-[11px] font-semibold text-slate-600 dark:text-slate-300 block mb-1">
+            <label className="text-[11px] font-semibold text-neutral-600 dark:text-neutral-300 block mb-1">
               Justificativa / Escopo do Aditivo *
             </label>
             <textarea
@@ -248,7 +248,7 @@ export function AditivoModal({
               onChange={(e) => setDescricaoInput(e.target.value)}
               placeholder="Ex: Acréscimo de escopo referente a novos projetos complementares do bloco B..."
               rows={3}
-              className="w-full text-xs p-2.5 rounded-xl border border-slate-200 dark:border-brand-surface bg-white dark:bg-brand text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-accent"
+              className="w-full text-xs p-2.5 rounded-xl border border-neutral-200 dark:border-brand-surface bg-white dark:bg-brand text-neutral-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-accent"
               required
             />
           </div>
@@ -260,26 +260,26 @@ export function AditivoModal({
             </span>
             <div className="grid grid-cols-2 gap-2 text-xs">
               <div>
-                <span className="text-slate-500 dark:text-slate-400 block text-[11px]">Valor Vigente Atual:</span>
-                <span className="font-bold text-slate-800 dark:text-slate-200 font-mono">
+                <span className="text-neutral-500 dark:text-neutral-400 block text-[11px]">Valor Vigente Atual:</span>
+                <span className="font-bold text-neutral-800 dark:text-neutral-200 font-mono">
                   {formatCurrency(contrato.valor_contrato)}
                 </span>
               </div>
               <div>
-                <span className="text-slate-500 dark:text-slate-400 block text-[11px]">Variação Aditivo:</span>
+                <span className="text-neutral-500 dark:text-neutral-400 block text-[11px]">Variação Aditivo:</span>
                 <span className={`font-bold font-mono ${valorFinalAditivo >= 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-amber-600 dark:text-amber-400'}`}>
                   {valorFinalAditivo >= 0 ? `+${formatCurrency(valorFinalAditivo)}` : formatCurrency(valorFinalAditivo)}
                 </span>
               </div>
               <div className="border-t border-brand-accent/20 pt-1.5">
-                <span className="text-slate-500 dark:text-slate-400 block text-[11px]">Novo Valor Contrato:</span>
+                <span className="text-neutral-500 dark:text-neutral-400 block text-[11px]">Novo Valor Contrato:</span>
                 <span className="font-extrabold text-brand-accent-hover dark:text-brand-accent-light font-mono text-sm">
                   {formatCurrency(novoValorContrato)}
                 </span>
               </div>
               <div className="border-t border-brand-accent/20 pt-1.5">
-                <span className="text-slate-500 dark:text-slate-400 block text-[11px]">Novo Saldo a Medir:</span>
-                <span className="font-bold text-purple-600 dark:text-purple-400 font-mono text-sm">
+                <span className="text-neutral-500 dark:text-neutral-400 block text-[11px]">Novo Saldo a Medir:</span>
+                <span className="font-bold text-neutral-600 dark:text-neutral-400 font-mono text-sm">
                   {formatCurrency(novoSaldoAMedir)}
                 </span>
               </div>
@@ -287,7 +287,7 @@ export function AditivoModal({
           </div>
 
           {/* Footer Actions */}
-          <div className="pt-2 flex items-center justify-end gap-2 border-t border-slate-100 dark:border-brand-surface">
+          <div className="pt-2 flex items-center justify-end gap-2 border-t border-neutral-100 dark:border-brand-surface">
             <Button
               type="button"
               variant="ghost"

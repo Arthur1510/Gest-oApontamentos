@@ -27,8 +27,9 @@ import {
   ShieldAlert,
 } from 'lucide-react';
 import { Apontamento, Projeto, TIPOS_CONFLITO_OPCOES } from '@/types/apontamento';
-import { supabase, isSupabaseConfigured, MOCK_APONTAMENTOS, MOCK_PROJETOS } from '@/lib/supabase/client';
-import { SupabaseStatusBanner } from '@/components/apontamentos/SupabaseStatusBanner';
+import { unwrap } from '@/lib/backend/action-result';
+import { loadApontamentosAction } from '@/lib/actions/apontamentos';
+import { BackendStatusBanner } from '@/components/apontamentos/BackendStatusBanner';
 import { MultiSelectFilter } from '@/components/ui/multi-select-filter';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -37,7 +38,7 @@ import { brand } from '@/config/brand';
 // Cores dos gráficos (derivadas da paleta em src/config/brand.ts)
 const STATUS_COLORS = {
   Aberto: '#f59e0b',    // Amber / Amarelo
-  Resolvido: 'var(--color-brand-secondary)',
+  Resolvido: '#10B981', // Emerald / Verde
 };
 
 const PRIORIDADE_COLORS = {
@@ -52,7 +53,7 @@ const TIPO_CONFLITO_COLORS = [
   'var(--color-brand)',
   '#f59e0b', // Amber
   '#f43f5e', // Rose
-  '#0284c7', // Sky Blue
+  '#A8A8A8', // Sky Blue
 ];
 
 export default function DashboardPage() {
@@ -63,42 +64,16 @@ export default function DashboardPage() {
 
   const fetchDashboardData = useCallback(async () => {
     setIsLoading(true);
-
-    if (isSupabaseConfigured() && supabase) {
-      try {
-        const { data: projData } = await supabase
-          .from('projetos')
-          .select('*')
-          .order('nome', { ascending: true });
-
-        if (projData) {
-          setProjetosList(projData as Projeto[]);
-        } else {
-          setProjetosList(MOCK_PROJETOS);
-        }
-
-        const { data, error } = await supabase
-          .from('apontamentos')
-          .select('*, projetos(nome)')
-          .order('created_at', { ascending: false });
-
-        if (error) {
-          console.error('Erro ao carregar dados do Supabase:', error);
-          setApontamentos(MOCK_APONTAMENTOS);
-        } else if (data) {
-          setApontamentos(data as Apontamento[]);
-        }
-      } catch (err) {
-        console.error('Erro na comunicação com Supabase:', err);
-        setApontamentos(MOCK_APONTAMENTOS);
-        setProjetosList(MOCK_PROJETOS);
-      }
-    } else {
-      setApontamentos(MOCK_APONTAMENTOS);
-      setProjetosList(MOCK_PROJETOS);
+    try {
+      const { projetos, apontamentos: lista } = unwrap(await loadApontamentosAction());
+      setProjetosList(projetos);
+      setApontamentos(lista);
+    } catch (err) {
+      console.error('Erro ao carregar apontamentos:', err);
+      setApontamentos([]);
+    } finally {
+      setIsLoading(false);
     }
-
-    setIsLoading(false);
   }, []);
 
   useEffect(() => {
@@ -188,13 +163,13 @@ export default function DashboardPage() {
   const disciplinaComMaisConflitos = dataPorDisciplinaOrigem[0]?.disciplina || 'Nenhum';
 
   return (
-    <main className="min-h-screen bg-slate-50 dark:bg-brand-bg text-brand dark:text-slate-100 py-8 px-4 sm:px-6 lg:px-8">
+    <main className="min-h-screen bg-neutral-50 dark:bg-brand-bg text-brand dark:text-neutral-100 py-8 px-4 sm:px-6 lg:px-8">
       <div className="max-w-7xl mx-auto space-y-8">
-        {/* Banner de status Supabase */}
-        <SupabaseStatusBanner />
+        {/* Banner de status do banco de dados */}
+        <BackendStatusBanner />
 
         {/* Cabeçalho do Dashboard */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-200/80 dark:border-brand-surface">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-neutral-200/80 dark:border-brand-surface">
           <div>
             <div className="flex items-center gap-2 text-brand-accent dark:text-brand-accent-light font-bold text-xs uppercase tracking-wider">
               <LayoutDashboard className="h-4 w-4" /> {brand.name} • Analytics & Indicadores
@@ -202,7 +177,7 @@ export default function DashboardPage() {
             <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-brand dark:text-white mt-1">
               Dashboard de Indicadores BIM
             </h1>
-            <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">
+            <p className="text-sm text-neutral-500 dark:text-neutral-400 mt-1">
               Análise gráfica de interferências técnicas por disciplina, tipo de conflito, resolução e prioridade.
             </p>
           </div>
@@ -235,16 +210,16 @@ export default function DashboardPage() {
         {/* Cards de KPIs em Destaque */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {/* Total */}
-          <div className="rounded-xl border border-slate-200/80 bg-white p-5 dark:border-brand-surface dark:bg-brand shadow-2xs">
+          <div className="rounded-xl border border-neutral-200/80 bg-white p-5 dark:border-brand-surface dark:bg-brand shadow-2xs">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Total Apontamentos</span>
-              <div className="p-2 rounded-lg bg-slate-100 dark:bg-brand-surface text-brand-accent">
+              <span className="text-xs font-bold text-neutral-500 dark:text-neutral-400 uppercase tracking-wider">Total Apontamentos</span>
+              <div className="p-2 rounded-lg bg-neutral-100 dark:bg-brand-surface text-brand-accent">
                 <BarChart3 className="h-4 w-4" />
               </div>
             </div>
             <div className="mt-3 flex items-baseline gap-2">
               <span className="text-3xl font-black text-brand dark:text-white">{totalApontamentos}</span>
-              <span className="text-xs text-slate-500 dark:text-slate-400">registrados</span>
+              <span className="text-xs text-neutral-500 dark:text-neutral-400">registrados</span>
             </div>
           </div>
 
@@ -299,7 +274,7 @@ export default function DashboardPage() {
         {isLoading ? (
           <div className="flex flex-col items-center justify-center py-20 gap-3">
             <Loader2 className="h-8 w-8 animate-spin text-brand-accent" />
-            <p className="text-xs text-slate-500 font-medium">Carregando relatórios visuais...</p>
+            <p className="text-xs text-neutral-500 font-medium">Carregando relatórios visuais...</p>
           </div>
         ) : (
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
@@ -324,12 +299,12 @@ export default function DashboardPage() {
                       <CartesianGrid strokeDasharray="3 3" opacity={0.15} />
                       <XAxis
                         dataKey="disciplina"
-                        tick={{ fontSize: 11, fill: '#64748b' }}
+                        tick={{ fontSize: 11, fill: '#8C8C8C' }}
                         interval={0}
                         angle={-20}
                         textAnchor="end"
                       />
-                      <YAxis allowDecimals={false} tick={{ fontSize: 11, fill: '#64748b' }} />
+                      <YAxis allowDecimals={false} tick={{ fontSize: 11, fill: '#8C8C8C' }} />
                       <Tooltip
                         contentStyle={{
                           backgroundColor: 'var(--color-brand)',
@@ -396,7 +371,7 @@ export default function DashboardPage() {
                     <span className="text-2xl font-black text-brand dark:text-white">
                       {totalApontamentos}
                     </span>
-                    <span className="text-[10px] text-slate-500 font-medium uppercase">Total</span>
+                    <span className="text-[10px] text-neutral-500 font-medium uppercase">Total</span>
                   </div>
                 </div>
               </CardContent>
@@ -423,18 +398,18 @@ export default function DashboardPage() {
                       <CartesianGrid strokeDasharray="3 3" opacity={0.15} />
                       <XAxis
                         dataKey="name"
-                        tick={{ fontSize: 10, fill: '#64748b' }}
+                        tick={{ fontSize: 10, fill: '#8C8C8C' }}
                         interval={0}
                         angle={-15}
                         textAnchor="end"
                       />
-                      <YAxis allowDecimals={false} tick={{ fontSize: 11, fill: '#64748b' }} />
+                      <YAxis allowDecimals={false} tick={{ fontSize: 11, fill: '#8C8C8C' }} />
                       <Tooltip
                         contentStyle={{
-                          backgroundColor: '#0f172a',
-                          borderColor: '#334155',
+                          backgroundColor: '#171717',
+                          borderColor: '#404040',
                           borderRadius: '8px',
-                          color: '#f8fafc',
+                          color: '#FAFAFA',
                           fontSize: '12px',
                         }}
                       />
@@ -469,14 +444,14 @@ export default function DashboardPage() {
                       margin={{ top: 10, right: 30, left: 20, bottom: 10 }}
                     >
                       <CartesianGrid strokeDasharray="3 3" opacity={0.15} />
-                      <XAxis type="number" allowDecimals={false} tick={{ fontSize: 11, fill: '#64748b' }} />
-                      <YAxis dataKey="prioridade" type="category" tick={{ fontSize: 12, fill: '#64748b' }} />
+                      <XAxis type="number" allowDecimals={false} tick={{ fontSize: 11, fill: '#8C8C8C' }} />
+                      <YAxis dataKey="prioridade" type="category" tick={{ fontSize: 12, fill: '#8C8C8C' }} />
                       <Tooltip
                         contentStyle={{
-                          backgroundColor: '#0f172a',
-                          borderColor: '#334155',
+                          backgroundColor: '#171717',
+                          borderColor: '#404040',
                           borderRadius: '8px',
-                          color: '#f8fafc',
+                          color: '#FAFAFA',
                           fontSize: '12px',
                         }}
                       />

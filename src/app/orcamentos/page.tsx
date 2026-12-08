@@ -56,20 +56,19 @@ import {
   RefreshCw,
 } from 'lucide-react';
 import {
-  isSupabaseReady,
-  fetchOrcamentoDataFromSupabase,
-  saveContratoSupabase,
-  deleteContratoSupabase,
-  saveMedicaoSupabase,
-  deleteMedicaoSupabase,
-  saveOrcamentoItemSupabase,
-  deleteOrcamentoItemSupabase,
-  saveObraSupabase,
-  deleteObraSupabase,
-  deleteObraCompletaSupabase,
-  saveFornecedorSupabase,
-  deleteFornecedorSupabase,
-} from '@/lib/supabase/orcamento-service';
+  fetchOrcamentoData,
+  saveContrato,
+  deleteContrato,
+  saveMedicao,
+  deleteMedicao,
+  saveOrcamentoItem,
+  deleteOrcamentoItem,
+  saveObra,
+  deleteObra,
+  deleteObraCompleta,
+  saveFornecedor,
+  deleteFornecedor,
+} from '@/lib/api/orcamentos';
 
 const STORAGE_KEY_ORCAMENTOS = 'app_orcamentos_data_v2';
 const STORAGE_KEY_CONTRATOS = 'app_contratos_data_v2';
@@ -83,7 +82,7 @@ const STORAGE_KEY_CLEAN_INIT = 'app_platform_clean_init_v2';
 export default function OrcamentosPage() {
   const [activeTab, setActiveTab] = useState<'dashboard' | 'orcamentos' | 'contratos' | 'medicoes' | 'cadastros'>('dashboard');
 
-  // Cadastros base (carregados do Supabase ou cache local)
+  // Cadastros base (carregados do banco de dados ou cache local)
   const [obras, setObras] = useState<Obra[]>([]);
   const [disciplinas, setDisciplinas] = useState<Disciplina[]>([]);
   const [subdisciplinas, setSubdisciplinas] = useState<Subdisciplina[]>([]);
@@ -123,8 +122,8 @@ export default function OrcamentosPage() {
   const [isExportModalOpen, setIsExportModalOpen] = useState(false);
   const [isRelatorioPdfOpen, setIsRelatorioPdfOpen] = useState(false);
 
-  // Estados de Sincronização Supabase & Carregamento
-  const [isSupabaseOnline, setIsSupabaseOnline] = useState<boolean>(false);
+  // Estados de Sincronização com o banco & Carregamento
+  const [isBackendOnline, setIsBackendOnline] = useState<boolean>(false);
   const [isSyncing, setIsSyncing] = useState<boolean>(false);
   const [isLoading, setIsLoading] = useState<boolean>(true);
   const [lastSyncStatus, setLastSyncStatus] = useState<string | null>(null);
@@ -138,7 +137,7 @@ export default function OrcamentosPage() {
     return recalculateOrcamentos(orcamentos, contratosRecalculados, obras);
   }, [orcamentos, contratosRecalculados, obras]);
 
-  // Carregar dados salvos no localStorage ou Supabase
+  // Carregar dados salvos no localStorage ou no banco de dados
   useEffect(() => {
     const carregarDados = async () => {
       let localContratosSalvos: Contrato[] = [];
@@ -204,80 +203,76 @@ export default function OrcamentosPage() {
         console.warn('Erro ao carregar dados locais:', err);
       }
 
-      // Supabase: carregar dados atualizados da nuvem
-      if (isSupabaseReady()) {
-        setIsSupabaseOnline(true);
-        try {
-          setIsSyncing(true);
-          const cloud = await fetchOrcamentoDataFromSupabase();
-          if (cloud) {
-            setObras(cloud.obras || []);
-            localStorage.setItem(STORAGE_KEY_OBRAS, JSON.stringify(cloud.obras || []));
+      // Banco de dados: carregar dados atualizados do servidor
+      try {
+        setIsSyncing(true);
+        const cloud = await fetchOrcamentoData();
+        setIsBackendOnline(Boolean(cloud));
+        if (cloud) {
+          setObras(cloud.obras || []);
+          localStorage.setItem(STORAGE_KEY_OBRAS, JSON.stringify(cloud.obras || []));
 
-            setFornecedores(cloud.fornecedores || []);
-            localStorage.setItem(STORAGE_KEY_FORNECEDORES, JSON.stringify(cloud.fornecedores || []));
+          setFornecedores(cloud.fornecedores || []);
+          localStorage.setItem(STORAGE_KEY_FORNECEDORES, JSON.stringify(cloud.fornecedores || []));
 
-            if (cloud.disciplinas && cloud.disciplinas.length > 0) {
-              setDisciplinas(cloud.disciplinas);
-              localStorage.setItem(STORAGE_KEY_DISCIPLINAS, JSON.stringify(cloud.disciplinas));
-            }
-
-            if (cloud.subdisciplinas && cloud.subdisciplinas.length > 0) {
-              setSubdisciplinas(cloud.subdisciplinas);
-              localStorage.setItem(STORAGE_KEY_SUBDISCIPLINAS, JSON.stringify(cloud.subdisciplinas));
-            }
-
-            // Mescla aditivos/distrato locais apenas para contratos que existem no banco
-            const localCtMap = new Map<string, Contrato>();
-            (localContratosSalvos || []).forEach((lc: Contrato) => {
-              if (lc && lc.id) localCtMap.set(String(lc.id).trim().toUpperCase(), lc);
-            });
-
-            const mergedContratos = (cloud.contratos || []).map((cc) => {
-              const local = localCtMap.get(String(cc.id).trim().toUpperCase());
-              if (!local) return cc;
-              const hasCloudAditivos = Array.isArray(cc.aditivos) && cc.aditivos.length > 0;
-              const hasLocalAditivos = Array.isArray(local.aditivos) && local.aditivos.length > 0;
-              return {
-                ...cc,
-                valor_original: cc.valor_original ?? local.valor_original ?? cc.valor_contrato,
-                aditivos: hasCloudAditivos ? cc.aditivos : (hasLocalAditivos ? local.aditivos : []),
-                distrato: cc.distrato || local.distrato || null,
-                status: (cc.status && cc.status !== 'Ativo') ? cc.status : (local.status || cc.status || 'Ativo'),
-              };
-            });
-
-            const mergedOrcamentos = [...(cloud.orcamentos || [])];
-            const obrasVigentes = cloud.obras || [];
-
-            // Normaliza medições: se tiver data_pagamento e não for 'Pago' nem 'Cancelado', define como 'A Pagar'
-            const cloudMedicoes = (cloud.medicoes || []).map((m: Medicao) => {
-              if (m.data_pagamento && m.status !== 'Pago' && m.status !== 'Cancelado' && (m.status as any) !== 'Cancelada') {
-                return { ...m, status: 'A Pagar' as StatusMedicao };
-              }
-              return m;
-            });
-
-            const recalcCt = recalculateContratos(mergedContratos, cloudMedicoes, mergedOrcamentos, obrasVigentes);
-            const recalcOrc = recalculateOrcamentos(mergedOrcamentos, recalcCt, obrasVigentes);
-
-            setContratos(recalcCt);
-            setMedicoes(cloudMedicoes);
-            setOrcamentos(recalcOrc);
-
-            localStorage.setItem(STORAGE_KEY_CONTRATOS, JSON.stringify(recalcCt));
-            localStorage.setItem(STORAGE_KEY_MEDICOES, JSON.stringify(cloudMedicoes));
-            localStorage.setItem(STORAGE_KEY_ORCAMENTOS, JSON.stringify(recalcOrc));
-
-            setLastSyncStatus(`Banco de dados conectado às ${new Date().toLocaleTimeString('pt-BR')}`);
+          if (cloud.disciplinas && cloud.disciplinas.length > 0) {
+            setDisciplinas(cloud.disciplinas);
+            localStorage.setItem(STORAGE_KEY_DISCIPLINAS, JSON.stringify(cloud.disciplinas));
           }
-        } catch (cloudErr) {
-          console.warn('Erro ao carregar dados do Supabase:', cloudErr);
-        } finally {
-          setIsSyncing(false);
-          setIsLoading(false);
+
+          if (cloud.subdisciplinas && cloud.subdisciplinas.length > 0) {
+            setSubdisciplinas(cloud.subdisciplinas);
+            localStorage.setItem(STORAGE_KEY_SUBDISCIPLINAS, JSON.stringify(cloud.subdisciplinas));
+          }
+
+          // Mescla aditivos/distrato locais apenas para contratos que existem no banco
+          const localCtMap = new Map<string, Contrato>();
+          (localContratosSalvos || []).forEach((lc: Contrato) => {
+            if (lc && lc.id) localCtMap.set(String(lc.id).trim().toUpperCase(), lc);
+          });
+
+          const mergedContratos = (cloud.contratos || []).map((cc) => {
+            const local = localCtMap.get(String(cc.id).trim().toUpperCase());
+            if (!local) return cc;
+            const hasCloudAditivos = Array.isArray(cc.aditivos) && cc.aditivos.length > 0;
+            const hasLocalAditivos = Array.isArray(local.aditivos) && local.aditivos.length > 0;
+            return {
+              ...cc,
+              valor_original: cc.valor_original ?? local.valor_original ?? cc.valor_contrato,
+              aditivos: hasCloudAditivos ? cc.aditivos : (hasLocalAditivos ? local.aditivos : []),
+              distrato: cc.distrato || local.distrato || null,
+              status: (cc.status && cc.status !== 'Ativo') ? cc.status : (local.status || cc.status || 'Ativo'),
+            };
+          });
+
+          const mergedOrcamentos = [...(cloud.orcamentos || [])];
+          const obrasVigentes = cloud.obras || [];
+
+          // Normaliza medições: se tiver data_pagamento e não for 'Pago' nem 'Cancelado', define como 'A Pagar'
+          const cloudMedicoes = (cloud.medicoes || []).map((m: Medicao) => {
+            if (m.data_pagamento && m.status !== 'Pago' && m.status !== 'Cancelado' && (m.status as any) !== 'Cancelada') {
+              return { ...m, status: 'A Pagar' as StatusMedicao };
+            }
+            return m;
+          });
+
+          const recalcCt = recalculateContratos(mergedContratos, cloudMedicoes, mergedOrcamentos, obrasVigentes);
+          const recalcOrc = recalculateOrcamentos(mergedOrcamentos, recalcCt, obrasVigentes);
+
+          setContratos(recalcCt);
+          setMedicoes(cloudMedicoes);
+          setOrcamentos(recalcOrc);
+
+          localStorage.setItem(STORAGE_KEY_CONTRATOS, JSON.stringify(recalcCt));
+          localStorage.setItem(STORAGE_KEY_MEDICOES, JSON.stringify(cloudMedicoes));
+          localStorage.setItem(STORAGE_KEY_ORCAMENTOS, JSON.stringify(recalcOrc));
+
+          setLastSyncStatus(`Banco de dados conectado às ${new Date().toLocaleTimeString('pt-BR')}`);
         }
-      } else {
+      } catch (cloudErr) {
+        console.warn('Erro ao carregar dados do banco de dados:', cloudErr);
+      } finally {
+        setIsSyncing(false);
         setIsLoading(false);
       }
     };
@@ -381,8 +376,8 @@ export default function OrcamentosPage() {
     const idParaSalvar = contratoSalvo?.id;
     const contratoFinal = idParaSalvar ? recalcCt.find((c) => c.id === idParaSalvar) : contratoSalvo;
     if (contratoFinal) {
-      saveContratoSupabase(contratoFinal).catch((err) =>
-        console.warn('Erro ao persistir contrato no Supabase:', err)
+      saveContrato(contratoFinal).catch((err) =>
+        console.warn('Erro ao persistir contrato no banco de dados:', err)
       );
       let orcsModified = false;
       const updatedOrcs = recalcOrc.map((item) => {
@@ -395,8 +390,8 @@ export default function OrcamentosPage() {
           const targetItem = newStatus !== item.status ? { ...item, status: newStatus } : item;
           if (newStatus !== item.status) orcsModified = true;
 
-          saveOrcamentoItemSupabase(targetItem).catch((err) =>
-            console.warn('Erro ao propagar status ajustado do orçamento no Supabase:', err)
+          saveOrcamentoItem(targetItem).catch((err) =>
+            console.warn('Erro ao propagar status ajustado do orçamento no banco de dados:', err)
           );
           return targetItem;
         }
@@ -432,15 +427,13 @@ export default function OrcamentosPage() {
       );
       const { recalcOrc } = salvarDados(updatedMedicoes, updatedContratos, orcamentos);
 
-      if (isSupabaseReady()) {
-        const ok = await deleteContratoSupabase(cleanId);
-        if (!ok) {
-          alert(`Erro ao excluir contrato ${cleanId} no banco de dados.`);
-          salvarDados(medicoes, contratos, orcamentos);
-          return;
-        }
-        setLastSyncStatus(`Contrato ${cleanId} excluído do banco às ${new Date().toLocaleTimeString('pt-BR')}`);
+      const ok = await deleteContrato(cleanId);
+      if (!ok) {
+        alert(`Erro ao excluir contrato ${cleanId} no banco de dados.`);
+        salvarDados(medicoes, contratos, orcamentos);
+        return;
       }
+      setLastSyncStatus(`Contrato ${cleanId} excluído do banco às ${new Date().toLocaleTimeString('pt-BR')}`);
 
       if (contratoExcluido) {
         let orcsModified = false;
@@ -454,8 +447,8 @@ export default function OrcamentosPage() {
             const targetItem = newStatus !== item.status ? { ...item, status: newStatus } : item;
             if (newStatus !== item.status) orcsModified = true;
 
-            saveOrcamentoItemSupabase(targetItem).catch((err) =>
-              console.warn('Erro ao propagar status ajustado após exclusão no Supabase:', err)
+            saveOrcamentoItem(targetItem).catch((err) =>
+              console.warn('Erro ao propagar status ajustado após exclusão no banco de dados:', err)
             );
             return targetItem;
           }
@@ -497,15 +490,15 @@ export default function OrcamentosPage() {
     const { recalcCt, recalcOrc } = salvarDados(medicoes, updated, orcamentos);
     const contratoFinal = recalcCt.find((c) => c.id === contratoId);
     if (contratoFinal) {
-      saveContratoSupabase(contratoFinal).catch((err) =>
-        console.warn('Erro ao salvar aditivo no Supabase:', err)
+      saveContrato(contratoFinal).catch((err) =>
+        console.warn('Erro ao salvar aditivo no banco de dados:', err)
       );
       const orcsAfetados = recalcOrc.filter((o) =>
         isContratoMatchOrcamento(contratoFinal, o, obras, recalcOrc)
       );
       orcsAfetados.forEach((item) => {
-        saveOrcamentoItemSupabase(item).catch((err) =>
-          console.warn('Erro ao atualizar orçamento no Supabase:', err)
+        saveOrcamentoItem(item).catch((err) =>
+          console.warn('Erro ao atualizar orçamento no banco de dados:', err)
         );
       });
     }
@@ -526,15 +519,15 @@ export default function OrcamentosPage() {
     const { recalcCt, recalcOrc } = salvarDados(medicoes, updated, orcamentos);
     const contratoFinal = recalcCt.find((c) => c.id === contratoId);
     if (contratoFinal) {
-      saveContratoSupabase(contratoFinal).catch((err) =>
-        console.warn('Erro ao atualizar contrato após exclusão de aditivo no Supabase:', err)
+      saveContrato(contratoFinal).catch((err) =>
+        console.warn('Erro ao atualizar contrato após exclusão de aditivo no banco de dados:', err)
       );
       const orcsAfetados = recalcOrc.filter((o) =>
         isContratoMatchOrcamento(contratoFinal, o, obras, recalcOrc)
       );
       orcsAfetados.forEach((item) => {
-        saveOrcamentoItemSupabase(item).catch((err) =>
-          console.warn('Erro ao atualizar orçamento no Supabase:', err)
+        saveOrcamentoItem(item).catch((err) =>
+          console.warn('Erro ao atualizar orçamento no banco de dados:', err)
         );
       });
     }
@@ -561,15 +554,15 @@ export default function OrcamentosPage() {
     const { recalcCt, recalcOrc } = salvarDados(medicoes, updated, orcamentos);
     const contratoFinal = recalcCt.find((c) => c.id === contratoId);
     if (contratoFinal) {
-      saveContratoSupabase(contratoFinal).catch((err) =>
-        console.warn('Erro ao registrar distrato no Supabase:', err)
+      saveContrato(contratoFinal).catch((err) =>
+        console.warn('Erro ao registrar distrato no banco de dados:', err)
       );
       const orcsAfetados = recalcOrc.filter((o) =>
         isContratoMatchOrcamento(contratoFinal, o, obras, recalcOrc)
       );
       orcsAfetados.forEach((item) => {
-        saveOrcamentoItemSupabase(item).catch((err) =>
-          console.warn('Erro ao atualizar orçamento no Supabase:', err)
+        saveOrcamentoItem(item).catch((err) =>
+          console.warn('Erro ao atualizar orçamento no banco de dados:', err)
         );
       });
     }
@@ -590,15 +583,15 @@ export default function OrcamentosPage() {
     const { recalcCt, recalcOrc } = salvarDados(medicoes, updated, orcamentos);
     const contratoFinal = recalcCt.find((c) => c.id === contratoId);
     if (contratoFinal) {
-      saveContratoSupabase(contratoFinal).catch((err) =>
-        console.warn('Erro ao reverter distrato no Supabase:', err)
+      saveContrato(contratoFinal).catch((err) =>
+        console.warn('Erro ao reverter distrato no banco de dados:', err)
       );
       const orcsAfetados = recalcOrc.filter((o) =>
         isContratoMatchOrcamento(contratoFinal, o, obras, recalcOrc)
       );
       orcsAfetados.forEach((item) => {
-        saveOrcamentoItemSupabase(item).catch((err) =>
-          console.warn('Erro ao atualizar orçamento no Supabase:', err)
+        saveOrcamentoItem(item).catch((err) =>
+          console.warn('Erro ao atualizar orçamento no banco de dados:', err)
         );
       });
     }
@@ -680,19 +673,19 @@ export default function OrcamentosPage() {
     }
     const { recalcCt, recalcOrc } = salvarDados(updated, contratos, orcamentos);
     if (medicaoSalva) {
-      saveMedicaoSupabase(medicaoSalva).catch((err) =>
-        console.warn('Erro ao salvar medição no Supabase:', err)
+      saveMedicao(medicaoSalva).catch((err) =>
+        console.warn('Erro ao salvar medição no banco de dados:', err)
       );
       const ctAfetado = recalcCt.find((c) => String(c.id).trim().toUpperCase() === String(medicaoSalva?.contrato_id).trim().toUpperCase());
       if (ctAfetado) {
-        saveContratoSupabase(ctAfetado).catch((err) =>
+        saveContrato(ctAfetado).catch((err) =>
           console.warn('Erro ao atualizar contrato após medição:', err)
         );
         const orcsAfetados = recalcOrc.filter((o) =>
           isContratoMatchOrcamento(ctAfetado, o, obras, recalcOrc)
         );
         orcsAfetados.forEach((item) => {
-          saveOrcamentoItemSupabase(item).catch((err) =>
+          saveOrcamentoItem(item).catch((err) =>
             console.warn('Erro ao atualizar orçamento após medição:', err)
           );
         });
@@ -705,20 +698,20 @@ export default function OrcamentosPage() {
       const medicaoExcluida = medicoes.find((m) => m.id === id);
       const updated = medicoes.filter((m) => m.id !== id);
       const { recalcCt, recalcOrc } = salvarDados(updated, contratos, orcamentos);
-      deleteMedicaoSupabase(id).catch((err) =>
-        console.warn('Erro ao excluir medição no Supabase:', err)
+      deleteMedicao(id).catch((err) =>
+        console.warn('Erro ao excluir medição no banco de dados:', err)
       );
       if (medicaoExcluida) {
         const ctAfetado = recalcCt.find((c) => String(c.id).trim().toUpperCase() === String(medicaoExcluida.contrato_id).trim().toUpperCase());
         if (ctAfetado) {
-          saveContratoSupabase(ctAfetado).catch((err) =>
+          saveContrato(ctAfetado).catch((err) =>
             console.warn('Erro ao atualizar contrato após exclusão de medição:', err)
           );
           const orcsAfetados = recalcOrc.filter((o) =>
             isContratoMatchOrcamento(ctAfetado, o, obras, recalcOrc)
           );
           orcsAfetados.forEach((item) => {
-            saveOrcamentoItemSupabase(item).catch((err) =>
+            saveOrcamentoItem(item).catch((err) =>
               console.warn('Erro ao atualizar orçamento após exclusão de medição:', err)
             );
           });
@@ -749,19 +742,19 @@ export default function OrcamentosPage() {
     });
     const { recalcCt, recalcOrc } = salvarDados(updated, contratos, orcamentos);
     if (medicaoSalva) {
-      saveMedicaoSupabase(medicaoSalva).catch((err) =>
-        console.warn('Erro ao atualizar status da medição no Supabase:', err)
+      saveMedicao(medicaoSalva).catch((err) =>
+        console.warn('Erro ao atualizar status da medição no banco de dados:', err)
       );
       const ctAfetado = recalcCt.find((c) => String(c.id).trim().toUpperCase() === String(medicaoSalva?.contrato_id).trim().toUpperCase());
       if (ctAfetado) {
-        saveContratoSupabase(ctAfetado).catch((err) =>
+        saveContrato(ctAfetado).catch((err) =>
           console.warn('Erro ao atualizar contrato após mudança de status de medição:', err)
         );
         const orcsAfetados = recalcOrc.filter((o) =>
           isContratoMatchOrcamento(ctAfetado, o, obras, recalcOrc)
         );
         orcsAfetados.forEach((item) => {
-          saveOrcamentoItemSupabase(item).catch((err) =>
+          saveOrcamentoItem(item).catch((err) =>
             console.warn('Erro ao atualizar orçamento após mudança de status de medição:', err)
           );
         });
@@ -847,8 +840,8 @@ export default function OrcamentosPage() {
       }
     }
 
-    if (orcFinal && isSupabaseReady()) {
-      const res = await saveOrcamentoItemSupabase(orcFinal);
+    if (orcFinal) {
+      const res = await saveOrcamentoItem(orcFinal);
       if (!res.success) {
         alert(`Erro ao salvar orçamento no banco de dados: ${res.error || 'Falha de comunicação'}`);
         return false;
@@ -867,7 +860,7 @@ export default function OrcamentosPage() {
         );
       });
       for (const outro of outrosAfetados) {
-        saveOrcamentoItemSupabase(outro).catch((err) =>
+        saveOrcamentoItem(outro).catch((err) =>
           console.warn('Erro ao atualizar orçamento relacionado na nuvem:', err)
         );
       }
@@ -890,16 +883,14 @@ export default function OrcamentosPage() {
       const updated = orcamentos.filter((o) => String(o.id).trim().toUpperCase() !== cleanId.toUpperCase());
       salvarDados(medicoes, contratos, updated);
 
-      if (isSupabaseReady()) {
-        const res = await deleteOrcamentoItemSupabase(cleanId);
-        if (!res.success) {
-          alert(`Erro ao excluir orçamento no banco de dados: ${res.error || 'Falha de comunicação'}`);
-          // Reverte exclusão local para manter integridade
-          salvarDados(medicoes, contratos, orcamentos);
-          return;
-        }
-        setLastSyncStatus(`Orçamento ${cleanId} excluído do banco às ${new Date().toLocaleTimeString('pt-BR')}`);
+      const res = await deleteOrcamentoItem(cleanId);
+      if (!res.success) {
+        alert(`Erro ao excluir orçamento no banco de dados: ${res.error || 'Falha de comunicação'}`);
+        // Reverte exclusão local para manter integridade
+        salvarDados(medicoes, contratos, orcamentos);
+        return;
       }
+      setLastSyncStatus(`Orçamento ${cleanId} excluído do banco às ${new Date().toLocaleTimeString('pt-BR')}`);
     }
   };
 
@@ -909,8 +900,8 @@ export default function OrcamentosPage() {
     setObras(updated);
     localStorage.setItem(STORAGE_KEY_OBRAS, JSON.stringify(updated));
     salvarDados(medicoes, contratos, orcamentos, updated);
-    saveObraSupabase(novaObra).catch((err) =>
-      console.warn('Erro ao salvar obra no Supabase:', err)
+    saveObra(novaObra).catch((err) =>
+      console.warn('Erro ao salvar obra no banco de dados:', err)
     );
   };
 
@@ -922,8 +913,8 @@ export default function OrcamentosPage() {
     const updated = obras.map((o) => (o.id === obraEditada.id ? obraEditada : o));
     setObras(updated);
     localStorage.setItem(STORAGE_KEY_OBRAS, JSON.stringify(updated));
-    saveObraSupabase(obraEditada).catch((err) =>
-      console.warn('Erro ao atualizar obra no Supabase:', err)
+    saveObra(obraEditada).catch((err) =>
+      console.warn('Erro ao atualizar obra no banco de dados:', err)
     );
 
     const pertenceAEstaObra = (nomeOuCodigo: string) => {
@@ -967,12 +958,12 @@ export default function OrcamentosPage() {
 
       const { recalcCt } = salvarDados(updatedMedicoes, updatedContratos, orcamentos, updated);
 
-      // Sincronizar contratos e medições afetados no Supabase
+      // Sincronizar contratos e medições afetados no banco de dados
       recalcCt.filter((c) => pertenceAEstaObra(c.obra)).forEach((c) => {
-        saveContratoSupabase(c).catch(console.warn);
+        saveContrato(c).catch(console.warn);
       });
       updatedMedicoes.filter((m) => pertenceAEstaObra(m.obra) && m.status === 'Cancelado').forEach((m) => {
-        saveMedicaoSupabase(m).catch(console.warn);
+        saveMedicao(m).catch(console.warn);
       });
     } else if (opcoes?.reativarContratos) {
       const updatedContratos = contratos.map((c) => {
@@ -999,10 +990,10 @@ export default function OrcamentosPage() {
       const { recalcCt } = salvarDados(updatedMedicoes, updatedContratos, orcamentos, updated);
 
       recalcCt.filter((c) => pertenceAEstaObra(c.obra)).forEach((c) => {
-        saveContratoSupabase(c).catch(console.warn);
+        saveContrato(c).catch(console.warn);
       });
       updatedMedicoes.filter((m) => pertenceAEstaObra(m.obra) && m.status === 'A Medir').forEach((m) => {
-        saveMedicaoSupabase(m).catch(console.warn);
+        saveMedicao(m).catch(console.warn);
       });
     } else {
       salvarDados(medicoes, contratos, orcamentos, updated);
@@ -1047,20 +1038,18 @@ export default function OrcamentosPage() {
     }
     salvarDados(updatedMedicoes, updatedContratos, updatedOrcamentos, updatedObras);
 
-    if (isSupabaseReady()) {
-      const res = await deleteObraCompletaSupabase(obraAlvo, {
-        orcamentoIds: orcsDaObra.map((o) => o.id),
-        contratoIds: ctsDaObra.map((c) => c.id),
-        medicaoIds: medsDaObra.map((m) => m.id),
-      });
-      if (!res.success) {
-        alert(`Erro ao excluir obra completa no banco de dados: ${res.error || 'Falha de comunicação'}`);
-        return;
-      }
-      setLastSyncStatus(
-        `Obra ${obraAlvo.codigo} e seus vínculos (${orcsDaObra.length} orç., ${ctsDaObra.length} contr., ${medsDaObra.length} med.) excluídos do banco às ${new Date().toLocaleTimeString('pt-BR')}`
-      );
+    const res = await deleteObraCompleta(obraAlvo, {
+      orcamentoIds: orcsDaObra.map((o) => o.id),
+      contratoIds: ctsDaObra.map((c) => c.id),
+      medicaoIds: medsDaObra.map((m) => m.id),
+    });
+    if (!res.success) {
+      alert(`Erro ao excluir obra completa no banco de dados: ${res.error || 'Falha de comunicação'}`);
+      return;
     }
+    setLastSyncStatus(
+      `Obra ${obraAlvo.codigo} e seus vínculos (${orcsDaObra.length} orç., ${ctsDaObra.length} contr., ${medsDaObra.length} med.) excluídos do banco às ${new Date().toLocaleTimeString('pt-BR')}`
+    );
   };
 
   // --- CRUD CADASTROS (FORNECEDORES) ---
@@ -1068,8 +1057,8 @@ export default function OrcamentosPage() {
     const updated = [...fornecedores, novoForn];
     setFornecedores(updated);
     localStorage.setItem(STORAGE_KEY_FORNECEDORES, JSON.stringify(updated));
-    saveFornecedorSupabase(novoForn).catch((err) =>
-      console.warn('Erro ao salvar fornecedor no Supabase:', err)
+    saveFornecedor(novoForn).catch((err) =>
+      console.warn('Erro ao salvar fornecedor no banco de dados:', err)
     );
   };
 
@@ -1077,8 +1066,8 @@ export default function OrcamentosPage() {
     const updated = fornecedores.map((f) => (f.id === fornEditado.id ? fornEditado : f));
     setFornecedores(updated);
     localStorage.setItem(STORAGE_KEY_FORNECEDORES, JSON.stringify(updated));
-    saveFornecedorSupabase(fornEditado).catch((err) =>
-      console.warn('Erro ao atualizar fornecedor no Supabase:', err)
+    saveFornecedor(fornEditado).catch((err) =>
+      console.warn('Erro ao atualizar fornecedor no banco de dados:', err)
     );
   };
 
@@ -1086,8 +1075,8 @@ export default function OrcamentosPage() {
     const updated = fornecedores.filter((f) => f.id !== id);
     setFornecedores(updated);
     localStorage.setItem(STORAGE_KEY_FORNECEDORES, JSON.stringify(updated));
-    deleteFornecedorSupabase(id).catch((err) =>
-      console.warn('Erro ao excluir fornecedor no Supabase:', err)
+    deleteFornecedor(id).catch((err) =>
+      console.warn('Erro ao excluir fornecedor no banco de dados:', err)
     );
   };
 
@@ -1174,15 +1163,15 @@ export default function OrcamentosPage() {
   return (
     <div className="flex-1 space-y-6 p-3 sm:p-6 lg:p-8 max-w-7xl mx-auto w-full">
       {/* 1. CABEÇALHO DO MÓDULO */}
-      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-slate-200 dark:border-brand-surface pb-4">
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-neutral-200 dark:border-brand-surface pb-4">
         <div>
           <span className="px-2.5 py-0.5 rounded-md bg-brand-accent/10 text-brand-accent-hover dark:text-brand-accent-light text-[11px] font-bold tracking-wider uppercase">
             Módulo Financeiro
           </span>
-          <h1 className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white tracking-tight mt-1">
+          <h1 className="text-xl sm:text-2xl font-black text-neutral-900 dark:text-white tracking-tight mt-1">
             Orçamentos & Medições
           </h1>
-          <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+          <p className="text-xs text-neutral-500 dark:text-neutral-400 mt-0.5">
             Gestão integrada de orçamento base, contratos, aditivos, medições de marco e curva de desembolso.
           </p>
         </div>
@@ -1208,7 +1197,7 @@ export default function OrcamentosPage() {
               setIsMedicaoModalOpen(true);
             }}
             variant="outline"
-            className="text-xs font-bold gap-1.5 h-9 px-3 rounded-xl border-slate-200 dark:border-brand-surface hover:bg-slate-50 dark:hover:bg-brand-surface"
+            className="text-xs font-bold gap-1.5 h-9 px-3 rounded-xl border-neutral-200 dark:border-brand-surface hover:bg-neutral-50 dark:hover:bg-brand-surface"
           >
             <Plus className="h-4 w-4 text-brand-accent" /> Nova Medição
           </Button>
@@ -1225,7 +1214,7 @@ export default function OrcamentosPage() {
             size="sm"
             variant="outline"
             onClick={() => setIsExportModalOpen(true)}
-            className="text-xs font-bold gap-1.5 h-9 px-3 rounded-xl border-slate-200 dark:border-brand-surface hover:bg-slate-50 dark:hover:bg-brand-surface"
+            className="text-xs font-bold gap-1.5 h-9 px-3 rounded-xl border-neutral-200 dark:border-brand-surface hover:bg-neutral-50 dark:hover:bg-brand-surface"
             title="Exportar planilhas Excel"
           >
             <FileSpreadsheet className="h-4 w-4 text-emerald-600" /> Exportar
@@ -1234,13 +1223,13 @@ export default function OrcamentosPage() {
       </div>
 
       {/* 2. NAVEGAÇÃO ENTRE ABAS */}
-      <div className="flex items-center gap-1.5 sm:gap-2 overflow-x-auto pb-1 border-b border-slate-200 dark:border-brand-surface">
+      <div className="flex items-center gap-1.5 sm:gap-2 overflow-x-auto pb-1 border-b border-neutral-200 dark:border-brand-surface">
         <button
           onClick={() => setActiveTab('dashboard')}
           className={`flex items-center gap-2 px-3 sm:px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all ${
             activeTab === 'dashboard'
               ? 'bg-brand-accent text-white shadow-xs'
-              : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-brand-surface'
+              : 'text-neutral-600 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-brand-surface'
           }`}
         >
           <LayoutDashboard className="h-4 w-4" />
@@ -1252,7 +1241,7 @@ export default function OrcamentosPage() {
           className={`flex items-center gap-2 px-3 sm:px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all ${
             activeTab === 'orcamentos'
               ? 'bg-brand-accent text-white shadow-xs'
-              : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-brand-surface'
+              : 'text-neutral-600 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-brand-surface'
           }`}
         >
           <DollarSign className="h-4 w-4" />
@@ -1264,7 +1253,7 @@ export default function OrcamentosPage() {
           className={`flex items-center gap-2 px-3 sm:px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all ${
             activeTab === 'contratos'
               ? 'bg-brand-accent text-white shadow-xs'
-              : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-brand-surface'
+              : 'text-neutral-600 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-brand-surface'
           }`}
         >
           <Briefcase className="h-4 w-4" />
@@ -1276,7 +1265,7 @@ export default function OrcamentosPage() {
           className={`flex items-center gap-2 px-3 sm:px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all ${
             activeTab === 'medicoes'
               ? 'bg-brand-accent text-white shadow-xs'
-              : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-brand-surface'
+              : 'text-neutral-600 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-brand-surface'
           }`}
         >
           <FileCheck className="h-4 w-4" />
@@ -1285,7 +1274,7 @@ export default function OrcamentosPage() {
             <span
               className={`px-1.5 py-0.5 rounded-full text-[10px] font-black ${
                 activeTab === 'medicoes'
-                  ? 'bg-amber-400 text-slate-900'
+                  ? 'bg-amber-400 text-neutral-900'
                   : 'bg-amber-500 text-white'
               }`}
               title="Medições em atraso"
@@ -1300,7 +1289,7 @@ export default function OrcamentosPage() {
           className={`flex items-center gap-2 px-3 sm:px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all ${
             activeTab === 'cadastros'
               ? 'bg-brand-accent text-white shadow-xs'
-              : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-brand-surface'
+              : 'text-neutral-600 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-brand-surface'
           }`}
         >
           <Building className="h-4 w-4" />
@@ -1312,8 +1301,8 @@ export default function OrcamentosPage() {
       {isLoading && orcamentosCalculados.length === 0 ? (
         <div className="flex flex-col items-center justify-center py-24 space-y-3">
           <RefreshCw className="h-8 w-8 text-brand-accent animate-spin" />
-          <p className="text-sm font-semibold text-slate-500 dark:text-slate-400">
-            Carregando base de orçamentos e contratos do Supabase...
+          <p className="text-sm font-semibold text-neutral-500 dark:text-neutral-400">
+            Carregando base de orçamentos e contratos do banco de dados...
           </p>
         </div>
       ) : (
@@ -1532,7 +1521,7 @@ export default function OrcamentosPage() {
         onClose={() => setIsExportModalOpen(false)}
         onAbrirRelatorioPdf={() => setIsRelatorioPdfOpen(true)}
         onExportarExcelConsolidado={handleExportarExcelConsolidado}
-        isSupabaseConfigured={isSupabaseOnline}
+        isBackendConnected={isBackendOnline}
       />
 
       <RelatorioOrcamentoPdfModal

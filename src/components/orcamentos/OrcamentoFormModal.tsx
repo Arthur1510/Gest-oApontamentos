@@ -156,19 +156,19 @@ export function OrcamentoFormModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs animate-in fade-in-0">
-      <div className="bg-white dark:bg-brand rounded-2xl border border-slate-200 dark:border-brand-surface max-w-md w-full shadow-2xl overflow-hidden">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-neutral-900/60 backdrop-blur-xs animate-in fade-in-0">
+      <div className="bg-white dark:bg-brand rounded-2xl border border-neutral-200 dark:border-brand-surface max-w-md w-full shadow-2xl overflow-hidden">
         {/* Header */}
-        <div className="p-5 border-b border-slate-100 dark:border-brand-surface flex items-center justify-between bg-slate-50/50 dark:bg-brand-deep">
+        <div className="p-5 border-b border-neutral-100 dark:border-brand-surface flex items-center justify-between bg-neutral-50/50 dark:bg-brand-deep">
           <div className="flex items-center gap-2.5">
             <div className="p-2 rounded-xl bg-brand-accent/15 text-brand-accent dark:text-brand-accent-light">
               <DollarSign className="h-5 w-5" />
             </div>
             <div>
-              <h3 className="font-extrabold text-slate-900 dark:text-white text-base">
+              <h3 className="font-extrabold text-neutral-900 dark:text-white text-base">
                 {itemParaEditar ? 'Editar Item de Orçamento' : 'Novo Item de Orçamento'}
               </h3>
-              <p className="text-xs text-slate-500 dark:text-slate-400">
+              <p className="text-xs text-neutral-500 dark:text-neutral-400">
                 Cadastro de estimativa orçamentária por disciplina
               </p>
             </div>
@@ -178,7 +178,7 @@ export function OrcamentoFormModal({
             variant="ghost"
             size="icon"
             onClick={onClose}
-            className="h-8 w-8 text-slate-400 hover:text-slate-900 dark:hover:text-white"
+            className="h-8 w-8 text-neutral-400 hover:text-neutral-900 dark:hover:text-white"
           >
             <X className="h-4 w-4" />
           </Button>
@@ -188,13 +188,13 @@ export function OrcamentoFormModal({
         <form onSubmit={handleSubmit} className="p-5 space-y-4">
           {/* Obra */}
           <div>
-            <label className="text-xs font-semibold text-slate-700 dark:text-slate-300 block mb-1">
+            <label className="text-xs font-semibold text-neutral-700 dark:text-neutral-300 block mb-1">
               Obra *
             </label>
             <select
               value={formData.obra}
               onChange={(e) => setFormData({ ...formData, obra: e.target.value })}
-              className="w-full text-xs font-semibold px-3 py-2 rounded-xl bg-slate-50 dark:bg-brand-surface border border-slate-200 dark:border-brand-surface text-slate-800 dark:text-slate-100 h-9"
+              className="w-full text-xs font-semibold px-3 py-2 rounded-xl bg-neutral-50 dark:bg-brand-surface border border-neutral-200 dark:border-brand-surface text-neutral-800 dark:text-neutral-100 h-9"
               required
             >
               {obrasDisponiveis.map((o: Obra) => (
@@ -207,7 +207,7 @@ export function OrcamentoFormModal({
 
           {/* Disciplina */}
           <div>
-            <label className="text-xs font-semibold text-slate-700 dark:text-slate-300 block mb-1">
+            <label className="text-xs font-semibold text-neutral-700 dark:text-neutral-300 block mb-1">
               Disciplina *
             </label>
             <select
@@ -234,7 +234,7 @@ export function OrcamentoFormModal({
                   categoria: novaCat,
                 });
               }}
-              className="w-full text-xs font-semibold px-3 py-2 rounded-xl bg-slate-50 dark:bg-brand-surface border border-slate-200 dark:border-brand-surface text-slate-800 dark:text-slate-100 h-9"
+              className="w-full text-xs font-semibold px-3 py-2 rounded-xl bg-neutral-50 dark:bg-brand-surface border border-neutral-200 dark:border-brand-surface text-neutral-800 dark:text-neutral-100 h-9"
               required
             >
               {disciplinasDisponiveis.map((d: Disciplina) => (
@@ -247,7 +247,7 @@ export function OrcamentoFormModal({
 
           {/* Subdisciplina */}
           <div>
-            <label className="text-xs font-semibold text-slate-700 dark:text-slate-300 block mb-1">
+            <label className="text-xs font-semibold text-neutral-700 dark:text-neutral-300 block mb-1">
               Subdisciplina
             </label>
             <Input
@@ -255,7 +255,7 @@ export function OrcamentoFormModal({
               onChange={(e) => setFormData({ ...formData, subdisciplina: e.target.value })}
               placeholder="Ex: ARQUITETURA LEGAL, SONDAGEM..."
               list="subdisciplinas-list"
-              className="text-xs h-9 rounded-xl bg-slate-50 dark:bg-brand-surface"
+              className="text-xs h-9 rounded-xl bg-neutral-50 dark:bg-brand-surface"
             />
             <datalist id="subdisciplinas-list">
               {subdisciplinasFiltradas.map((s) => (
@@ -266,11 +266,11 @@ export function OrcamentoFormModal({
 
           {/* Orçamento Base */}
           <div>
-            <label className="text-xs font-semibold text-slate-700 dark:text-slate-300 block mb-1">
+            <label className="text-xs font-semibold text-neutral-700 dark:text-neutral-300 block mb-1">
               Orçamento Base (R$) *
             </label>
             <div className="relative">
-              <span className="absolute left-3 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-400">
+              <span className="absolute left-3 top-1/2 -translate-y-1/2 text-xs font-bold text-neutral-400">
                 R$
               </span>
               <Input
@@ -280,26 +280,26 @@ export function OrcamentoFormModal({
                 value={formData.orcamento_base !== undefined ? formData.orcamento_base : ''}
                 onChange={(e) => setFormData({ ...formData, orcamento_base: parseFloat(e.target.value) || 0 })}
                 placeholder="0.00"
-                className="pl-9 text-xs h-9 rounded-xl bg-slate-50 dark:bg-brand-surface font-bold"
+                className="pl-9 text-xs h-9 rounded-xl bg-neutral-50 dark:bg-brand-surface font-bold"
                 required
               />
             </div>
           </div>
 
           {/* Seção: Tendência de Contratação & Premissa */}
-          <div className="p-3.5 rounded-xl border border-indigo-200 dark:border-indigo-900/50 bg-indigo-50/50 dark:bg-brand-deep space-y-3">
+          <div className="p-3.5 rounded-xl border border-neutral-200 dark:border-neutral-900/50 bg-neutral-50/50 dark:bg-brand-deep space-y-3">
             <div className="flex items-center justify-between">
-              <label className="text-xs font-bold text-indigo-900 dark:text-indigo-200 flex items-center gap-1.5">
-                <TrendingUp className="h-3.5 w-3.5 text-indigo-600 dark:text-indigo-400" />
+              <label className="text-xs font-bold text-neutral-900 dark:text-neutral-200 flex items-center gap-1.5">
+                <TrendingUp className="h-3.5 w-3.5 text-neutral-600 dark:text-neutral-400" />
                 Tendência de Contratação (R$)
               </label>
-              <span className="text-[10px] text-slate-500 dark:text-slate-400">
+              <span className="text-[10px] text-neutral-500 dark:text-neutral-400">
                 (Opcional - substitui saldo a contratar)
               </span>
             </div>
 
             <div className="relative">
-              <span className="absolute left-3 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-400">
+              <span className="absolute left-3 top-1/2 -translate-y-1/2 text-xs font-bold text-neutral-400">
                 R$
               </span>
               <Input
@@ -309,13 +309,13 @@ export function OrcamentoFormModal({
                 value={formData.valor_tendencia}
                 onChange={(e) => setFormData({ ...formData, valor_tendencia: e.target.value })}
                 placeholder={`Padrão: ${formData.orcamento_base > 0 ? formData.orcamento_base.toLocaleString('pt-BR', { minimumFractionDigits: 2 }) : '0,00'} (Igual à base)`}
-                className="pl-9 text-xs h-9 rounded-xl bg-white dark:bg-brand-surface font-bold border-indigo-200 dark:border-indigo-800"
+                className="pl-9 text-xs h-9 rounded-xl bg-white dark:bg-brand-surface font-bold border-neutral-200 dark:border-neutral-800"
               />
             </div>
 
             {/* Variação vs Orçamento Base */}
             {formData.valor_tendencia.trim() !== '' && !isNaN(Number(formData.valor_tendencia)) && (
-              <div className="flex items-center justify-between text-xs px-2.5 py-1.5 rounded-lg bg-white/80 dark:bg-brand-raised border border-indigo-100 dark:border-indigo-950">
+              <div className="flex items-center justify-between text-xs px-2.5 py-1.5 rounded-lg bg-white/80 dark:bg-brand-raised border border-neutral-100 dark:border-neutral-950">
                 {Number(formData.valor_tendencia) > formData.orcamento_base ? (
                   <span className="text-amber-600 dark:text-amber-400 font-semibold flex items-center gap-1">
                     ▲ +R$ {(Number(formData.valor_tendencia) - formData.orcamento_base).toLocaleString('pt-BR', { minimumFractionDigits: 2 })} (Aumento previsto)
@@ -325,13 +325,13 @@ export function OrcamentoFormModal({
                     ▼ -R$ {(formData.orcamento_base - Number(formData.valor_tendencia)).toLocaleString('pt-BR', { minimumFractionDigits: 2 })} (Economia prevista)
                   </span>
                 ) : (
-                  <span className="text-slate-500 dark:text-slate-400 font-medium">
+                  <span className="text-neutral-500 dark:text-neutral-400 font-medium">
                     Tendência igual ao Orçamento Base
                   </span>
                 )}
 
                 {itemParaEditar && itemParaEditar.valor_contratado > 0 && (
-                  <span className="text-[11px] text-slate-500 dark:text-slate-400 font-medium">
+                  <span className="text-[11px] text-neutral-500 dark:text-neutral-400 font-medium">
                     Novo saldo: R$ {Math.max(0, Number(formData.valor_tendencia) - (itemParaEditar.valor_contratado || 0)).toLocaleString('pt-BR', { minimumFractionDigits: 2 })}
                   </span>
                 )}
@@ -340,14 +340,14 @@ export function OrcamentoFormModal({
 
             {/* Premissa / Justificativa */}
             <div>
-              <label className="text-[11px] font-semibold text-slate-700 dark:text-slate-300 block mb-1">
+              <label className="text-[11px] font-semibold text-neutral-700 dark:text-neutral-300 block mb-1">
                 Premissa / Justificativa da Tendência
               </label>
               <Input
                 value={formData.justificativa_tendencia}
                 onChange={(e) => setFormData({ ...formData, justificativa_tendencia: e.target.value })}
                 placeholder="Ex: Escopo ampliado devido a novas diretrizes ou cotações acima da meta..."
-                className="text-xs h-8 rounded-lg bg-white dark:bg-brand-surface border-slate-200 dark:border-slate-700"
+                className="text-xs h-8 rounded-lg bg-white dark:bg-brand-surface border-neutral-200 dark:border-neutral-700"
               />
             </div>
           </div>
@@ -356,13 +356,13 @@ export function OrcamentoFormModal({
           <div className="grid grid-cols-2 gap-3">
             {/* Categoria */}
             <div>
-              <label className="text-xs font-semibold text-slate-700 dark:text-slate-300 block mb-1">
+              <label className="text-xs font-semibold text-neutral-700 dark:text-neutral-300 block mb-1">
                 Tipo / Categoria *
               </label>
               <select
                 value={formData.categoria}
                 onChange={(e) => setFormData({ ...formData, categoria: e.target.value as CategoriaContrato })}
-                className="w-full text-xs font-semibold px-3 py-2 rounded-xl bg-slate-50 dark:bg-brand-surface border border-slate-200 dark:border-brand-surface text-slate-800 dark:text-slate-100 h-9"
+                className="w-full text-xs font-semibold px-3 py-2 rounded-xl bg-neutral-50 dark:bg-brand-surface border border-neutral-200 dark:border-brand-surface text-neutral-800 dark:text-neutral-100 h-9"
               >
                 <option value="Projeto">Projeto (Projetos / Eng.)</option>
                 <option value="Legalização">Legalização (Taxas / Órgãos)</option>
@@ -375,13 +375,13 @@ export function OrcamentoFormModal({
 
             {/* Status */}
             <div>
-              <label className="text-xs font-semibold text-slate-700 dark:text-slate-300 block mb-1">
+              <label className="text-xs font-semibold text-neutral-700 dark:text-neutral-300 block mb-1">
                 Status do Orçamento
               </label>
               <select
                 value={formData.status}
                 onChange={(e) => setFormData({ ...formData, status: e.target.value as StatusOrcamento })}
-                className="w-full text-xs font-semibold px-3 py-2 rounded-xl bg-slate-50 dark:bg-brand-surface border border-slate-200 dark:border-brand-surface text-slate-800 dark:text-slate-100 h-9"
+                className="w-full text-xs font-semibold px-3 py-2 rounded-xl bg-neutral-50 dark:bg-brand-surface border border-neutral-200 dark:border-brand-surface text-neutral-800 dark:text-neutral-100 h-9"
               >
                 {STATUS_ORCAMENTO_OPCOES.map((st) => (
                   <option key={st} value={st}>
@@ -393,7 +393,7 @@ export function OrcamentoFormModal({
           </div>
 
           {/* Botões */}
-          <div className="flex items-center justify-end gap-2 pt-4 border-t border-slate-100 dark:border-brand-surface">
+          <div className="flex items-center justify-end gap-2 pt-4 border-t border-neutral-100 dark:border-brand-surface">
             <Button
               type="button"
               variant="outline"

@@ -3,8 +3,14 @@
 import React, { useState, useEffect, useCallback, useMemo } from 'react';
 import { Loader2, Plus, Sparkles, CheckCircle2 } from 'lucide-react';
 import { Apontamento, NovoApontamento, Projeto, getDisciplinasDestino } from '@/types/apontamento';
-import { supabase, isSupabaseConfigured, MOCK_APONTAMENTOS, MOCK_PROJETOS } from '@/lib/supabase/client';
-import { SupabaseStatusBanner } from '@/components/apontamentos/SupabaseStatusBanner';
+import { unwrap } from '@/lib/backend/action-result';
+import {
+  loadApontamentosAction,
+  createApontamentoAction,
+  updateApontamentoAction,
+  deleteApontamentoAction,
+} from '@/lib/actions/apontamentos';
+import { BackendStatusBanner } from '@/components/apontamentos/BackendStatusBanner';
 import { ApontamentosHeader } from '@/components/apontamentos/ApontamentosHeader';
 import { ApontamentosFilters } from '@/components/apontamentos/ApontamentosFilters';
 import { ApontamentoCard } from '@/components/apontamentos/ApontamentoCard';
@@ -52,45 +58,19 @@ export default function HomePage() {
   const [dataFim, setDataFim] = useState<string>('');
   const [sortCriteria, setSortCriteria] = useState<SortCriteria>('data_desc');
 
-  // Carregar Apontamentos e Projetos do Supabase ou Mock
+  // Carregar Apontamentos e Projetos do servidor
   const fetchApontamentos = useCallback(async () => {
     setIsLoading(true);
-
-    if (isSupabaseConfigured() && supabase) {
-      try {
-        const { data: projData } = await supabase
-          .from('projetos')
-          .select('*')
-          .order('nome', { ascending: true });
-
-        if (projData) {
-          setProjetosList(projData as Projeto[]);
-        } else {
-          setProjetosList(MOCK_PROJETOS);
-        }
-
-        const { data, error } = await supabase
-          .from('apontamentos')
-          .select('*, projetos(nome)')
-          .order('created_at', { ascending: false });
-
-        if (error) {
-          console.error('Erro ao buscar apontamentos no Supabase:', error);
-          setApontamentos(MOCK_APONTAMENTOS);
-        } else if (data) {
-          setApontamentos(data as Apontamento[]);
-        }
-      } catch (err) {
-        console.error('Falha na comunicação com Supabase:', err);
-        setApontamentos(MOCK_APONTAMENTOS);
-        setProjetosList(MOCK_PROJETOS);
-      }
-    } else {
-      setApontamentos(MOCK_APONTAMENTOS);
-      setProjetosList(MOCK_PROJETOS);
+    try {
+      const { projetos, apontamentos: lista } = unwrap(await loadApontamentosAction());
+      setProjetosList(projetos);
+      setApontamentos(lista);
+    } catch (err) {
+      console.error('Erro ao buscar apontamentos:', err);
+      triggerToast('Não foi possível carregar os apontamentos do banco de dados.');
+    } finally {
+      setIsLoading(false);
     }
-
-    setIsLoading(false);
   }, []);
 
   useEffect(() => {
@@ -110,133 +90,29 @@ export default function HomePage() {
 
   // Handler: Inserir novo Apontamento
   const handleCreateApontamento = async (novoData: NovoApontamento) => {
-    if (isSupabaseConfigured() && supabase) {
-      let result = await supabase
-        .from('apontamentos')
-        .insert([novoData])
-        .select('*, projetos(nome)');
-
-      let usedFallback = false;
-
-      // Se falhar por divergência de schema (ex: coluna pavimento, localizacao ou disciplinas_destino ainda não criada no Supabase)
-      if (
-        result.error &&
-        (result.error.message.includes('column') ||
-          result.error.message.includes('schema cache') ||
-          result.error.code === 'PGRST204' ||
-          result.error.code === '42703')
-      ) {
-        console.warn('Tentativa com payload simplificado devido a colunas pendentes no banco Supabase:', result.error);
-        const { pavimento, localizacao, disciplinas_destino, ...fallbackData } = novoData;
-        result = await supabase
-          .from('apontamentos')
-          .insert([fallbackData])
-          .select('*, projetos(nome)');
-        usedFallback = true;
-      }
-
-      if (result.error) {
-        throw new Error(result.error.message);
-      }
-
-      if (result.data && result.data[0]) {
-        const createdItem = {
-          ...result.data[0],
-          pavimento: result.data[0].pavimento ?? novoData.pavimento,
-          localizacao: result.data[0].localizacao ?? novoData.localizacao,
-          disciplinas_destino: result.data[0].disciplinas_destino ?? novoData.disciplinas_destino ?? (novoData.disciplina_destino ? [novoData.disciplina_destino] : []),
-        } as Apontamento;
-
-        setApontamentos((prev) => [createdItem, ...prev]);
-        if (usedFallback) {
-          triggerToast('Apontamento salvo! Execute o script schema.sql no Supabase para habilitar Pavimento e Localização.');
-        } else {
-          triggerToast('Apontamento registrado com sucesso no Supabase! ✨');
-        }
-      }
-    } else {
-      const projEncontrado = projetosList.find((p) => p.id === novoData.projeto_id);
-      const novoItem: Apontamento = {
-        ...novoData,
-        id: `mock-${Date.now()}`,
-        created_at: new Date().toISOString(),
-        projetos: projEncontrado ? { nome: projEncontrado.nome } : null,
-      };
-      setApontamentos((prev) => [novoItem, ...prev]);
-      triggerToast('Apontamento registrado com sucesso! ✨');
-    }
+    const { item, usedFallback } = unwrap(await createApontamentoAction(novoData));
+    setApontamentos((prev) => [item, ...prev]);
+    triggerToast(
+      usedFallback
+        ? 'Apontamento salvo! Atualize o schema do banco para habilitar Pavimento e Localização.'
+        : 'Apontamento registrado com sucesso! ✨'
+    );
   };
 
   // Handler: Atualizar Apontamento existente
   const handleUpdateApontamento = async (id: string, updatedData: NovoApontamento) => {
-    if (isSupabaseConfigured() && supabase) {
-      let result = await supabase
-        .from('apontamentos')
-        .update(updatedData)
-        .eq('id', id)
-        .select('*, projetos(nome)');
+    const { item, usedFallback } = unwrap(await updateApontamentoAction(id, updatedData));
+    if (!item) throw new Error('Apontamento não encontrado.');
 
-      let usedFallback = false;
-
-      // Fallback caso colunas não existam no Supabase
-      if (
-        result.error &&
-        (result.error.message.includes('column') ||
-          result.error.message.includes('schema cache') ||
-          result.error.code === 'PGRST204' ||
-          result.error.code === '42703')
-      ) {
-        console.warn('Tentativa de update com payload simplificado:', result.error);
-        const { pavimento, localizacao, disciplinas_destino, ...fallbackData } = updatedData;
-        result = await supabase
-          .from('apontamentos')
-          .update(fallbackData)
-          .eq('id', id)
-          .select('*, projetos(nome)');
-        usedFallback = true;
-      }
-
-      if (result.error) {
-        throw new Error(result.error.message);
-      }
-
-      if (result.data && result.data[0]) {
-        const updatedItem = {
-          ...result.data[0],
-          pavimento: result.data[0].pavimento ?? updatedData.pavimento,
-          localizacao: result.data[0].localizacao ?? updatedData.localizacao,
-          disciplinas_destino: result.data[0].disciplinas_destino ?? updatedData.disciplinas_destino ?? (updatedData.disciplina_destino ? [updatedData.disciplina_destino] : []),
-        } as Apontamento;
-
-        setApontamentos((prev) =>
-          prev.map((item) => (item.id === id ? updatedItem : item))
-        );
-        if (selectedApontamento?.id === id) {
-          setSelectedApontamento(updatedItem);
-        }
-        if (usedFallback) {
-          triggerToast('Apontamento atualizado! Execute o schema.sql no Supabase para persistir Pavimento e Localização.');
-        } else {
-          triggerToast('Apontamento atualizado com sucesso no Supabase! ✏️');
-        }
-      }
-    } else {
-      const projEncontrado = projetosList.find((p) => p.id === updatedData.projeto_id);
-      const existing = apontamentos.find((a) => a.id === id);
-      const updatedItem: Apontamento = {
-        ...updatedData,
-        id,
-        created_at: existing ? existing.created_at : new Date().toISOString(),
-        projetos: projEncontrado ? { nome: projEncontrado.nome } : null,
-      };
-      setApontamentos((prev) =>
-        prev.map((item) => (item.id === id ? updatedItem : item))
-      );
-      if (selectedApontamento?.id === id) {
-        setSelectedApontamento(updatedItem);
-      }
-      triggerToast('Apontamento atualizado com sucesso! ✏️');
+    setApontamentos((prev) => prev.map((a) => (a.id === id ? item : a)));
+    if (selectedApontamento?.id === id) {
+      setSelectedApontamento(item);
     }
+    triggerToast(
+      usedFallback
+        ? 'Apontamento atualizado! Atualize o schema do banco para persistir Pavimento e Localização.'
+        : 'Apontamento atualizado com sucesso! ✏️'
+    );
   };
 
   // Handler: Alterar Status
@@ -251,16 +127,10 @@ export default function HomePage() {
 
     triggerToast(`Status alterado para "${novoStatus}"!`);
 
-    if (isSupabaseConfigured() && supabase) {
-      const { error } = await supabase
-        .from('apontamentos')
-        .update({ status: novoStatus })
-        .eq('id', apontamento.id);
-
-      if (error) {
-        console.error('Erro ao atualizar status no Supabase:', error);
-        fetchApontamentos();
-      }
+    const result = await updateApontamentoAction(apontamento.id, { status: novoStatus });
+    if (!result.ok) {
+      console.error('Erro ao atualizar status:', result.error);
+      fetchApontamentos();
     }
   };
 
@@ -291,16 +161,10 @@ export default function HomePage() {
     setApontamentos((prev) => prev.filter((item) => item.id !== id));
     triggerToast('Apontamento removido.');
 
-    if (isSupabaseConfigured() && supabase) {
-      const { error } = await supabase
-        .from('apontamentos')
-        .delete()
-        .eq('id', id);
-
-      if (error) {
-        console.error('Erro ao excluir no Supabase:', error);
-        fetchApontamentos();
-      }
+    const result = await deleteApontamentoAction(id);
+    if (!result.ok) {
+      console.error('Erro ao excluir apontamento:', result.error);
+      fetchApontamentos();
     }
   };
 
@@ -391,7 +255,7 @@ export default function HomePage() {
   };
 
   return (
-    <main className="min-h-screen bg-slate-50 dark:bg-brand-bg text-brand dark:text-slate-100 py-8 px-4 sm:px-6 lg:px-8 transition-colors duration-300">
+    <main className="min-h-screen bg-neutral-50 dark:bg-brand-bg text-brand dark:text-neutral-100 py-8 px-4 sm:px-6 lg:px-8 transition-colors duration-300">
       {/* Notification Toast */}
       {toastMessage && (
         <div className="fixed bottom-6 right-6 z-50 bg-brand text-white dark:bg-white dark:text-brand px-4 py-3 rounded-xl shadow-2xl flex items-center gap-2.5 text-xs font-bold animate-in fade-in-0 slide-in-from-bottom-4 duration-300 border border-brand-accent/30 shadow-brand-accent/20">
@@ -401,8 +265,8 @@ export default function HomePage() {
       )}
 
       <div className="max-w-7xl mx-auto space-y-8">
-        {/* Banner de Conexão Supabase */}
-        <SupabaseStatusBanner />
+        {/* Banner de status do banco de dados */}
+        <BackendStatusBanner />
 
         {/* Cabeçalho da Aplicação e Métricas Dinâmicas com Nome do Projeto */}
         <ApontamentosHeader
@@ -449,7 +313,7 @@ export default function HomePage() {
         {isLoading ? (
           <div className="flex flex-col items-center justify-center py-20 gap-3">
             <Loader2 className="h-8 w-8 animate-spin text-brand-accent" />
-            <p className="text-xs text-slate-500 font-medium">Carregando apontamentos...</p>
+            <p className="text-xs text-neutral-500 font-medium">Carregando apontamentos...</p>
           </div>
         ) : filteredApontamentos.length > 0 ? (
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
@@ -485,15 +349,15 @@ export default function HomePage() {
           </div>
         ) : (
           /* Estado Vazio */
-          <div className="rounded-2xl border border-dashed border-slate-300 dark:border-brand-surface bg-white/50 dark:bg-brand/40 p-12 text-center flex flex-col items-center justify-center gap-4">
-            <div className="p-4 rounded-full bg-cyan-50 dark:bg-brand-accent/20 text-brand-accent">
+          <div className="rounded-2xl border border-dashed border-neutral-300 dark:border-brand-surface bg-white/50 dark:bg-brand/40 p-12 text-center flex flex-col items-center justify-center gap-4">
+            <div className="p-4 rounded-full bg-neutral-50 dark:bg-brand-accent/20 text-brand-accent">
               <Sparkles className="h-8 w-8" />
             </div>
             <div>
               <h3 className="text-lg font-bold text-brand dark:text-white">
                 Nenhum apontamento encontrado
               </h3>
-              <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 max-w-md mt-1">
+              <p className="text-xs sm:text-sm text-neutral-500 dark:text-neutral-400 max-w-md mt-1">
                 {apontamentos.length === 0
                   ? 'Nenhum registro cadastrado ainda. Clique no botão abaixo para adicionar o primeiro apontamento.'
                   : 'Nenhum resultado corresponde aos filtros selecionados. Tente ajustar a busca ou limpar os filtros.'}

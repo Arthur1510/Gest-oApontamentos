@@ -54,7 +54,7 @@ export function ApontamentosHeader({
   return (
     <div className="space-y-6">
       {/* Top Title Bar com Nome Dinâmico do Projeto */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-200/80 dark:border-brand-surface">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-neutral-200/80 dark:border-brand-surface">
         <div>
           <div className="flex items-center gap-2 text-brand-accent dark:text-brand-accent-light font-bold text-xs uppercase tracking-wider">
             <Layers className="h-4 w-4" /> {brand.name}
@@ -62,7 +62,7 @@ export function ApontamentosHeader({
           <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-brand dark:text-white mt-1">
             {textoProjetoDinamico}
           </h1>
-          <p className="text-xs font-semibold text-slate-500 dark:text-slate-400 mt-1 uppercase tracking-wide">
+          <p className="text-xs font-semibold text-neutral-500 dark:text-neutral-400 mt-1 uppercase tracking-wide">
             {selectedProjetos && selectedProjetos.length > 0 ? 'Gestão de Apontamentos do Empreendimento' : 'Gestão de Apontamentos • Todos os Empreendimentos'}
           </p>
         </div>
@@ -88,20 +88,20 @@ export function ApontamentosHeader({
           className={`group rounded-xl border p-4 shadow-2xs hover:shadow-md cursor-pointer transition-all duration-200 ${
             isTotalActive
               ? 'border-brand-accent bg-white dark:bg-brand ring-2 ring-brand-accent/20'
-              : 'border-slate-200/80 bg-white dark:border-brand-surface dark:bg-brand/90 hover:border-brand-accent/60 dark:hover:border-brand-accent'
+              : 'border-neutral-200/80 bg-white dark:border-brand-surface dark:bg-brand/90 hover:border-brand-accent/60 dark:hover:border-brand-accent'
           }`}
         >
           <div className="flex items-center justify-between">
-            <span className="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider group-hover:text-brand-accent dark:group-hover:text-brand-accent-light transition-colors">
+            <span className="text-xs font-bold text-neutral-500 dark:text-neutral-400 uppercase tracking-wider group-hover:text-brand-accent dark:group-hover:text-brand-accent-light transition-colors">
               Total
             </span>
-            <div className="p-2 rounded-lg bg-slate-100 dark:bg-brand-surface text-brand dark:text-slate-200 group-hover:bg-brand-accent/15 group-hover:text-brand-accent dark:group-hover:bg-brand-accent/20 dark:group-hover:text-brand-accent-light transition-colors">
+            <div className="p-2 rounded-lg bg-neutral-100 dark:bg-brand-surface text-brand dark:text-neutral-200 group-hover:bg-brand-accent/15 group-hover:text-brand-accent dark:group-hover:bg-brand-accent/20 dark:group-hover:text-brand-accent-light transition-colors">
               <ClipboardList className="h-4 w-4" />
             </div>
           </div>
           <div className="mt-2 flex items-baseline gap-2">
             <span className="text-2xl sm:text-3xl font-extrabold text-brand dark:text-white">{totalCount}</span>
-            <span className="text-xs text-slate-500 dark:text-slate-400">
+            <span className="text-xs text-neutral-500 dark:text-neutral-400">
               {totalRawCount !== undefined && totalRawCount !== totalCount
                 ? `de ${totalRawCount} total`
                 : 'registros'}

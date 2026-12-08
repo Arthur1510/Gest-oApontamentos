@@ -10,10 +10,10 @@ const badgeVariants = cva(
         default:
           "border-transparent bg-brand text-white shadow dark:bg-white dark:text-brand",
         secondary:
-          "border-transparent bg-slate-100 text-brand dark:bg-brand-surface dark:text-slate-100",
+          "border-transparent bg-neutral-100 text-brand dark:bg-brand-surface dark:text-neutral-100",
         destructive:
           "border-transparent bg-rose-600 text-white shadow dark:bg-rose-900 dark:text-white",
-        outline: "text-brand dark:text-slate-100 border-slate-200 dark:border-slate-800",
+        outline: "text-brand dark:text-neutral-100 border-neutral-200 dark:border-neutral-800",
         
         // Variantes da marca
         brand: "border-transparent bg-brand-accent text-white font-bold shadow-xs",

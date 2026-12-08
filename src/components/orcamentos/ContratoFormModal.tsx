@@ -181,19 +181,19 @@ export function ContratoFormModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs animate-in fade-in-0">
-      <div className="bg-white dark:bg-brand rounded-2xl border border-slate-200 dark:border-brand-surface max-w-lg w-full shadow-2xl overflow-hidden">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-neutral-900/60 backdrop-blur-xs animate-in fade-in-0">
+      <div className="bg-white dark:bg-brand rounded-2xl border border-neutral-200 dark:border-brand-surface max-w-lg w-full shadow-2xl overflow-hidden">
         {/* Header */}
-        <div className="p-5 border-b border-slate-100 dark:border-brand-surface flex items-center justify-between bg-slate-50/50 dark:bg-brand-deep">
+        <div className="p-5 border-b border-neutral-100 dark:border-brand-surface flex items-center justify-between bg-neutral-50/50 dark:bg-brand-deep">
           <div className="flex items-center gap-2.5">
             <div className="p-2 rounded-xl bg-brand-accent/15 text-brand-accent dark:text-brand-accent-light">
               <Briefcase className="h-5 w-5" />
             </div>
             <div>
-              <h3 className="font-extrabold text-slate-900 dark:text-white text-base">
+              <h3 className="font-extrabold text-neutral-900 dark:text-white text-base">
                 {contratoParaEditar ? 'Editar Contrato' : 'Novo Contrato'}
               </h3>
-              <p className="text-xs text-slate-500 dark:text-slate-400">
+              <p className="text-xs text-neutral-500 dark:text-neutral-400">
                 Preencha os dados do contrato com o fornecedor
               </p>
             </div>
@@ -203,7 +203,7 @@ export function ContratoFormModal({
             variant="ghost"
             size="icon"
             onClick={onClose}
-            className="h-8 w-8 text-slate-400 hover:text-slate-900 dark:hover:text-white"
+            className="h-8 w-8 text-neutral-400 hover:text-neutral-900 dark:hover:text-white"
           >
             <X className="h-4 w-4" />
           </Button>
@@ -214,29 +214,29 @@ export function ContratoFormModal({
           <div className="grid grid-cols-2 gap-3">
             {/* ID Contrato (se novo pode ser gerado automático) */}
             <div>
-              <label className="text-xs font-semibold text-slate-700 dark:text-slate-300 block mb-1">
+              <label className="text-xs font-semibold text-neutral-700 dark:text-neutral-300 block mb-1">
                 Código Contrato (ID)
               </label>
               <Input
                 value={formData.id}
                 onChange={(e) => setFormData({ ...formData, id: e.target.value })}
                 placeholder="Ex: CT062 (ou automático)"
-                className="text-xs h-9 rounded-xl bg-slate-50 dark:bg-brand-surface"
+                className="text-xs h-9 rounded-xl bg-neutral-50 dark:bg-brand-surface"
               />
             </div>
 
             {/* Número Sienge */}
             <div>
-              <label className="text-xs font-semibold text-slate-700 dark:text-slate-300 block mb-1">
+              <label className="text-xs font-semibold text-neutral-700 dark:text-neutral-300 block mb-1">
                 Nº Contrato Sienge
               </label>
               <Input
                 value={formData.num_sienge}
                 onChange={(e) => setFormData({ ...formData, num_sienge: e.target.value })}
                 placeholder="Ex: 593"
-                className="text-xs h-9 rounded-xl bg-slate-50 dark:bg-brand-surface"
+                className="text-xs h-9 rounded-xl bg-neutral-50 dark:bg-brand-surface"
               />
-              <p className="text-[10px] text-slate-400 dark:text-slate-500 mt-1">
+              <p className="text-[10px] text-neutral-400 dark:text-neutral-500 mt-1">
                 Nº do contrato gerado no Sienge
               </p>
             </div>
@@ -245,13 +245,13 @@ export function ContratoFormModal({
           <div className="grid grid-cols-2 gap-3">
             {/* Obra */}
             <div>
-              <label className="text-xs font-semibold text-slate-700 dark:text-slate-300 block mb-1">
+              <label className="text-xs font-semibold text-neutral-700 dark:text-neutral-300 block mb-1">
                 Obra *
               </label>
               <select
                 value={formData.obra}
                 onChange={(e) => setFormData({ ...formData, obra: e.target.value })}
-                className="w-full text-xs font-semibold px-3 py-2 rounded-xl bg-slate-50 dark:bg-brand-surface border border-slate-200 dark:border-brand-surface text-slate-800 dark:text-slate-100 h-9"
+                className="w-full text-xs font-semibold px-3 py-2 rounded-xl bg-neutral-50 dark:bg-brand-surface border border-neutral-200 dark:border-brand-surface text-neutral-800 dark:text-neutral-100 h-9"
                 required
               >
                 {obras.map((o) => (
@@ -265,11 +265,11 @@ export function ContratoFormModal({
             {/* Fornecedor / Empresa */}
             <div>
               <div className="flex items-center justify-between mb-1">
-                <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+                <label className="text-xs font-semibold text-neutral-700 dark:text-neutral-300">
                   Empresa / Fornecedor *
                 </label>
                 {fornecedores.find((f) => f.fornecedor === formData.empresa)?.id_sienge && (
-                  <span className="text-[10px] font-medium text-slate-400 dark:text-slate-400">
+                  <span className="text-[10px] font-medium text-neutral-400 dark:text-neutral-400">
                     Credor #{fornecedores.find((f) => f.fornecedor === formData.empresa)?.id_sienge}
                   </span>
                 )}
@@ -277,7 +277,7 @@ export function ContratoFormModal({
               <select
                 value={formData.empresa}
                 onChange={(e) => handleFornecedorChange(e.target.value)}
-                className="w-full text-xs font-semibold px-3 py-2 rounded-xl bg-slate-50 dark:bg-brand-surface border border-slate-200 dark:border-brand-surface text-slate-800 dark:text-slate-100 h-9"
+                className="w-full text-xs font-semibold px-3 py-2 rounded-xl bg-neutral-50 dark:bg-brand-surface border border-neutral-200 dark:border-brand-surface text-neutral-800 dark:text-neutral-100 h-9"
                 required
               >
                 {fornecedores.map((f) => (
@@ -292,13 +292,13 @@ export function ContratoFormModal({
           <div className="grid grid-cols-2 gap-3">
             {/* Disciplina */}
             <div>
-              <label className="text-xs font-semibold text-slate-700 dark:text-slate-300 block mb-1">
+              <label className="text-xs font-semibold text-neutral-700 dark:text-neutral-300 block mb-1">
                 Disciplina
               </label>
               <select
                 value={formData.disciplina}
                 onChange={(e) => setFormData({ ...formData, disciplina: e.target.value, subdisciplina: '' })}
-                className="w-full text-xs font-semibold px-3 py-2 rounded-xl bg-slate-50 dark:bg-brand-surface border border-slate-200 dark:border-brand-surface text-slate-800 dark:text-slate-100 h-9"
+                className="w-full text-xs font-semibold px-3 py-2 rounded-xl bg-neutral-50 dark:bg-brand-surface border border-neutral-200 dark:border-brand-surface text-neutral-800 dark:text-neutral-100 h-9"
               >
                 {disciplinas.map((d) => (
                   <option key={d.id} value={d.disciplina}>
@@ -310,13 +310,13 @@ export function ContratoFormModal({
 
             {/* Subdisciplina */}
             <div>
-              <label className="text-xs font-semibold text-slate-700 dark:text-slate-300 block mb-1">
+              <label className="text-xs font-semibold text-neutral-700 dark:text-neutral-300 block mb-1">
                 Subdisciplina
               </label>
               <select
                 value={formData.subdisciplina}
                 onChange={(e) => setFormData({ ...formData, subdisciplina: e.target.value })}
-                className="w-full text-xs font-semibold px-3 py-2 rounded-xl bg-slate-50 dark:bg-brand-surface border border-slate-200 dark:border-brand-surface text-slate-800 dark:text-slate-100 h-9"
+                className="w-full text-xs font-semibold px-3 py-2 rounded-xl bg-neutral-50 dark:bg-brand-surface border border-neutral-200 dark:border-brand-surface text-neutral-800 dark:text-neutral-100 h-9"
               >
                 <option value="">Selecione ou igual à disciplina</option>
                 {subdisciplinasFiltradas.map((s) => (
@@ -331,13 +331,13 @@ export function ContratoFormModal({
           <div className="grid grid-cols-2 gap-3">
             {/* Categoria */}
             <div>
-              <label className="text-xs font-semibold text-slate-700 dark:text-slate-300 block mb-1">
+              <label className="text-xs font-semibold text-neutral-700 dark:text-neutral-300 block mb-1">
                 Tipo / Categoria *
               </label>
               <select
                 value={formData.categoria}
                 onChange={(e) => setFormData({ ...formData, categoria: e.target.value as CategoriaContrato })}
-                className="w-full text-xs font-semibold px-3 py-2 rounded-xl bg-slate-50 dark:bg-brand-surface border border-slate-200 dark:border-brand-surface text-slate-800 dark:text-slate-100 h-9"
+                className="w-full text-xs font-semibold px-3 py-2 rounded-xl bg-neutral-50 dark:bg-brand-surface border border-neutral-200 dark:border-brand-surface text-neutral-800 dark:text-neutral-100 h-9"
               >
                 <option value="Projeto">Projeto (Projetos / Eng.)</option>
                 <option value="Legalização">Legalização (Taxas / Órgãos)</option>
@@ -350,11 +350,11 @@ export function ContratoFormModal({
 
             {/* Valor do Contrato */}
             <div>
-              <label className="text-xs font-semibold text-slate-700 dark:text-slate-300 block mb-1">
+              <label className="text-xs font-semibold text-neutral-700 dark:text-neutral-300 block mb-1">
                 Valor Total (R$) *
               </label>
               <div className="relative">
-                <span className="absolute left-3 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-400">
+                <span className="absolute left-3 top-1/2 -translate-y-1/2 text-xs font-bold text-neutral-400">
                   R$
                 </span>
                 <Input
@@ -364,7 +364,7 @@ export function ContratoFormModal({
                   value={formData.valor_contrato || ''}
                   onChange={(e) => setFormData({ ...formData, valor_contrato: parseFloat(e.target.value) || 0 })}
                   placeholder="0.00"
-                  className="pl-9 text-xs h-9 rounded-xl bg-slate-50 dark:bg-brand-surface font-bold"
+                  className="pl-9 text-xs h-9 rounded-xl bg-neutral-50 dark:bg-brand-surface font-bold"
                   required
                 />
               </div>
@@ -397,7 +397,7 @@ export function ContratoFormModal({
           )}
 
           {/* Botões */}
-          <div className="flex items-center justify-end gap-2 pt-4 border-t border-slate-100 dark:border-brand-surface">
+          <div className="flex items-center justify-end gap-2 pt-4 border-t border-neutral-100 dark:border-brand-surface">
             <Button
               type="button"
               variant="outline"

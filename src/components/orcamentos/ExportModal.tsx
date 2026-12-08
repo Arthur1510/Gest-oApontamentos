@@ -8,6 +8,7 @@ import {
   CurvaDesembolsoPonto,
 } from '@/types/orcamento';
 import { Button } from '@/components/ui/button';
+import { DATA_PROVIDER_LABEL, publicBackend } from '@/lib/backend/public-config';
 import {
   X,
   Download,
@@ -33,7 +34,7 @@ interface ExportModalProps {
   onClose: () => void;
   onAbrirRelatorioPdf?: () => void;
   onExportarExcelConsolidado?: () => void;
-  isSupabaseConfigured?: boolean;
+  isBackendConnected?: boolean;
 }
 
 export function ExportModal({
@@ -45,7 +46,7 @@ export function ExportModal({
   onClose,
   onAbrirRelatorioPdf,
   onExportarExcelConsolidado,
-  isSupabaseConfigured = false,
+  isBackendConnected = false,
 }: ExportModalProps) {
   if (!isOpen) return null;
 
@@ -200,19 +201,19 @@ export function ExportModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs animate-in fade-in-0">
-      <div className="bg-white dark:bg-brand rounded-2xl border border-slate-200 dark:border-brand-surface max-w-md w-full shadow-2xl overflow-hidden">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-neutral-900/60 backdrop-blur-xs animate-in fade-in-0">
+      <div className="bg-white dark:bg-brand rounded-2xl border border-neutral-200 dark:border-brand-surface max-w-md w-full shadow-2xl overflow-hidden">
         {/* Header */}
-        <div className="p-5 border-b border-slate-100 dark:border-brand-surface flex items-center justify-between bg-slate-50/50 dark:bg-brand-deep">
+        <div className="p-5 border-b border-neutral-100 dark:border-brand-surface flex items-center justify-between bg-neutral-50/50 dark:bg-brand-deep">
           <div className="flex items-center gap-2.5">
             <div className="p-2 rounded-xl bg-brand-accent/15 text-brand-accent dark:text-brand-accent-light">
               <FileSpreadsheet className="h-5 w-5" />
             </div>
             <div>
-              <h3 className="font-extrabold text-slate-900 dark:text-white text-base">
+              <h3 className="font-extrabold text-neutral-900 dark:text-white text-base">
                 Exportar Relatórios &amp; Dados
               </h3>
-              <p className="text-xs text-slate-500 dark:text-slate-400">
+              <p className="text-xs text-neutral-500 dark:text-neutral-400">
                 Gere documentos executivos em PDF e planilhas compatíveis com o Excel
               </p>
             </div>
@@ -222,7 +223,7 @@ export function ExportModal({
             variant="ghost"
             size="icon"
             onClick={onClose}
-            className="h-8 w-8 text-slate-400 hover:text-slate-900 dark:hover:text-white"
+            className="h-8 w-8 text-neutral-400 hover:text-neutral-900 dark:hover:text-white"
           >
             <X className="h-4 w-4" />
           </Button>
@@ -231,16 +232,16 @@ export function ExportModal({
         {/* Content */}
         <div className="p-5 space-y-5">
           {/* Seção Destaque: Relatório Executivo PDF & Excel com Dashboard */}
-          <div className="p-4 rounded-xl border-2 border-brand-accent/30 bg-gradient-to-br from-brand-accent/10 via-slate-50 to-slate-100 dark:from-brand-accent/15 dark:via-brand dark:to-brand-deep space-y-3">
+          <div className="p-4 rounded-xl border-2 border-brand-accent/30 bg-gradient-to-br from-brand-accent/10 via-neutral-50 to-neutral-100 dark:from-brand-accent/15 dark:via-brand dark:to-brand-deep space-y-3">
             <div className="flex items-center gap-2">
               <span className="p-1.5 rounded-lg bg-brand-accent text-white">
                 <FileSpreadsheet className="h-4 w-4" />
               </span>
               <div>
-                <h4 className="font-extrabold text-slate-900 dark:text-white text-xs sm:text-sm">
+                <h4 className="font-extrabold text-neutral-900 dark:text-white text-xs sm:text-sm">
                   Relatório Executivo PDF &amp; Pasta de Trabalho Excel
                 </h4>
-                <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                <p className="text-[11px] text-neutral-500 dark:text-neutral-400">
                   Documento formal pronto para diretoria e arquivo Excel completo com Dashboard e 6 planilhas integradas.
                 </p>
               </div>
@@ -277,7 +278,7 @@ export function ExportModal({
 
           {/* Seção de Exportação CSV Individual */}
           <div className="space-y-2.5">
-            <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 block">
+            <span className="text-[11px] font-bold uppercase tracking-wider text-neutral-500 dark:text-neutral-400 block">
               Tabelas Individuais CSV (Compatíveis com Microsoft Excel)
             </span>
 
@@ -286,7 +287,7 @@ export function ExportModal({
                 variant="outline"
                 size="sm"
                 onClick={handleExportOrcamentos}
-                className="justify-start gap-2 text-xs border-slate-200 dark:border-brand-surface hover:bg-slate-50 dark:hover:bg-brand-surface h-9"
+                className="justify-start gap-2 text-xs border-neutral-200 dark:border-brand-surface hover:bg-neutral-50 dark:hover:bg-brand-surface h-9"
               >
                 <Download className="h-3.5 w-3.5 text-brand-accent" />
                 tbOrçamento ({orcamentos.length})
@@ -296,7 +297,7 @@ export function ExportModal({
                 variant="outline"
                 size="sm"
                 onClick={handleExportContratos}
-                className="justify-start gap-2 text-xs border-slate-200 dark:border-brand-surface hover:bg-slate-50 dark:hover:bg-brand-surface h-9"
+                className="justify-start gap-2 text-xs border-neutral-200 dark:border-brand-surface hover:bg-neutral-50 dark:hover:bg-brand-surface h-9"
               >
                 <Download className="h-3.5 w-3.5 text-brand-accent" />
                 tbContratos ({contratos.length})
@@ -306,7 +307,7 @@ export function ExportModal({
                 variant="outline"
                 size="sm"
                 onClick={handleExportMedicoes}
-                className="justify-start gap-2 text-xs border-slate-200 dark:border-brand-surface hover:bg-slate-50 dark:hover:bg-brand-surface h-9"
+                className="justify-start gap-2 text-xs border-neutral-200 dark:border-brand-surface hover:bg-neutral-50 dark:hover:bg-brand-surface h-9"
               >
                 <Download className="h-3.5 w-3.5 text-brand-accent" />
                 tbMedições ({medicoes.length})
@@ -316,7 +317,7 @@ export function ExportModal({
                 variant="outline"
                 size="sm"
                 onClick={handleExportCurva}
-                className="justify-start gap-2 text-xs border-slate-200 dark:border-brand-surface hover:bg-slate-50 dark:hover:bg-brand-surface h-9"
+                className="justify-start gap-2 text-xs border-neutral-200 dark:border-brand-surface hover:bg-neutral-50 dark:hover:bg-brand-surface h-9"
               >
                 <Download className="h-3.5 w-3.5 text-brand-accent" />
                 Curva Desembolso
@@ -324,36 +325,36 @@ export function ExportModal({
             </div>
           </div>
 
-          {/* Status do Banco de Dados Supabase */}
-          <div className="p-3.5 rounded-xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-between">
+          {/* Status do Banco de Dados */}
+          <div className="p-3.5 rounded-xl bg-neutral-500/10 border border-neutral-500/20 flex items-center justify-between">
             <div className="flex items-center gap-2">
               <div className="p-1.5 rounded-lg bg-brand-accent/15 text-brand-accent">
                 <Database className="h-4 w-4" />
               </div>
               <div>
-                <p className="text-xs font-bold text-slate-900 dark:text-white">
-                  Banco de Dados Supabase
+                <p className="text-xs font-bold text-neutral-900 dark:text-white">
+                  Banco de Dados ({DATA_PROVIDER_LABEL[publicBackend.data]})
                 </p>
-                <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                <p className="text-[11px] text-neutral-500 dark:text-neutral-400">
                   Todas as operações são salvas diretamente no banco em tempo real.
                 </p>
               </div>
             </div>
             <span
               className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold flex items-center gap-1.5 ${
-                isSupabaseConfigured
+                isBackendConnected
                   ? 'bg-emerald-500/20 text-emerald-700 dark:text-emerald-400 border border-emerald-500/30'
-                  : 'bg-slate-500/20 text-slate-600'
+                  : 'bg-neutral-500/20 text-neutral-600'
               }`}
             >
-              <span className={`h-1.5 w-1.5 rounded-full ${isSupabaseConfigured ? 'bg-emerald-500 animate-pulse' : 'bg-slate-400'}`} />
-              {isSupabaseConfigured ? 'Conectado' : 'Offline'}
+              <span className={`h-1.5 w-1.5 rounded-full ${isBackendConnected ? 'bg-emerald-500 animate-pulse' : 'bg-neutral-400'}`} />
+              {isBackendConnected ? 'Conectado' : 'Offline'}
             </span>
           </div>
         </div>
 
         {/* Footer */}
-        <div className="p-4 border-t border-slate-100 dark:border-brand-surface flex justify-end bg-slate-50/50 dark:bg-brand-deep">
+        <div className="p-4 border-t border-neutral-100 dark:border-brand-surface flex justify-end bg-neutral-50/50 dark:bg-brand-deep">
           <Button
             variant="ghost"
             size="sm"

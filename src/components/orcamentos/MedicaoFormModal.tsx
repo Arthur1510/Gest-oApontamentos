@@ -295,19 +295,19 @@ export function MedicaoFormModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs animate-in fade-in-0">
-      <div className="bg-white dark:bg-brand rounded-2xl border border-slate-200 dark:border-brand-surface max-w-lg w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-neutral-900/60 backdrop-blur-xs animate-in fade-in-0">
+      <div className="bg-white dark:bg-brand rounded-2xl border border-neutral-200 dark:border-brand-surface max-w-lg w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
         {/* Header */}
-        <div className="p-5 border-b border-slate-100 dark:border-brand-surface flex items-center justify-between bg-slate-50/50 dark:bg-brand-deep">
+        <div className="p-5 border-b border-neutral-100 dark:border-brand-surface flex items-center justify-between bg-neutral-50/50 dark:bg-brand-deep">
           <div className="flex items-center gap-2.5">
             <div className="p-2 rounded-xl bg-brand-accent/15 text-brand-accent dark:text-brand-accent-light">
               <Calendar className="h-5 w-5" />
             </div>
             <div>
-              <h3 className="font-extrabold text-slate-900 dark:text-white text-base">
+              <h3 className="font-extrabold text-neutral-900 dark:text-white text-base">
                 {medicaoParaEditar ? 'Editar Medição / Etapa' : 'Nova Medição / Etapa'}
               </h3>
-              <p className="text-xs text-slate-500 dark:text-slate-400">
+              <p className="text-xs text-neutral-500 dark:text-neutral-400">
                 Acompanhamento e registro de medição de serviço
               </p>
             </div>
@@ -317,7 +317,7 @@ export function MedicaoFormModal({
             variant="ghost"
             size="icon"
             onClick={onClose}
-            className="h-8 w-8 text-slate-400 hover:text-slate-900 dark:hover:text-white"
+            className="h-8 w-8 text-neutral-400 hover:text-neutral-900 dark:hover:text-white"
           >
             <X className="h-4 w-4" />
           </Button>
@@ -327,13 +327,13 @@ export function MedicaoFormModal({
         <form onSubmit={handleSubmit} className="p-5 overflow-y-auto space-y-4">
           {/* Selecionar Contrato */}
           <div>
-            <label className="text-xs font-semibold text-slate-700 dark:text-slate-300 block mb-1">
+            <label className="text-xs font-semibold text-neutral-700 dark:text-neutral-300 block mb-1">
               Contrato Associado *
             </label>
             <select
               value={formData.contrato_id}
               onChange={(e) => handleContratoSelect(e.target.value)}
-              className="w-full text-xs font-semibold px-3 py-2 rounded-xl bg-slate-50 dark:bg-brand-surface border border-slate-200 dark:border-brand-surface text-slate-800 dark:text-slate-100 h-9"
+              className="w-full text-xs font-semibold px-3 py-2 rounded-xl bg-neutral-50 dark:bg-brand-surface border border-neutral-200 dark:border-brand-surface text-neutral-800 dark:text-neutral-100 h-9"
               required
             >
               {contratos.map((c) => (
@@ -346,16 +346,16 @@ export function MedicaoFormModal({
 
           {/* Card Detalhado do Contrato Selecionado */}
           {contratoSelecionado && (
-            <div className="p-3 rounded-xl bg-slate-50 dark:bg-brand-surface/30 border border-slate-200 dark:border-brand-surface text-xs space-y-2">
-              <div className="flex flex-wrap items-center justify-between gap-1.5 pb-2 border-b border-slate-200/60 dark:border-brand-surface/80">
+            <div className="p-3 rounded-xl bg-neutral-50 dark:bg-brand-surface/30 border border-neutral-200 dark:border-brand-surface text-xs space-y-2">
+              <div className="flex flex-wrap items-center justify-between gap-1.5 pb-2 border-b border-neutral-200/60 dark:border-brand-surface/80">
                 <div className="flex items-center gap-1.5">
-                  <span className="font-extrabold text-slate-900 dark:text-white">
+                  <span className="font-extrabold text-neutral-900 dark:text-white">
                     {contratoSelecionado.empresa}
                   </span>
                   <span className="px-1.5 py-0.5 rounded text-[10px] font-extrabold bg-brand-accent/15 text-brand-accent-hover dark:text-brand-accent-light">
                     {contratoSelecionado.obra}
                   </span>
-                  <span className="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-slate-200/70 dark:bg-brand text-slate-700 dark:text-slate-300">
+                  <span className="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-neutral-200/70 dark:bg-brand text-neutral-700 dark:text-neutral-300">
                     {contratoSelecionado.subdisciplina}
                   </span>
                 </div>
@@ -365,7 +365,7 @@ export function MedicaoFormModal({
                       ? 'bg-rose-500/15 text-rose-600 border-rose-500/30'
                       : contratoSelecionado.status === 'Concluído'
                       ? 'bg-emerald-500/15 text-emerald-600 border-emerald-500/30'
-                      : 'bg-cyan-500/15 text-cyan-700 dark:text-cyan-300 border-cyan-500/30'
+                      : 'bg-neutral-500/15 text-neutral-700 dark:text-neutral-300 border-neutral-500/30'
                   }`}
                 >
                   {contratoSelecionado.status || 'Ativo'}
@@ -374,26 +374,26 @@ export function MedicaoFormModal({
 
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px]">
                 <div>
-                  <span className="text-slate-400 block text-[10px] font-semibold">Valor Vigente:</span>
-                  <span className="font-extrabold text-slate-900 dark:text-white font-mono">
+                  <span className="text-neutral-400 block text-[10px] font-semibold">Valor Vigente:</span>
+                  <span className="font-extrabold text-neutral-900 dark:text-white font-mono">
                     {formatCurrency(contratoSelecionado.valor_contrato)}
                   </span>
                 </div>
                 <div>
-                  <span className="text-slate-400 block text-[10px] font-semibold">Valor Original:</span>
-                  <span className="font-medium text-slate-600 dark:text-slate-300 font-mono">
+                  <span className="text-neutral-400 block text-[10px] font-semibold">Valor Original:</span>
+                  <span className="font-medium text-neutral-600 dark:text-neutral-300 font-mono">
                     {formatCurrency(contratoSelecionado.valor_original ?? contratoSelecionado.valor_contrato)}
                   </span>
                 </div>
                 <div>
-                  <span className="text-slate-400 block text-[10px] font-semibold">Total Aditivos:</span>
+                  <span className="text-neutral-400 block text-[10px] font-semibold">Total Aditivos:</span>
                   <span
                     className={`font-mono font-medium ${
                       (contratoSelecionado.valor_aditivos || 0) > 0
-                        ? 'text-cyan-600 dark:text-cyan-400 font-bold'
+                        ? 'text-neutral-600 dark:text-neutral-400 font-bold'
                         : (contratoSelecionado.valor_aditivos || 0) < 0
                         ? 'text-rose-600 dark:text-rose-400 font-bold'
-                        : 'text-slate-500'
+                        : 'text-neutral-500'
                     }`}
                   >
                     {(contratoSelecionado.valor_aditivos || 0) > 0 ? '+' : ''}
@@ -401,7 +401,7 @@ export function MedicaoFormModal({
                   </span>
                 </div>
                 <div>
-                  <span className="text-slate-400 block text-[10px] font-semibold">Saldo a Medir:</span>
+                  <span className="text-neutral-400 block text-[10px] font-semibold">Saldo a Medir:</span>
                   <span className="font-extrabold text-emerald-600 dark:text-emerald-400 font-mono">
                     {formatCurrency(contratoSelecionado.saldo_a_medir)}
                   </span>
@@ -421,14 +421,14 @@ export function MedicaoFormModal({
 
           {/* Etapa / Descrição do Marco */}
           <div>
-            <label className="text-xs font-semibold text-slate-700 dark:text-slate-300 block mb-1">
+            <label className="text-xs font-semibold text-neutral-700 dark:text-neutral-300 block mb-1">
               Etapa / Descrição do Marco *
             </label>
             <Input
               value={formData.etapa}
               onChange={(e) => setFormData({ ...formData, etapa: e.target.value })}
               placeholder="Ex: Emissão inicial EP, 1º Comunique-se, etc."
-              className="text-xs h-9 rounded-xl bg-slate-50 dark:bg-brand-surface"
+              className="text-xs h-9 rounded-xl bg-neutral-50 dark:bg-brand-surface"
               required
             />
           </div>
@@ -438,10 +438,10 @@ export function MedicaoFormModal({
             <div className="grid grid-cols-2 gap-3">
               <div>
                 <div className="flex items-center justify-between mb-1">
-                  <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+                  <label className="text-xs font-semibold text-neutral-700 dark:text-neutral-300">
                     Percentual da Etapa (%) *
                   </label>
-                  <span className="text-[10px] text-slate-400 flex items-center gap-0.5">
+                  <span className="text-[10px] text-neutral-400 flex items-center gap-0.5">
                     <ArrowRightLeft className="h-2.5 w-2.5" /> Sincronizado
                   </span>
                 </div>
@@ -453,10 +453,10 @@ export function MedicaoFormModal({
                     max="100"
                     value={formData.percentual || ''}
                     onChange={(e) => handlePercentualChange(parseFloat(e.target.value) || 0)}
-                    className="pr-7 text-xs h-9 rounded-xl bg-slate-50 dark:bg-brand-surface font-bold"
+                    className="pr-7 text-xs h-9 rounded-xl bg-neutral-50 dark:bg-brand-surface font-bold"
                     required
                   />
-                  <span className="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-400">
+                  <span className="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-bold text-neutral-400">
                     %
                   </span>
                 </div>
@@ -464,15 +464,15 @@ export function MedicaoFormModal({
 
               <div>
                 <div className="flex items-center justify-between mb-1">
-                  <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+                  <label className="text-xs font-semibold text-neutral-700 dark:text-neutral-300">
                     Valor da Medição (R$) *
                   </label>
-                  <span className="text-[10px] text-slate-400 flex items-center gap-0.5">
+                  <span className="text-[10px] text-neutral-400 flex items-center gap-0.5">
                     <ArrowRightLeft className="h-2.5 w-2.5" /> Sincronizado
                   </span>
                 </div>
                 <div className="relative">
-                  <span className="absolute left-3 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-400">
+                  <span className="absolute left-3 top-1/2 -translate-y-1/2 text-xs font-bold text-neutral-400">
                     R$
                   </span>
                   <Input
@@ -481,7 +481,7 @@ export function MedicaoFormModal({
                     min="0"
                     value={formData.valor_medicao || ''}
                     onChange={(e) => handleValorChange(parseFloat(e.target.value) || 0)}
-                    className="pl-9 text-xs h-9 rounded-xl bg-slate-50 dark:bg-brand-surface font-bold"
+                    className="pl-9 text-xs h-9 rounded-xl bg-neutral-50 dark:bg-brand-surface font-bold"
                     required
                   />
                 </div>
@@ -490,13 +490,13 @@ export function MedicaoFormModal({
 
             {/* Linha explicativa da base de cálculo */}
             {contratoSelecionado && contratoSelecionado.valor_contrato > 0 && (
-              <div className="p-2 rounded-xl bg-cyan-50/60 dark:bg-brand-accent/10 border border-cyan-200/60 dark:border-brand-accent/20 text-[11px] text-cyan-900 dark:text-cyan-200 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+              <div className="p-2 rounded-xl bg-neutral-50/60 dark:bg-brand-accent/10 border border-neutral-200/60 dark:border-brand-accent/20 text-[11px] text-neutral-900 dark:text-neutral-200 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
                 <span className="flex items-center gap-1.5 font-medium">
                   <Info className="h-3.5 w-3.5 text-brand-accent shrink-0" />
                   Base de cálculo: <b>{formatCurrency(contratoSelecionado.valor_contrato)}</b> (Valor Vigente Atual)
                 </span>
                 {(contratoSelecionado.valor_aditivos || 0) !== 0 && (
-                  <span className="text-[10px] text-cyan-700 dark:text-cyan-300 font-semibold">
+                  <span className="text-[10px] text-neutral-700 dark:text-neutral-300 font-semibold">
                     Reflete aditivos ({formatCurrency(contratoSelecionado.valor_aditivos || 0)})
                   </span>
                 )}
@@ -519,26 +519,26 @@ export function MedicaoFormModal({
           {/* Datas */}
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="text-xs font-semibold text-slate-700 dark:text-slate-300 block mb-1">
+              <label className="text-xs font-semibold text-neutral-700 dark:text-neutral-300 block mb-1">
                 Data Prevista
               </label>
               <Input
                 type="date"
                 value={formData.data_prevista}
                 onChange={(e) => handleDataChange(e.target.value, formData.data_medicao, formData.status)}
-                className="text-xs h-9 rounded-xl bg-slate-50 dark:bg-brand-surface"
+                className="text-xs h-9 rounded-xl bg-neutral-50 dark:bg-brand-surface"
               />
             </div>
 
             <div>
-              <label className="text-xs font-semibold text-slate-700 dark:text-slate-300 block mb-1">
+              <label className="text-xs font-semibold text-neutral-700 dark:text-neutral-300 block mb-1">
                 Data Medição (Realizada)
               </label>
               <Input
                 type="date"
                 value={formData.data_medicao}
                 onChange={(e) => handleDataChange(formData.data_prevista, e.target.value, formData.status)}
-                className="text-xs h-9 rounded-xl bg-slate-50 dark:bg-brand-surface"
+                className="text-xs h-9 rounded-xl bg-neutral-50 dark:bg-brand-surface"
               />
             </div>
           </div>
@@ -546,7 +546,7 @@ export function MedicaoFormModal({
           {/* Status e Mês de Competência */}
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="text-xs font-semibold text-slate-700 dark:text-slate-300 block mb-1">
+              <label className="text-xs font-semibold text-neutral-700 dark:text-neutral-300 block mb-1">
                 Status da Medição
               </label>
               <select
@@ -555,7 +555,7 @@ export function MedicaoFormModal({
                   const newSt = e.target.value as StatusMedicao;
                   handleDataChange(formData.data_prevista, formData.data_medicao, newSt);
                 }}
-                className="w-full text-xs font-semibold px-3 py-2 rounded-xl bg-slate-50 dark:bg-brand-surface border border-slate-200 dark:border-brand-surface text-slate-800 dark:text-slate-100 h-9"
+                className="w-full text-xs font-semibold px-3 py-2 rounded-xl bg-neutral-50 dark:bg-brand-surface border border-neutral-200 dark:border-brand-surface text-neutral-800 dark:text-neutral-100 h-9"
               >
                 {STATUS_MEDICAO_OPCOES.map((st) => (
                   <option key={st} value={st}>
@@ -566,14 +566,14 @@ export function MedicaoFormModal({
             </div>
 
             <div>
-              <label className="text-xs font-semibold text-slate-700 dark:text-slate-300 block mb-1">
+              <label className="text-xs font-semibold text-neutral-700 dark:text-neutral-300 block mb-1">
                 Mês Competência (AA/MM)
               </label>
               <Input
                 value={formData.mes_competencia}
                 onChange={(e) => setFormData({ ...formData, mes_competencia: e.target.value })}
                 placeholder="Ex: 26/03"
-                className="text-xs h-9 rounded-xl bg-slate-50 dark:bg-brand-surface"
+                className="text-xs h-9 rounded-xl bg-neutral-50 dark:bg-brand-surface"
               />
               <div className="flex flex-wrap items-center gap-1.5 mt-1">
                 {formData.data_prevista && (
@@ -607,13 +607,13 @@ export function MedicaoFormModal({
                       const p = formData.data_medicao.split('-');
                       if (p.length >= 2) setFormData((prev) => ({ ...prev, mes_competencia: `${p[0].slice(-2)}/${p[1]}` }));
                     }}
-                    className="text-[10px] text-slate-500 hover:underline"
+                    className="text-[10px] text-neutral-500 hover:underline"
                   >
                     Usar mês medição ({formData.data_medicao.slice(2, 4)}/{formData.data_medicao.slice(5, 7)})
                   </button>
                 )}
               </div>
-              <p className="text-[10px] text-slate-400 dark:text-slate-500 mt-1 leading-tight">
+              <p className="text-[10px] text-neutral-400 dark:text-neutral-500 mt-1 leading-tight">
                 Agrupador na Curva S: para <b>Fluxo de Caixa (Desembolso)</b>, use o mês do pagamento. Para <b>Avanço Físico</b>, use o mês medido. Se vazio, deduz automaticamente.
               </p>
             </div>
@@ -622,32 +622,32 @@ export function MedicaoFormModal({
           {/* NF e Data de Pagamento */}
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="text-xs font-semibold text-slate-700 dark:text-slate-300 block mb-1">
+              <label className="text-xs font-semibold text-neutral-700 dark:text-neutral-300 block mb-1">
                 Nota Fiscal (NF)
               </label>
               <Input
                 value={formData.nf}
                 onChange={(e) => setFormData({ ...formData, nf: e.target.value })}
                 placeholder="Ex: 457"
-                className="text-xs h-9 rounded-xl bg-slate-50 dark:bg-brand-surface"
+                className="text-xs h-9 rounded-xl bg-neutral-50 dark:bg-brand-surface"
               />
             </div>
 
             <div>
-              <label className="text-xs font-semibold text-slate-700 dark:text-slate-300 block mb-1">
+              <label className="text-xs font-semibold text-neutral-700 dark:text-neutral-300 block mb-1">
                 Data do Pagamento
               </label>
               <Input
                 type="date"
                 value={formData.data_pagamento}
                 onChange={(e) => handleDataPagamentoChange(e.target.value)}
-                className="text-xs h-9 rounded-xl bg-slate-50 dark:bg-brand-surface"
+                className="text-xs h-9 rounded-xl bg-neutral-50 dark:bg-brand-surface"
               />
             </div>
           </div>
 
           {/* Botões */}
-          <div className="flex items-center justify-end gap-2 pt-4 border-t border-slate-100 dark:border-brand-surface">
+          <div className="flex items-center justify-end gap-2 pt-4 border-t border-neutral-100 dark:border-brand-surface">
             <Button
               type="button"
               variant="outline"

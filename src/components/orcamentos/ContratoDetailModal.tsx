@@ -203,17 +203,17 @@ export function ContratoDetailModal({
   const aditivos = contrato.aditivos || [];
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-900/60 backdrop-blur-xs animate-in fade-in-0">
-      <div className="bg-white dark:bg-brand rounded-2xl border border-slate-200 dark:border-brand-surface max-w-4xl w-full max-h-[92vh] flex flex-col shadow-2xl overflow-hidden">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-neutral-900/60 backdrop-blur-xs animate-in fade-in-0">
+      <div className="bg-white dark:bg-brand rounded-2xl border border-neutral-200 dark:border-brand-surface max-w-4xl w-full max-h-[92vh] flex flex-col shadow-2xl overflow-hidden">
         {/* Header */}
-        <div className="p-4 sm:p-5 border-b border-slate-100 dark:border-brand-surface flex items-start sm:items-center justify-between gap-3 bg-slate-50/70 dark:bg-brand-deep">
+        <div className="p-4 sm:p-5 border-b border-neutral-100 dark:border-brand-surface flex items-start sm:items-center justify-between gap-3 bg-neutral-50/70 dark:bg-brand-deep">
           <div className="flex items-start sm:items-center gap-3">
             <div className="p-2.5 rounded-xl bg-brand-accent/15 text-brand-accent dark:text-brand-accent-light shrink-0 mt-0.5 sm:mt-0">
               <Briefcase className="h-5 w-5" />
             </div>
             <div>
               <div className="flex flex-wrap items-center gap-2">
-                <span className="font-mono text-xs px-2 py-0.5 rounded bg-slate-200 dark:bg-brand-surface font-bold text-slate-800 dark:text-slate-100">
+                <span className="font-mono text-xs px-2 py-0.5 rounded bg-neutral-200 dark:bg-brand-surface font-bold text-neutral-800 dark:text-neutral-100">
                   {contrato.id}
                 </span>
                 <span className={`px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase ${statusColor.bg} ${statusColor.text} border ${statusColor.border}`}>
@@ -223,11 +223,11 @@ export function ContratoDetailModal({
                   {contrato.categoria || 'Projeto'}
                 </span>
               </div>
-              <h3 className="font-black text-slate-900 dark:text-white text-base sm:text-lg break-words mt-1 leading-tight">
+              <h3 className="font-black text-neutral-900 dark:text-white text-base sm:text-lg break-words mt-1 leading-tight">
                 {contrato.empresa}
               </h3>
-              <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5 break-words">
-                Obra: <strong className="text-slate-700 dark:text-slate-200">{contrato.obra}</strong> | {contrato.disciplina} • {contrato.subdisciplina} {contrato.num_sienge ? `| Nº Sienge: ${contrato.num_sienge}` : ''}
+              <p className="text-xs text-neutral-500 dark:text-neutral-400 mt-0.5 break-words">
+                Obra: <strong className="text-neutral-700 dark:text-neutral-200">{contrato.obra}</strong> | {contrato.disciplina} • {contrato.subdisciplina} {contrato.num_sienge ? `| Nº Sienge: ${contrato.num_sienge}` : ''}
               </p>
             </div>
           </div>
@@ -237,7 +237,7 @@ export function ContratoDetailModal({
               variant="ghost"
               size="icon"
               onClick={onClose}
-              className="h-8 w-8 text-slate-400 hover:text-slate-900 dark:hover:text-white rounded-xl"
+              className="h-8 w-8 text-neutral-400 hover:text-neutral-900 dark:hover:text-white rounded-xl"
             >
               <X className="h-4 w-4" />
             </Button>
@@ -270,12 +270,12 @@ export function ContratoDetailModal({
         )}
 
         {/* Resumo Financeiro do Contrato */}
-        <div className="p-3.5 sm:p-5 border-b border-slate-100 dark:border-brand-surface grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3 bg-white dark:bg-brand">
-          <div className="p-3 rounded-xl bg-slate-50 dark:bg-brand-surface">
-            <span className="text-[10px] font-bold uppercase text-slate-500 dark:text-slate-400 block">
+        <div className="p-3.5 sm:p-5 border-b border-neutral-100 dark:border-brand-surface grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3 bg-white dark:bg-brand">
+          <div className="p-3 rounded-xl bg-neutral-50 dark:bg-brand-surface">
+            <span className="text-[10px] font-bold uppercase text-neutral-500 dark:text-neutral-400 block">
               Valor Vigente
             </span>
-            <span className="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white block mt-0.5 font-mono">
+            <span className="text-sm sm:text-base font-extrabold text-neutral-900 dark:text-white block mt-0.5 font-mono">
               {formatCurrency(contrato.valor_contrato)}
             </span>
             {aditivos.length > 0 && (
@@ -302,7 +302,7 @@ export function ContratoDetailModal({
             </span>
           </div>
 
-          <div className="p-3 rounded-xl bg-purple-500/10 text-purple-700 dark:text-purple-400">
+          <div className="p-3 rounded-xl bg-neutral-500/10 text-neutral-700 dark:text-neutral-400">
             <span className="text-[10px] font-bold uppercase block opacity-80">
               Saldo a Medir
             </span>
@@ -331,7 +331,7 @@ export function ContratoDetailModal({
 
         {/* Barra de Progresso Físico */}
         <div className="px-3.5 sm:px-5 pt-3">
-          <div className="w-full bg-slate-100 dark:bg-brand-surface h-2 rounded-full overflow-hidden">
+          <div className="w-full bg-neutral-100 dark:bg-brand-surface h-2 rounded-full overflow-hidden">
             <div
               className={`h-full transition-all duration-300 ${
                 pct >= 1 ? 'bg-emerald-500' : 'bg-brand-accent'
@@ -342,7 +342,7 @@ export function ContratoDetailModal({
         </div>
 
         {/* Navegação entre Abas do Contrato */}
-        <div className="px-3.5 sm:px-5 pt-3 border-b border-slate-200 dark:border-brand-surface flex items-center justify-between gap-2">
+        <div className="px-3.5 sm:px-5 pt-3 border-b border-neutral-200 dark:border-brand-surface flex items-center justify-between gap-2">
           <div className="flex items-center gap-2">
             <button
               type="button"
@@ -350,7 +350,7 @@ export function ContratoDetailModal({
               className={`pb-2 text-xs font-bold border-b-2 transition-all ${
                 activeTab === 'medicoes'
                   ? 'border-brand-accent text-brand-accent'
-                  : 'border-transparent text-slate-500 hover:text-slate-900 dark:hover:text-white'
+                  : 'border-transparent text-neutral-500 hover:text-neutral-900 dark:hover:text-white'
               }`}
             >
               Medições & Etapas ({medicoesDoContrato.length})
@@ -361,7 +361,7 @@ export function ContratoDetailModal({
               className={`pb-2 text-xs font-bold border-b-2 transition-all flex items-center gap-1.5 ${
                 activeTab === 'aditivos'
                   ? 'border-brand-accent text-brand-accent'
-                  : 'border-transparent text-slate-500 hover:text-slate-900 dark:hover:text-white'
+                  : 'border-transparent text-neutral-500 hover:text-neutral-900 dark:hover:text-white'
               }`}
             >
               <FilePlus2 className="h-3.5 w-3.5" />
@@ -375,7 +375,7 @@ export function ContratoDetailModal({
                 size="sm"
                 variant="outline"
                 onClick={() => onAbrirAditivo(contrato)}
-                className="text-xs h-7 rounded-lg gap-1 border-slate-200 dark:border-brand-surface"
+                className="text-xs h-7 rounded-lg gap-1 border-neutral-200 dark:border-brand-surface"
               >
                 <FilePlus2 className="h-3 w-3 text-brand-accent" /> + Aditivo
               </Button>
@@ -389,7 +389,7 @@ export function ContratoDetailModal({
                 className={`text-xs h-7 rounded-lg gap-1 ${
                   isDistratado
                     ? 'border-rose-400 text-rose-600'
-                    : 'border-slate-200 dark:border-brand-surface text-slate-600 hover:text-rose-600'
+                    : 'border-neutral-200 dark:border-brand-surface text-neutral-600 hover:text-rose-600'
                 }`}
               >
                 <FileX2 className="h-3 w-3 text-rose-500" /> {isDistratado ? 'Ver Distrato' : 'Distrato'}
@@ -405,13 +405,13 @@ export function ContratoDetailModal({
             <div className="space-y-3">
               <div className="flex items-center justify-between gap-2 flex-wrap">
                 <div className="flex items-center gap-2">
-                  <span className="text-xs font-bold text-slate-600 dark:text-slate-300">
+                  <span className="text-xs font-bold text-neutral-600 dark:text-neutral-300">
                     Histórico de Etapas Cadastradas
                   </span>
                   <button
                     type="button"
                     onClick={() => setSortDirection((prev) => (prev === 'asc' ? 'desc' : 'asc'))}
-                    className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-semibold text-slate-700 dark:text-slate-200 bg-slate-100 hover:bg-slate-200 dark:bg-brand-surface dark:hover:bg-brand-surface-hover transition-colors border border-slate-200 dark:border-slate-700 cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-semibold text-neutral-700 dark:text-neutral-200 bg-neutral-100 hover:bg-neutral-200 dark:bg-brand-surface dark:hover:bg-brand-surface-hover transition-colors border border-neutral-200 dark:border-neutral-700 cursor-pointer"
                     title={`Ordenado por data cronológica (${sortDirection === 'asc' ? 'mais antigas primeiro' : 'mais recentes primeiro'}). Clique para inverter.`}
                   >
                     <ArrowUpDown className="h-3 w-3 text-brand-accent" />
@@ -432,7 +432,7 @@ export function ContratoDetailModal({
               </div>
 
               {medicoesDoContrato.length === 0 ? (
-                <div className="p-8 text-center text-xs text-slate-400 border border-dashed border-slate-200 dark:border-brand-surface rounded-xl space-y-2">
+                <div className="p-8 text-center text-xs text-neutral-400 border border-dashed border-neutral-200 dark:border-brand-surface rounded-xl space-y-2">
                   <p>Nenhuma etapa ou medição cadastrada para este contrato ainda.</p>
                   {!isDistratado && (
                     <Button
@@ -445,9 +445,9 @@ export function ContratoDetailModal({
                   )}
                 </div>
               ) : (
-                <div className="overflow-x-auto rounded-xl border border-slate-200 dark:border-brand-surface">
+                <div className="overflow-x-auto rounded-xl border border-neutral-200 dark:border-brand-surface">
                   <table className="w-full text-xs text-left">
-                    <thead className="bg-slate-50 dark:bg-brand-surface text-slate-600 dark:text-slate-300 font-bold border-b border-slate-200 dark:border-brand-surface">
+                    <thead className="bg-neutral-50 dark:bg-brand-surface text-neutral-600 dark:text-neutral-300 font-bold border-b border-neutral-200 dark:border-brand-surface">
                       <tr>
                         <th className="py-2.5 px-3">Etapa / Descrição</th>
                         <th className="py-2.5 px-3 text-center">% Etapa</th>
@@ -478,26 +478,26 @@ export function ContratoDetailModal({
                         <th className="py-2.5 px-3 text-center">Ação</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-slate-100 dark:divide-brand-surface/60 text-slate-700 dark:text-slate-200">
+                    <tbody className="divide-y divide-neutral-100 dark:divide-brand-surface/60 text-neutral-700 dark:text-neutral-200">
                       {medicoesDoContrato.map((m) => {
                         const mStatusColor = STATUS_MEDICAO_COLORS[m.status] || {
-                          bg: 'bg-slate-100',
-                          text: 'text-slate-600',
-                          border: 'border-slate-300',
+                          bg: 'bg-neutral-100',
+                          text: 'text-neutral-600',
+                          border: 'border-neutral-300',
                         };
 
                         return (
-                          <tr key={m.id} className="hover:bg-slate-50 dark:hover:bg-brand-surface/30 transition-colors">
-                            <td className="py-2 px-3 font-semibold text-slate-900 dark:text-white max-w-[220px] break-words">
+                          <tr key={m.id} className="hover:bg-neutral-50 dark:hover:bg-brand-surface/30 transition-colors">
+                            <td className="py-2 px-3 font-semibold text-neutral-900 dark:text-white max-w-[220px] break-words">
                               {m.etapa}
                             </td>
-                            <td className="py-2 px-3 text-center font-bold text-slate-700 dark:text-slate-300 font-mono">
+                            <td className="py-2 px-3 text-center font-bold text-neutral-700 dark:text-neutral-300 font-mono">
                               {formatPercent(m.percentual)}
                             </td>
-                            <td className="py-2 px-3 text-right font-bold text-slate-900 dark:text-white font-mono whitespace-nowrap">
+                            <td className="py-2 px-3 text-right font-bold text-neutral-900 dark:text-white font-mono whitespace-nowrap">
                               {formatCurrency(m.valor_medicao)}
                             </td>
-                            <td className="py-2 px-3 text-slate-500 dark:text-slate-400 whitespace-nowrap">
+                            <td className="py-2 px-3 text-neutral-500 dark:text-neutral-400 whitespace-nowrap">
                               {formatDateBR(m.data_prevista)}
                             </td>
                             <td className="py-2 px-3 font-medium whitespace-nowrap">
@@ -510,14 +510,14 @@ export function ContratoDetailModal({
                                     m.status === 'Pago'
                                       ? 'text-emerald-600 dark:text-emerald-400 font-semibold'
                                       : m.status === 'A Pagar'
-                                      ? 'text-indigo-600 dark:text-indigo-400 font-semibold'
-                                      : 'text-slate-700 dark:text-slate-200'
+                                      ? 'text-neutral-600 dark:text-neutral-400 font-semibold'
+                                      : 'text-neutral-700 dark:text-neutral-200'
                                   }
                                 >
                                   {formatDateBR(m.data_pagamento)}
                                 </span>
                               ) : (
-                                <span className="text-slate-400 dark:text-slate-500">-</span>
+                                <span className="text-neutral-400 dark:text-neutral-500">-</span>
                               )}
                             </td>
                             <td className="py-2 px-3 text-center">
@@ -527,7 +527,7 @@ export function ContratoDetailModal({
                                 {m.status}
                               </span>
                             </td>
-                            <td className="py-2 px-3 font-mono text-slate-500">
+                            <td className="py-2 px-3 font-mono text-neutral-500">
                               {m.nf || '-'}
                             </td>
                             <td className="py-2 px-3 text-center">
@@ -552,7 +552,7 @@ export function ContratoDetailModal({
           {activeTab === 'aditivos' && (
             <div className="space-y-3">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-bold text-slate-600 dark:text-slate-300">
+                <span className="text-xs font-bold text-neutral-600 dark:text-neutral-300">
                   Termos Aditivos Registrados ({aditivos.length})
                 </span>
                 {onAbrirAditivo && !isDistratado && (
@@ -567,7 +567,7 @@ export function ContratoDetailModal({
               </div>
 
               {aditivos.length === 0 ? (
-                <div className="p-8 text-center text-xs text-slate-400 border border-dashed border-slate-200 dark:border-brand-surface rounded-xl space-y-2">
+                <div className="p-8 text-center text-xs text-neutral-400 border border-dashed border-neutral-200 dark:border-brand-surface rounded-xl space-y-2">
                   <p>Nenhum termo aditivo lançado para este contrato.</p>
                   <p className="text-[11px] opacity-75">
                     Utilize aditivos para registrar acréscimos ou supressões de valor, alteração de prazo ou escopo contratual.
@@ -578,26 +578,26 @@ export function ContratoDetailModal({
                   {aditivos.map((a) => (
                     <div
                       key={a.id}
-                      className="p-3.5 rounded-xl border border-slate-200 dark:border-brand-surface bg-slate-50/60 dark:bg-brand-surface/30 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs"
+                      className="p-3.5 rounded-xl border border-neutral-200 dark:border-brand-surface bg-neutral-50/60 dark:bg-brand-surface/30 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs"
                     >
                       <div className="space-y-1 flex-1">
                         <div className="flex flex-wrap items-center gap-2">
-                          <span className="font-mono text-[10px] px-2 py-0.5 rounded bg-slate-200 dark:bg-brand-surface font-bold">
+                          <span className="font-mono text-[10px] px-2 py-0.5 rounded bg-neutral-200 dark:bg-brand-surface font-bold">
                             Aditivo #{a.numero}
                           </span>
                           <span className="px-2 py-0.5 rounded bg-brand-accent/15 text-brand-accent-hover dark:text-brand-accent-light text-[10px] font-bold">
                             Tipo: {a.tipo}
                           </span>
-                          <span className="text-slate-400 text-[11px]">
+                          <span className="text-neutral-400 text-[11px]">
                             Data: {formatDateBR(a.data)}
                           </span>
                           {a.novo_prazo && (
-                            <span className="text-purple-600 dark:text-purple-400 font-semibold text-[11px]">
+                            <span className="text-neutral-600 dark:text-neutral-400 font-semibold text-[11px]">
                               Novo Prazo: {formatDateBR(a.novo_prazo)}
                             </span>
                           )}
                         </div>
-                        <p className="text-slate-700 dark:text-slate-200 font-medium break-words mt-1">
+                        <p className="text-neutral-700 dark:text-neutral-200 font-medium break-words mt-1">
                           {a.descricao}
                         </p>
                       </div>
@@ -605,7 +605,7 @@ export function ContratoDetailModal({
                       <div className="flex items-center gap-3 shrink-0 self-end sm:self-center">
                         {a.valor !== 0 && (
                           <div className="text-right">
-                            <span className="text-[10px] text-slate-400 block font-bold">Impacto Valor</span>
+                            <span className="text-[10px] text-neutral-400 block font-bold">Impacto Valor</span>
                             <span className={`font-mono font-extrabold text-sm ${
                               a.valor > 0
                                 ? 'text-emerald-600 dark:text-emerald-400'
@@ -624,7 +624,7 @@ export function ContratoDetailModal({
                                 onExcluirAditivo(contrato.id, a.id);
                               }
                             }}
-                            className="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40 transition-colors"
+                            className="p-1.5 rounded-lg text-neutral-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40 transition-colors"
                             title="Excluir Aditivo"
                           >
                             <Trash2 className="h-4 w-4" />
@@ -640,7 +640,7 @@ export function ContratoDetailModal({
         </div>
 
         {/* Footer */}
-        <div className="p-3.5 sm:p-4 border-t border-slate-100 dark:border-brand-surface flex justify-end bg-slate-50/50 dark:bg-brand-deep">
+        <div className="p-3.5 sm:p-4 border-t border-neutral-100 dark:border-brand-surface flex justify-end bg-neutral-50/50 dark:bg-brand-deep">
           <Button
             variant="outline"
             size="sm"

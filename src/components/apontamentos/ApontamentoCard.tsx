@@ -157,11 +157,11 @@ export function ApontamentoCard({
 
         <CardContent className="space-y-3 pb-3">
           {/* Rota Disciplina Origem -> Destinos */}
-          <div className="flex flex-wrap items-center gap-1.5 text-xs font-medium text-slate-700 dark:text-slate-200 bg-slate-100/80 dark:bg-brand-surface/70 px-3 py-1.5 rounded-lg border border-slate-200/60 dark:border-brand-surface">
+          <div className="flex flex-wrap items-center gap-1.5 text-xs font-medium text-neutral-700 dark:text-neutral-200 bg-neutral-100/80 dark:bg-brand-surface/70 px-3 py-1.5 rounded-lg border border-neutral-200/60 dark:border-brand-surface">
             <span className="text-brand-accent-hover dark:text-brand-accent-light font-bold shrink-0">
               {apontamento.disciplina_origem}
             </span>
-            <ArrowRight className="h-3.5 w-3.5 text-slate-400 shrink-0" />
+            <ArrowRight className="h-3.5 w-3.5 text-neutral-400 shrink-0" />
             <div className="flex flex-wrap items-center gap-1">
               {getDisciplinasDestino(apontamento).map((dest) => (
                 <span
@@ -177,7 +177,7 @@ export function ApontamentoCard({
 
           {/* Pavimento e Localização */}
           {(apontamento.pavimento || apontamento.localizacao) && (
-            <div className="flex items-center gap-1.5 text-[11px] font-semibold text-slate-600 dark:text-slate-300 truncate">
+            <div className="flex items-center gap-1.5 text-[11px] font-semibold text-neutral-600 dark:text-neutral-300 truncate">
               <Layers className="h-3 w-3 text-brand-accent shrink-0" />
               <span className="truncate">
                 {[apontamento.pavimento, apontamento.localizacao].filter(Boolean).join(' • ')}
@@ -186,7 +186,7 @@ export function ApontamentoCard({
           )}
 
           {/* Resumo da Descrição */}
-          <p className="text-xs text-slate-600 dark:text-slate-300 line-clamp-2 leading-relaxed">
+          <p className="text-xs text-neutral-600 dark:text-neutral-300 line-clamp-2 leading-relaxed">
             {apontamento.descricao}
           </p>
 
@@ -200,8 +200,8 @@ export function ApontamentoCard({
         </CardContent>
       </div>
 
-      <CardFooter className="flex items-center justify-between pt-3 border-t border-slate-100 dark:border-brand-surface text-xs text-slate-500">
-        <div className="flex items-center gap-1 text-[11px] text-slate-400 dark:text-slate-400">
+      <CardFooter className="flex items-center justify-between pt-3 border-t border-neutral-100 dark:border-brand-surface text-xs text-neutral-500">
+        <div className="flex items-center gap-1 text-[11px] text-neutral-400 dark:text-neutral-400">
           <Calendar className="h-3.5 w-3.5" />
           <span>{formatDate(apontamento.created_at)}</span>
         </div>
@@ -212,7 +212,7 @@ export function ApontamentoCard({
             size="icon"
             onClick={() => onToggleStatus(apontamento)}
             title={apontamento.status === 'Aberto' ? 'Marcar como Resolvido' : 'Reabrir'}
-            className="h-8 w-8 text-slate-600 hover:text-emerald-600 hover:bg-emerald-50 dark:text-slate-300 dark:hover:text-[#34D399] dark:hover:bg-emerald-950/40"
+            className="h-8 w-8 text-neutral-600 hover:text-emerald-600 hover:bg-emerald-50 dark:text-neutral-300 dark:hover:text-[#34D399] dark:hover:bg-emerald-950/40"
           >
             {apontamento.status === 'Aberto' ? (
               <CheckCircle2 className="h-4 w-4" />
@@ -227,7 +227,7 @@ export function ApontamentoCard({
               size="icon"
               onClick={() => onEdit(apontamento)}
               title="Editar Apontamento"
-              className="h-8 w-8 text-slate-600 hover:text-amber-600 hover:bg-amber-50 dark:text-slate-300 dark:hover:text-amber-400 dark:hover:bg-amber-950/40"
+              className="h-8 w-8 text-neutral-600 hover:text-amber-600 hover:bg-amber-50 dark:text-neutral-300 dark:hover:text-amber-400 dark:hover:bg-amber-950/40"
             >
               <Pencil className="h-4 w-4" />
             </Button>
@@ -238,7 +238,7 @@ export function ApontamentoCard({
             size="icon"
             onClick={() => onView(apontamento)}
             title="Ver Detalhes"
-            className="h-8 w-8 text-slate-600 hover:text-brand-accent hover:bg-cyan-50 dark:text-slate-300 dark:hover:text-brand-accent-light dark:hover:bg-brand-surface/60"
+            className="h-8 w-8 text-neutral-600 hover:text-brand-accent hover:bg-neutral-50 dark:text-neutral-300 dark:hover:text-brand-accent-light dark:hover:bg-brand-surface/60"
           >
             <Eye className="h-4 w-4" />
           </Button>
@@ -252,7 +252,7 @@ export function ApontamentoCard({
               }
             }}
             title="Excluir"
-            className="h-8 w-8 text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40"
+            className="h-8 w-8 text-neutral-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40"
           >
             <Trash2 className="h-4 w-4" />
           </Button>
