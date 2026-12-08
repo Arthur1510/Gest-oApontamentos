@@ -1,0 +1,126 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Paleta da marca: valores padrão. Os valores efetivos vêm de src/config/brand.ts
+   e são aplicados como variáveis CSS no <html> (ver src/app/layout.tsx). */
+@theme static {
+  --color-brand-bg: #041A24;
+  --color-brand-deep: #072432;
+  --color-brand: #072B3B;
+  --color-brand-raised: #083042;
+  --color-brand-surface: #0B384D;
+  --color-brand-surface-hover: #0F4761;
+  --color-brand-accent: #00A3C4;
+  --color-brand-accent-hover: #008EA9;
+  --color-brand-accent-light: #00C4EB;
+  --color-brand-secondary: #10B981;
+}
+
+:root {
+  --background: #f8fafc;
+  --foreground: var(--color-brand);
+  --brand-gradient: linear-gradient(90deg, var(--color-brand-accent) 0%, var(--color-brand-secondary) 100%);
+}
+
+.dark {
+  --background: var(--color-brand-bg);
+  --foreground: #f1f5f9;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* Linha assinatura em degradê da marca (destaque ➔ secundária) */
+.brand-gradient-bar {
+  height: 3px;
+  background: var(--brand-gradient);
+  border-radius: 9999px;
+}
+
+.brand-gradient-text {
+  background: var(--brand-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Estilização Responsiva de Listas Suspensas (Select / Option) */
+select option {
+  background-color: #ffffff;
+  color: var(--color-brand);
+  padding: 8px;
+}
+
+.dark select option {
+  background-color: var(--color-brand);
+  color: #f1f5f9;
+}
+
+@media print {
+  html, body {
+    width: 210mm !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    color: var(--color-brand) !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  header, nav, .no-print {
+    display: none !important;
+  }
+
+  .print-area {
+    display: block !important;
+    width: 210mm !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    gap: 0 !important;
+  }
+
+  .print-area > * {
+    margin: 0 !important;
+    padding: 0 !important;
+    gap: 0 !important;
+  }
+
+  /* Folha A4 Padrão com altura e quebra de página estritas */
+  .report-a4-page {
+    width: 210mm !important;
+    height: 296.8mm !important;
+    max-height: 296.8mm !important;
+    min-height: 296.8mm !important;
+    margin: 0 !important;
+    padding: 12mm 11mm !important;
+    box-sizing: border-box !important;
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+    page-break-after: always !important;
+    break-after: page !important;
+    overflow: hidden !important;
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    color: var(--color-brand) !important;
+    border: none !important;
+    box-shadow: none !important;
+  }
+
+  /* Não forçar quebra de página após a última folha para evitar página em branco no final */
+  .report-a4-page:last-child,
+  .print-area > div:last-child .report-a4-page {
+    page-break-after: auto !important;
+    break-after: auto !important;
+  }
+
+  @page {
+    size: A4 portrait;
+    margin: 0mm;
+  }
+}
