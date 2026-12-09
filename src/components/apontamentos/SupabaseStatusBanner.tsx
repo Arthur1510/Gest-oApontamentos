@@ -28,7 +28,8 @@ CREATE TABLE IF NOT EXISTS public.apontamentos (
     titulo VARCHAR(255) NOT NULL,
     descricao TEXT NOT NULL,
     disciplina_origem VARCHAR(100) NOT NULL,
-    disciplina_destino VARCHAR(100) NOT NULL,
+    disciplina_destino VARCHAR(100),
+    disciplinas_destino TEXT[] DEFAULT '{}',
     status VARCHAR(20) NOT NULL DEFAULT 'Aberto' CHECK (status IN ('Aberto', 'Resolvido')),
     prioridade VARCHAR(20) NOT NULL DEFAULT 'Média' CHECK (prioridade IN ('Baixa', 'Média', 'Alta')),
     tipo_conflito VARCHAR(50) NOT NULL DEFAULT 'Conflito Físico',
@@ -53,7 +54,11 @@ BEGIN
     IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name = 'apontamentos' AND column_name = 'localizacao') THEN
         ALTER TABLE public.apontamentos ADD COLUMN localizacao TEXT;
     END IF;
-END $$;`;
+    IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name = 'apontamentos' AND column_name = 'disciplinas_destino') THEN
+        ALTER TABLE public.apontamentos ADD COLUMN disciplinas_destino TEXT[] DEFAULT '{}';
+    END IF;
+END $$;
+UPDATE public.apontamentos SET disciplinas_destino = ARRAY[disciplina_destino] WHERE (disciplinas_destino IS NULL OR cardinality(disciplinas_destino) = 0) AND disciplina_destino IS NOT NULL;`;
 
     navigator.clipboard.writeText(sql);
     setCopied(true);

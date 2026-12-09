@@ -28,7 +28,7 @@ import {
   RotateCcw,
   SlidersHorizontal,
 } from 'lucide-react';
-import { Apontamento, Projeto, DISCIPLINAS_OPCOES, TIPOS_CONFLITO_OPCOES } from '@/types/apontamento';
+import { Apontamento, Projeto, DISCIPLINAS_OPCOES, TIPOS_CONFLITO_OPCOES, getDisciplinasDestino } from '@/types/apontamento';
 import { supabase, isSupabaseConfigured, MOCK_APONTAMENTOS, MOCK_PROJETOS } from '@/lib/supabase/client';
 import { SupabaseStatusBanner } from '@/components/apontamentos/SupabaseStatusBanner';
 import { Button } from '@/components/ui/button';
@@ -256,9 +256,10 @@ export default function RelatoriosPage() {
         selectedDisciplinasOrigem.length === 0 ||
         selectedDisciplinasOrigem.includes(item.disciplina_origem);
 
+      const destinos = getDisciplinasDestino(item);
       const matchesDestino =
         selectedDisciplinasDestino.length === 0 ||
-        selectedDisciplinasDestino.includes(item.disciplina_destino);
+        destinos.some((d) => selectedDisciplinasDestino.includes(d));
 
       const itemTipo = item.tipo_conflito || 'Conflito Físico';
       const matchesTipoConflito =
@@ -1169,12 +1170,14 @@ export default function RelatoriosPage() {
                               </span>
                             </div>
 
-                            {/* Disciplinas Origem -> Destino */}
+                            {/* Disciplinas Origem -> Destinos */}
                             <div className="col-span-5 flex items-center gap-1.5 justify-end truncate">
                               <span className="text-[9px] text-slate-500 font-bold uppercase shrink-0">Disciplinas:</span>
                               <span className="font-extrabold text-[#008EA9] text-[10px] truncate">{apontamento.disciplina_origem}</span>
                               <span className="text-slate-400 font-bold">➔</span>
-                              <span className="font-extrabold text-rose-900 text-[10px] truncate">{apontamento.disciplina_destino}</span>
+                              <span className="font-extrabold text-rose-900 text-[10px] truncate" title={getDisciplinasDestino(apontamento).join(', ')}>
+                                {getDisciplinasDestino(apontamento).join(', ')}
+                              </span>
                             </div>
                           </div>
 

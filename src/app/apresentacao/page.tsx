@@ -22,7 +22,7 @@ import {
   ArrowDown,
   ListOrdered,
 } from 'lucide-react';
-import { Apontamento, Projeto, DISCIPLINAS_OPCOES } from '@/types/apontamento';
+import { Apontamento, Projeto, DISCIPLINAS_OPCOES, getDisciplinasDestino } from '@/types/apontamento';
 import { supabase, isSupabaseConfigured, MOCK_APONTAMENTOS, MOCK_PROJETOS } from '@/lib/supabase/client';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -112,10 +112,11 @@ export default function ResumoExecutivoPage() {
         (Boolean(item.projeto_id) && selectedProjetos.includes(item.projeto_id!));
       const matchesPrioridade =
         selectedPrioridades.length === 0 || selectedPrioridades.includes(item.prioridade);
+      const destinos = getDisciplinasDestino(item);
       const matchesDisciplina =
         selectedDisciplinas.length === 0 ||
         selectedDisciplinas.includes(item.disciplina_origem) ||
-        selectedDisciplinas.includes(item.disciplina_destino);
+        destinos.some((d) => selectedDisciplinas.includes(d));
       const matchesData = matchesDateRange(item.created_at, dataInicio, dataFim);
 
       return matchesProjeto && matchesPrioridade && matchesDisciplina && matchesData;
@@ -645,10 +646,16 @@ export default function ResumoExecutivoPage() {
                           <span className="truncate">{currentApontamento.projetos.nome}</span>
                         </div>
                       )}
-                      <div className="flex items-center gap-2 text-slate-700 dark:text-slate-200 font-medium pt-1 border-t border-slate-100 dark:border-white/10">
+                      <div className="flex flex-wrap items-center gap-1.5 text-slate-700 dark:text-slate-200 font-medium pt-1 border-t border-slate-100 dark:border-white/10">
                         <span className="text-[#008EA9] dark:text-[#00C4EB] font-extrabold">{currentApontamento.disciplina_origem}</span>
                         <ArrowRight className="h-3.5 w-3.5 text-slate-400 shrink-0" />
-                        <span className="text-rose-600 dark:text-rose-400 font-extrabold">{currentApontamento.disciplina_destino}</span>
+                        <div className="flex flex-wrap items-center gap-1">
+                          {getDisciplinasDestino(currentApontamento).map((dest) => (
+                            <span key={dest} className="text-rose-600 dark:text-rose-400 font-extrabold bg-rose-50 dark:bg-rose-950/40 px-1.5 py-0.5 rounded text-[11px] border border-rose-200/50 dark:border-rose-900/50">
+                              {dest}
+                            </span>
+                          ))}
+                        </div>
                       </div>
                       {(currentApontamento.pavimento || currentApontamento.localizacao) && (
                         <div className="flex items-center gap-1.5 text-[11px] font-semibold text-slate-600 dark:text-slate-300 pt-1 border-t border-slate-100 dark:border-white/10 truncate">

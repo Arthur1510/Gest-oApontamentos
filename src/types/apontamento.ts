@@ -34,7 +34,8 @@ export interface Apontamento {
   titulo: string;
   descricao: string;
   disciplina_origem: string;
-  disciplina_destino: string;
+  disciplina_destino?: string;
+  disciplinas_destino: string[];
   status: StatusApontamento;
   prioridade: PrioridadeApontamento;
   tipo_conflito?: TipoConflito;
@@ -62,6 +63,23 @@ export const DISCIPLINAS_OPCOES = [
   'Telecomunicações / Automação',
   'Geral / Outros'
 ] as const;
+
+/**
+ * Retorna as disciplinas de destino de forma segura e resiliente,
+ * dando preferência para o array `disciplinas_destino` e caindo para `disciplina_destino` caso necessário.
+ */
+export function getDisciplinasDestino(apontamento: {
+  disciplinas_destino?: string[] | null;
+  disciplina_destino?: string | null;
+}): string[] {
+  if (Array.isArray(apontamento.disciplinas_destino) && apontamento.disciplinas_destino.length > 0) {
+    return apontamento.disciplinas_destino;
+  }
+  if (apontamento.disciplina_destino) {
+    return [apontamento.disciplina_destino];
+  }
+  return [];
+}
 
 export const SUGESTOES_PAVIMENTOS = [
   'Implantação / Área Externa',

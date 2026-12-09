@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect, useCallback, useMemo } from 'react';
 import { Loader2, Plus, Sparkles, CheckCircle2 } from 'lucide-react';
-import { Apontamento, NovoApontamento, Projeto } from '@/types/apontamento';
+import { Apontamento, NovoApontamento, Projeto, getDisciplinasDestino } from '@/types/apontamento';
 import { supabase, isSupabaseConfigured, MOCK_APONTAMENTOS, MOCK_PROJETOS } from '@/lib/supabase/client';
 import { SupabaseStatusBanner } from '@/components/apontamentos/SupabaseStatusBanner';
 import { ApontamentosHeader } from '@/components/apontamentos/ApontamentosHeader';
@@ -118,7 +118,7 @@ export default function HomePage() {
 
       let usedFallback = false;
 
-      // Se falhar por divergência de schema (ex: coluna pavimento ou localizacao ainda não criada no Supabase)
+      // Se falhar por divergência de schema (ex: coluna pavimento, localizacao ou disciplinas_destino ainda não criada no Supabase)
       if (
         result.error &&
         (result.error.message.includes('column') ||
@@ -127,7 +127,7 @@ export default function HomePage() {
           result.error.code === '42703')
       ) {
         console.warn('Tentativa com payload simplificado devido a colunas pendentes no banco Supabase:', result.error);
-        const { pavimento, localizacao, ...fallbackData } = novoData;
+        const { pavimento, localizacao, disciplinas_destino, ...fallbackData } = novoData;
         result = await supabase
           .from('apontamentos')
           .insert([fallbackData])
@@ -144,6 +144,7 @@ export default function HomePage() {
           ...result.data[0],
           pavimento: result.data[0].pavimento ?? novoData.pavimento,
           localizacao: result.data[0].localizacao ?? novoData.localizacao,
+          disciplinas_destino: result.data[0].disciplinas_destino ?? novoData.disciplinas_destino ?? (novoData.disciplina_destino ? [novoData.disciplina_destino] : []),
         } as Apontamento;
 
         setApontamentos((prev) => [createdItem, ...prev]);
@@ -186,7 +187,7 @@ export default function HomePage() {
           result.error.code === '42703')
       ) {
         console.warn('Tentativa de update com payload simplificado:', result.error);
-        const { pavimento, localizacao, ...fallbackData } = updatedData;
+        const { pavimento, localizacao, disciplinas_destino, ...fallbackData } = updatedData;
         result = await supabase
           .from('apontamentos')
           .update(fallbackData)
@@ -204,6 +205,7 @@ export default function HomePage() {
           ...result.data[0],
           pavimento: result.data[0].pavimento ?? updatedData.pavimento,
           localizacao: result.data[0].localizacao ?? updatedData.localizacao,
+          disciplinas_destino: result.data[0].disciplinas_destino ?? updatedData.disciplinas_destino ?? (updatedData.disciplina_destino ? [updatedData.disciplina_destino] : []),
         } as Apontamento;
 
         setApontamentos((prev) =>
@@ -307,6 +309,8 @@ export default function HomePage() {
     const term = searchTerm.trim().toLowerCase();
 
     const filtered = apontamentos.filter((item) => {
+      const destinos = getDisciplinasDestino(item);
+
       // 1. Busca textual resiliente (título, descrição, projeto, disciplinas ou tipo de conflito)
       const matchesSearch =
         !term ||
@@ -314,7 +318,7 @@ export default function HomePage() {
         (Boolean(item.descricao) && item.descricao.toLowerCase().includes(term)) ||
         (Boolean(item.projetos?.nome) && item.projetos!.nome.toLowerCase().includes(term)) ||
         (Boolean(item.disciplina_origem) && item.disciplina_origem.toLowerCase().includes(term)) ||
-        (Boolean(item.disciplina_destino) && item.disciplina_destino.toLowerCase().includes(term)) ||
+        destinos.some((d) => d.toLowerCase().includes(term)) ||
         (Boolean(item.tipo_conflito) && item.tipo_conflito!.toLowerCase().includes(term));
 
       // 2. Filtro de Status (multi-seleção)
@@ -325,14 +329,14 @@ export default function HomePage() {
       const matchesPrioridade =
         selectedPrioridades.length === 0 || selectedPrioridades.includes(item.prioridade);
 
-      // 4. Filtros de Disciplinas (Origem e Destino)
+      // 4. Filtros de Disciplinas (Origem e Destino com suporte a multi-seleção por interseção)
       const matchesOrigem =
         selectedDisciplinasOrigem.length === 0 ||
         selectedDisciplinasOrigem.includes(item.disciplina_origem);
 
       const matchesDestino =
         selectedDisciplinasDestino.length === 0 ||
-        selectedDisciplinasDestino.includes(item.disciplina_destino);
+        destinos.some((d) => selectedDisciplinasDestino.includes(d));
 
       // 5. Filtro de Tipo de Conflito (multi-seleção)
       const itemTipo = item.tipo_conflito || 'Conflito Físico';
@@ -468,7 +472,7 @@ export default function HomePage() {
                       title: apt.titulo,
                       subtitle:
                         apt.projetos?.nome ||
-                        [apt.disciplina_origem, apt.disciplina_destino].filter(Boolean).join(' → '),
+                        [apt.disciplina_origem, getDisciplinasDestino(apt).join(', ')].filter(Boolean).join(' → '),
                       apontamento: apt,
                     });
                   }

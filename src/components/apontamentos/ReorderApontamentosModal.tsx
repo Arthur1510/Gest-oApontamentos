@@ -17,7 +17,7 @@ import {
 } from 'lucide-react';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
-import { Apontamento } from '@/types/apontamento';
+import { Apontamento, getDisciplinasDestino } from '@/types/apontamento';
 import { SortCriteria, sortApontamentos } from '@/lib/sorting';
 
 interface ReorderApontamentosModalProps {
@@ -203,7 +203,7 @@ export function ReorderApontamentosModal({
                           {item.prioridade}
                         </span>
                         <span className="text-slate-400 text-[10px] truncate">
-                          {item.disciplina_origem} ➔ {item.disciplina_destino}
+                          {item.disciplina_origem} ➔ {getDisciplinasDestino(item).join(', ')}
                         </span>
                       </div>
                     </div>

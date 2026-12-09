@@ -7,7 +7,7 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Textarea } from '@/components/ui/textarea';
 import { Input } from '@/components/ui/input';
-import { Apontamento } from '@/types/apontamento';
+import { Apontamento, getDisciplinasDestino } from '@/types/apontamento';
 import { formatDate } from '@/lib/utils';
 import { supabase, isSupabaseConfigured, uploadImageToClashesBucket } from '@/lib/supabase/client';
 import { compressImage, formatFileSize, rotateImageUrl, rotateImageFile } from '@/lib/image-compression';
@@ -191,7 +191,16 @@ export function ApontamentoDetailModal({
 
   return (
     <Dialog open={isOpen} onOpenChange={(open) => !open && onClose()}>
-      <DialogContent className="sm:max-w-3xl max-h-[90vh] overflow-y-auto">
+      <DialogContent
+        className="sm:max-w-3xl max-h-[90vh] overflow-y-auto"
+        // Enquanto o lightbox estiver aberto, cliques/Esc nele não devem fechar este modal
+        onInteractOutside={(e) => {
+          if (isLightboxOpen) e.preventDefault();
+        }}
+        onEscapeKeyDown={(e) => {
+          if (isLightboxOpen) e.preventDefault();
+        }}
+      >
         <DialogHeader>
           <div className="flex items-center justify-between gap-2 pr-6">
             <div className="flex flex-wrap items-center gap-2">
@@ -237,16 +246,25 @@ export function ApontamentoDetailModal({
 
         {/* Informações da Rota de Disciplina e Localização */}
         <div className="space-y-2">
-          <div className="flex items-center gap-3 bg-slate-50 dark:bg-[#041A24] p-3 rounded-xl border border-slate-200/80 dark:border-[#0B384D] text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-300">
-            <span className="text-slate-500 uppercase text-[11px] font-bold tracking-wider">Origem:</span>
+          <div className="flex flex-wrap items-center gap-3 bg-slate-50 dark:bg-[#041A24] p-3 rounded-xl border border-slate-200/80 dark:border-[#0B384D] text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-300">
+            <span className="text-slate-500 uppercase text-[11px] font-bold tracking-wider shrink-0">Origem:</span>
             <span className="px-2.5 py-1 rounded bg-white dark:bg-[#072B3B] border border-slate-200 dark:border-[#0B384D] shadow-2xs font-extrabold text-[#00A3C4] dark:text-[#00C4EB]">
               {apontamento.disciplina_origem}
             </span>
             <ArrowRight className="h-4 w-4 text-slate-400 shrink-0" />
-            <span className="text-slate-500 uppercase text-[11px] font-bold tracking-wider">Destino:</span>
-            <span className="px-2.5 py-1 rounded bg-white dark:bg-[#072B3B] border border-slate-200 dark:border-[#0B384D] shadow-2xs font-extrabold text-rose-600 dark:text-rose-400">
-              {apontamento.disciplina_destino}
+            <span className="text-slate-500 uppercase text-[11px] font-bold tracking-wider shrink-0">
+              {getDisciplinasDestino(apontamento).length > 1 ? 'Destinos:' : 'Destino:'}
             </span>
+            <div className="flex flex-wrap items-center gap-1.5">
+              {getDisciplinasDestino(apontamento).map((dest) => (
+                <span
+                  key={dest}
+                  className="px-2.5 py-1 rounded bg-white dark:bg-[#072B3B] border border-rose-200 dark:border-rose-900/60 shadow-2xs font-extrabold text-rose-600 dark:text-rose-400"
+                >
+                  {dest}
+                </span>
+              ))}
+            </div>
           </div>
 
           {/* Pavimento e Localização */}
@@ -302,7 +320,7 @@ export function ApontamentoDetailModal({
                     setLightboxTitle(apontamento.titulo);
                     setLightboxSubtitle(
                       apontamento.projetos?.nome ||
-                        [apontamento.disciplina_origem, apontamento.disciplina_destino].filter(Boolean).join(' → ')
+                        [apontamento.disciplina_origem, getDisciplinasDestino(apontamento).join(', ')].filter(Boolean).join(' → ')
                     );
                     setIsLightboxOpen(true);
                   }}
@@ -322,7 +340,7 @@ export function ApontamentoDetailModal({
                 setLightboxTitle(apontamento.titulo);
                 setLightboxSubtitle(
                   apontamento.projetos?.nome ||
-                    [apontamento.disciplina_origem, apontamento.disciplina_destino].filter(Boolean).join(' → ')
+                    [apontamento.disciplina_origem, getDisciplinasDestino(apontamento).join(', ')].filter(Boolean).join(' → ')
                 );
                 setIsLightboxOpen(true);
               }}

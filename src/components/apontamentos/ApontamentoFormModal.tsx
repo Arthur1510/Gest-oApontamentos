@@ -8,7 +8,7 @@ import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Label } from '@/components/ui/label';
 import { SelectNative } from '@/components/ui/select-native';
-import { DISCIPLINAS_OPCOES, NovoApontamento, PrioridadeApontamento, StatusApontamento, Projeto, TipoConflito, TIPOS_CONFLITO_OPCOES, Apontamento, SUGESTOES_PAVIMENTOS } from '@/types/apontamento';
+import { DISCIPLINAS_OPCOES, NovoApontamento, PrioridadeApontamento, StatusApontamento, Projeto, TipoConflito, TIPOS_CONFLITO_OPCOES, Apontamento, SUGESTOES_PAVIMENTOS, getDisciplinasDestino } from '@/types/apontamento';
 import { uploadImageToClashesBucket, supabase, isSupabaseConfigured, MOCK_PROJETOS } from '@/lib/supabase/client';
 import { compressImage, formatFileSize, rotateImageFile, rotateImageUrl } from '@/lib/image-compression';
 
@@ -47,7 +47,7 @@ export function ApontamentoFormModal({
   const [descricao, setDescricao] = useState('');
   const [solucao, setSolucao] = useState('');
   const [disciplinaOrigem, setDisciplinaOrigem] = useState<string>(DISCIPLINAS_OPCOES[0]);
-  const [disciplinaDestino, setDisciplinaDestino] = useState<string>(DISCIPLINAS_OPCOES[1]);
+  const [disciplinasDestino, setDisciplinasDestino] = useState<string[]>([DISCIPLINAS_OPCOES[1]]);
   const [status, setStatus] = useState<StatusApontamento>('Aberto');
   const [prioridade, setPrioridade] = useState<PrioridadeApontamento>('Média');
   const [tipoConflito, setTipoConflito] = useState<TipoConflito>('Conflito Físico');
@@ -96,7 +96,8 @@ export function ApontamentoFormModal({
       setDescricao(apontamentoToEdit.descricao || '');
       setSolucao(apontamentoToEdit.solucao || '');
       setDisciplinaOrigem(apontamentoToEdit.disciplina_origem || DISCIPLINAS_OPCOES[0]);
-      setDisciplinaDestino(apontamentoToEdit.disciplina_destino || DISCIPLINAS_OPCOES[1]);
+      const initialDestinos = getDisciplinasDestino(apontamentoToEdit);
+      setDisciplinasDestino(initialDestinos.length > 0 ? initialDestinos : [DISCIPLINAS_OPCOES[1]]);
       setStatus(apontamentoToEdit.status || 'Aberto');
       setPrioridade(apontamentoToEdit.prioridade || 'Média');
       setTipoConflito(apontamentoToEdit.tipo_conflito || 'Conflito Físico');
@@ -147,7 +148,7 @@ export function ApontamentoFormModal({
       setDescricao('');
       setSolucao('');
       setDisciplinaOrigem(DISCIPLINAS_OPCOES[0]);
-      setDisciplinaDestino(DISCIPLINAS_OPCOES[1]);
+      setDisciplinasDestino([DISCIPLINAS_OPCOES[1]]);
       setStatus('Aberto');
       setPrioridade('Média');
       setTipoConflito('Conflito Físico');
@@ -349,6 +350,31 @@ export function ApontamentoFormModal({
     }
   };
 
+  const handleToggleDestino = (disc: string) => {
+    if (disciplinasDestino.includes(disc)) {
+      if (disciplinasDestino.length <= 1) {
+        setErrorMsg('O apontamento deve possuir pelo menos uma disciplina de destino.');
+        return;
+      }
+      setDisciplinasDestino((prev) => prev.filter((d) => d !== disc));
+      setErrorMsg('');
+    } else {
+      setDisciplinasDestino((prev) => [...prev, disc]);
+      setErrorMsg('');
+    }
+  };
+
+  const handleSelectAllDestinos = () => {
+    setDisciplinasDestino([...DISCIPLINAS_OPCOES]);
+    setErrorMsg('');
+  };
+
+  const handleClearDestinos = () => {
+    const fallback = DISCIPLINAS_OPCOES.find((d) => d !== disciplinaOrigem) || DISCIPLINAS_OPCOES[0];
+    setDisciplinasDestino([fallback]);
+    setErrorMsg('');
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!titulo.trim()) {
@@ -357,6 +383,10 @@ export function ApontamentoFormModal({
     }
     if (!descricao.trim()) {
       setErrorMsg('Por favor, informe a descrição detalhada.');
+      return;
+    }
+    if (disciplinasDestino.length === 0) {
+      setErrorMsg('Por favor, selecione ao menos uma disciplina de destino.');
       return;
     }
 
@@ -413,7 +443,8 @@ export function ApontamentoFormModal({
         descricao: descricao.trim(),
         solucao: solucao.trim() || null,
         disciplina_origem: disciplinaOrigem,
-        disciplina_destino: disciplinaDestino,
+        disciplina_destino: disciplinasDestino[0] || DISCIPLINAS_OPCOES[1],
+        disciplinas_destino: disciplinasDestino,
         status,
         prioridade,
         tipo_conflito: tipoConflito,
@@ -638,50 +669,117 @@ export function ApontamentoFormModal({
             </div>
           </div>
 
-          {/* Disciplina Origem e Destino */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div className="space-y-1.5">
-              <Label htmlFor="disciplina_origem">Disciplina Origem *</Label>
-              <SelectNative
-                id="disciplina_origem"
-                value={disciplinaOrigem}
-                onChange={(e) => setDisciplinaOrigem(e.target.value)}
-              >
-                {DISCIPLINAS_OPCOES.map((d) => (
-                  <option key={`origem-${d}`} value={d}>
-                    {d}
-                  </option>
-                ))}
-              </SelectNative>
+          {/* Seção de Disciplinas e Status */}
+          <div className="space-y-3 p-3.5 rounded-xl bg-slate-50/80 dark:bg-[#041A24]/70 border border-slate-200/80 dark:border-[#0B384D]">
+            {/* Disciplina de Origem e Status Inicial */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className="space-y-1.5">
+                <Label htmlFor="disciplina_origem" className="text-xs font-bold text-[#072B3B] dark:text-slate-200">
+                  Disciplina de Origem * <span className="text-[11px] font-normal text-slate-500">(quem detectou)</span>
+                </Label>
+                <SelectNative
+                  id="disciplina_origem"
+                  value={disciplinaOrigem}
+                  onChange={(e) => setDisciplinaOrigem(e.target.value)}
+                >
+                  {DISCIPLINAS_OPCOES.map((d) => (
+                    <option key={`origem-${d}`} value={d}>
+                      {d}
+                    </option>
+                  ))}
+                </SelectNative>
+              </div>
+
+              <div className="space-y-1.5">
+                <Label htmlFor="status" className="text-xs font-bold text-[#072B3B] dark:text-slate-200">
+                  Status Inicial *
+                </Label>
+                <SelectNative
+                  id="status"
+                  value={status}
+                  onChange={(e) => setStatus(e.target.value as StatusApontamento)}
+                >
+                  <option value="Aberto">Aberto</option>
+                  <option value="Resolvido">Resolvido</option>
+                </SelectNative>
+              </div>
             </div>
 
-            <div className="space-y-1.5">
-              <Label htmlFor="disciplina_destino">Disciplina Destino *</Label>
-              <SelectNative
-                id="disciplina_destino"
-                value={disciplinaDestino}
-                onChange={(e) => setDisciplinaDestino(e.target.value)}
-              >
-                {DISCIPLINAS_OPCOES.map((d) => (
-                  <option key={`destino-${d}`} value={d}>
-                    {d}
-                  </option>
-                ))}
-              </SelectNative>
-            </div>
-          </div>
+            {/* Disciplinas de Destino (Multi-Seleção com Toggle Chips) */}
+            <div className="space-y-2 pt-2 border-t border-slate-200/70 dark:border-[#0B384D]/70">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex items-center gap-2">
+                  <Label className="text-xs font-bold text-[#072B3B] dark:text-slate-200">
+                    Disciplinas de Destino * <span className="text-[11px] font-normal text-slate-500">(interferências / impactadas)</span>
+                  </Label>
+                  <span className="px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-rose-100 text-rose-800 dark:bg-rose-950/80 dark:text-rose-300 border border-rose-300 dark:border-rose-900/60">
+                    {disciplinasDestino.length} selecionada{disciplinasDestino.length !== 1 ? 's' : ''}
+                  </span>
+                </div>
 
-          {/* Status Inicial */}
-          <div className="space-y-1.5">
-            <Label htmlFor="status">Status Inicial *</Label>
-            <SelectNative
-              id="status"
-              value={status}
-              onChange={(e) => setStatus(e.target.value as StatusApontamento)}
-            >
-              <option value="Aberto">Aberto</option>
-              <option value="Resolvido">Resolvido</option>
-            </SelectNative>
+                <div className="flex items-center gap-2 text-[11px]">
+                  <button
+                    type="button"
+                    onClick={handleSelectAllDestinos}
+                    className="font-semibold text-[#008EA9] hover:underline cursor-pointer"
+                  >
+                    Marcar todas
+                  </button>
+                  <span className="text-slate-300 dark:text-slate-700">•</span>
+                  <button
+                    type="button"
+                    onClick={handleClearDestinos}
+                    className="font-semibold text-slate-500 hover:text-slate-700 dark:hover:text-slate-300 hover:underline cursor-pointer"
+                  >
+                    Limpar
+                  </button>
+                </div>
+              </div>
+
+              <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                Clique nas disciplinas impactadas para marcar ou desmarcar (seleção múltipla):
+              </p>
+
+              {/* Grid de Chips / Botões de Alternância */}
+              <div className="flex flex-wrap gap-1.5 pt-1">
+                {DISCIPLINAS_OPCOES.map((d) => {
+                  const isSelected = disciplinasDestino.includes(d);
+                  const isOrigem = d === disciplinaOrigem;
+
+                  return (
+                    <button
+                      key={`btn-dest-${d}`}
+                      type="button"
+                      onClick={() => handleToggleDestino(d)}
+                      className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs cursor-pointer transition-all border ${
+                        isSelected
+                          ? 'bg-rose-600 hover:bg-rose-700 text-white border-rose-700 shadow-xs font-bold'
+                          : 'bg-white hover:bg-slate-100 dark:bg-[#072B3B] dark:hover:bg-[#0B384D] text-slate-700 dark:text-slate-200 border-slate-200 dark:border-[#0B384D] hover:border-rose-300 font-medium'
+                      }`}
+                      title={isSelected ? `Desmarcar ${d}` : `Marcar ${d}`}
+                    >
+                      {isSelected ? (
+                        <Check className="h-3.5 w-3.5 stroke-[3] shrink-0" />
+                      ) : (
+                        <Plus className="h-3.5 w-3.5 text-slate-400 shrink-0" />
+                      )}
+                      <span>{d}</span>
+                      {isOrigem && (
+                        <span
+                          className={`text-[10px] px-1 py-0.2 rounded font-normal ${
+                            isSelected
+                              ? 'bg-rose-800 text-rose-100'
+                              : 'bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-400'
+                          }`}
+                        >
+                          origem
+                        </span>
+                      )}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
           </div>
 
           {/* Descrição */}

@@ -151,7 +151,16 @@ export function ArcisConflictDetailModal({
 
   return (
     <Dialog open={isOpen} onOpenChange={(open) => !open && onClose()}>
-      <DialogContent className="max-w-3xl max-h-[90vh] overflow-y-auto p-6 space-y-6">
+      <DialogContent
+        className="max-w-3xl max-h-[90vh] overflow-y-auto p-6 space-y-6"
+        // Enquanto o lightbox estiver aberto, cliques/Esc nele não devem fechar este modal
+        onInteractOutside={(e) => {
+          if (isLightboxOpen) e.preventDefault();
+        }}
+        onEscapeKeyDown={(e) => {
+          if (isLightboxOpen) e.preventDefault();
+        }}
+      >
         <DialogHeader className="border-b border-slate-200 dark:border-[#0B384D] pb-4 space-y-2">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-2.5">

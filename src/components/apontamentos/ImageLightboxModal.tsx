@@ -206,7 +206,7 @@ export function ImageLightboxModal({
     <div
       role="dialog"
       aria-modal="true"
-      className="fixed inset-0 z-[120] flex flex-col justify-between bg-black/95 backdrop-blur-md select-none animate-in fade-in-0 duration-200"
+      className="pointer-events-auto fixed inset-0 z-[120] flex flex-col justify-between bg-black/95 backdrop-blur-md select-none animate-in fade-in-0 duration-200"
       onMouseMove={handleMouseMove}
       onMouseUp={handleMouseUp}
       onMouseLeave={handleMouseUp}

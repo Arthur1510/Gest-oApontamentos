@@ -5,7 +5,7 @@ import { ArrowRight, Calendar, CheckCircle2, AlertCircle, Eye, Trash2, FolderKan
 import { Card, CardHeader, CardTitle, CardContent, CardFooter } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { Apontamento } from '@/types/apontamento';
+import { Apontamento, getDisciplinasDestino } from '@/types/apontamento';
 import { formatDate } from '@/lib/utils';
 
 interface ApontamentoCardProps {
@@ -156,15 +156,23 @@ export function ApontamentoCard({
         </CardHeader>
 
         <CardContent className="space-y-3 pb-3">
-          {/* Rota Disciplina Origem -> Destino */}
-          <div className="flex items-center gap-1.5 text-xs font-medium text-slate-700 dark:text-slate-200 bg-slate-100/80 dark:bg-[#0B384D]/70 px-3 py-1.5 rounded-lg border border-slate-200/60 dark:border-[#0B384D]">
-            <span className="text-[#008EA9] dark:text-[#00C4EB] font-bold truncate max-w-[120px]">
+          {/* Rota Disciplina Origem -> Destinos */}
+          <div className="flex flex-wrap items-center gap-1.5 text-xs font-medium text-slate-700 dark:text-slate-200 bg-slate-100/80 dark:bg-[#0B384D]/70 px-3 py-1.5 rounded-lg border border-slate-200/60 dark:border-[#0B384D]">
+            <span className="text-[#008EA9] dark:text-[#00C4EB] font-bold shrink-0">
               {apontamento.disciplina_origem}
             </span>
             <ArrowRight className="h-3.5 w-3.5 text-slate-400 shrink-0" />
-            <span className="text-rose-600 dark:text-rose-400 font-bold truncate max-w-[120px]">
-              {apontamento.disciplina_destino}
-            </span>
+            <div className="flex flex-wrap items-center gap-1">
+              {getDisciplinasDestino(apontamento).map((dest) => (
+                <span
+                  key={dest}
+                  className="text-rose-600 dark:text-rose-400 font-bold bg-white dark:bg-[#072B3B] px-1.5 py-0.5 rounded text-[11px] border border-rose-200/50 dark:border-rose-900/50 truncate max-w-[140px]"
+                  title={dest}
+                >
+                  {dest}
+                </span>
+              ))}
+            </div>
           </div>
 
           {/* Pavimento e Localização */}
