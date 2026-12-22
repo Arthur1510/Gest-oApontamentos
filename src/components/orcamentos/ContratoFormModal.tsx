@@ -661,7 +661,7 @@ export function ContratoFormModal({
                                   linha.origem === 'nao_orcado' ? ' · NÃO ORÇADO' : ''
                                 }`
                               : '→ sem linha no orçamento desta obra: ao salvar, será oferecido criar uma linha "Não orçado" (base R$ 0)'}
-                            {parcelaTemAditivo(p) && ' · recebe aditivo direcionado'}
+                            {parcelaTemAditivo(p) && ' · já tem aditivo ou medição (não pode ser removida)'}
                           </p>
                         </div>
                       );
