@@ -410,6 +410,11 @@ export function MedicoesTable({
                     </h4>
                     <p className="text-xs font-medium text-slate-700 dark:text-slate-300 mt-1 break-words leading-tight">
                       {m.etapa}
+                      {m.apropriacao && (
+                                <span className="ml-1.5 inline-block px-1.5 py-0.5 rounded text-[10px] font-bold bg-[#00A3C4]/10 text-[#008EA9] dark:text-[#00C4EB] border border-[#00A3C4]/30 align-middle">
+                                  {m.apropriacao.subdisciplina}
+                                </span>
+                              )}
                     </p>
                   </div>
 
@@ -625,6 +630,11 @@ export function MedicoesTable({
 
                       <td className="py-2.5 px-3 text-slate-700 dark:text-slate-200 max-w-[220px] break-words">
                         {m.etapa}
+                        {m.apropriacao && (
+                                <span className="ml-1.5 inline-block px-1.5 py-0.5 rounded text-[10px] font-bold bg-[#00A3C4]/10 text-[#008EA9] dark:text-[#00C4EB] border border-[#00A3C4]/30 align-middle">
+                                  {m.apropriacao.subdisciplina}
+                                </span>
+                              )}
                       </td>
 
                       {(() => {

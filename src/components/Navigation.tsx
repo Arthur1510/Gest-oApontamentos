@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { LayoutDashboard, ListFilter, FolderKanban, FileText, Presentation, LogOut, User as UserIcon, LogIn, Menu, X, ChevronRight, PanelLeftClose, ShieldAlert, Calculator } from 'lucide-react';
@@ -22,11 +22,12 @@ export function Navigation() {
   // Estado do Menu Desktop (Recolher / Expandir no clique)
   const [isDesktopCollapsed, setIsDesktopCollapsed] = useState(false);
 
-  const supabase = createSupabaseBrowserClient();
+  // Sem chaves do Supabase (ex.: modo mock local), não cria o cliente: createBrowserClient lança erro
+  const supabase = useMemo(() => (isSupabaseConfigured() ? createSupabaseBrowserClient() : null), []);
 
   useEffect(() => {
     const checkUser = async () => {
-      if (isSupabaseConfigured()) {
+      if (supabase) {
         const { data: { session } } = await supabase.auth.getSession();
         setUserEmail(session?.user?.email || null);
 
@@ -41,7 +42,7 @@ export function Navigation() {
     };
 
     checkUser();
-  }, [supabase.auth]);
+  }, [supabase]);
 
   // Fechar menu mobile ao trocar de rota
   useEffect(() => {
@@ -51,7 +52,7 @@ export function Navigation() {
   const handleLogout = async () => {
     try {
       setIsLoggingOut(true);
-      if (isSupabaseConfigured()) {
+      if (supabase) {
         await supabase.auth.signOut();
       }
       setUserEmail(null);

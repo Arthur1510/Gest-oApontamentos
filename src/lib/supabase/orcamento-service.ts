@@ -14,12 +14,96 @@ import {
 let hasExtendedContratoCols: boolean | null = null;
 let hasExtendedObraCols: boolean | null = null;
 let hasExtendedOrcamentoCols: boolean | null = null;
+// Coluna `apropriacoes` é gravada à parte: se faltar no banco, não derruba aditivos/distrato
+let hasApropriacoesCol: boolean | null = null;
+// Coluna `apropriacao` da medição, também gravada à parte
+let hasMedicaoApropriacaoCol: boolean | null = null;
+// Coluna `distribuicao` da medição (rateio congelado), também gravada à parte
+let hasMedicaoDistribuicaoCol: boolean | null = null;
+// Coluna `origem` do orçamento (linha orçada / não orçada), também gravada à parte
+let hasOrigemCol: boolean | null = null;
+
+async function saveOrigemOrcamento(item: ItemOrcamento): Promise<void> {
+  if (!supabase || hasOrigemCol === false) return;
+  const { error } = await supabase
+    .from('orcamentos_base')
+    .update({ origem: item.origem || 'orcado' })
+    .eq('id', String(item.id).trim());
+  if (!error) {
+    hasOrigemCol = true;
+  } else if (isColunaAusente(error)) {
+    hasOrigemCol = false;
+    if (item.origem === 'nao_orcado') {
+      console.warn(
+        `Linha ${item.id}: coluna "origem" ausente em orcamentos_base. Rode a migração do schema.sql para persistir a marca de não orçado.`
+      );
+    }
+  } else {
+    console.error('Erro ao salvar origem do item de orçamento no Supabase:', error.message);
+  }
+}
+
+function isColunaAusente(error: { message: string; code?: string }): boolean {
+  return (
+    error.message.includes('does not exist') ||
+    error.message.includes('Could not find') ||
+    error.code === '42703' ||
+    error.code === 'PGRST204'
+  );
+}
 
 /**
- * Verifica se o Supabase está configurado e disponível
+ * Modo mock do módulo de orçamentos (npm run dev:mock): dados locais de teste,
+ * sem leitura nem escrita no Supabase.
+ */
+export function isOrcamentoMockMode(): boolean {
+  return process.env.NEXT_PUBLIC_USE_MOCK_DATA === 'true';
+}
+
+/**
+ * Verifica se o Supabase está configurado e disponível (sempre falso no modo mock)
  */
 export function isSupabaseReady(): boolean {
+  if (isOrcamentoMockMode()) return false;
   return isSupabaseConfigured() && supabase !== null;
+}
+
+/**
+ * Grava as apropriações (rateio) do contrato numa chamada separada.
+ * Se a coluna ainda não existir no banco, apenas avisa e segue sem afetar o restante do contrato.
+ */
+async function saveApropriacoesContrato(contrato: Contrato): Promise<void> {
+  if (!supabase || hasApropriacoesCol === false) {
+    if (hasApropriacoesCol === false && (contrato.apropriacoes || []).length > 0) {
+      console.warn(
+        `Contrato ${contrato.id}: coluna "apropriacoes" ausente em contratos_obras. Rode a migração do schema.sql para persistir o rateio.`
+      );
+    }
+    return;
+  }
+  const { error } = await supabase
+    .from('contratos_obras')
+    .update({ apropriacoes: contrato.apropriacoes || [] })
+    .eq('id', contrato.id);
+  if (!error) {
+    hasApropriacoesCol = true;
+    return;
+  }
+  if (
+    error.message.includes('does not exist') ||
+    error.message.includes('Could not find') ||
+    error.code === '42703' ||
+    error.code === 'PGRST204'
+  ) {
+    hasApropriacoesCol = false;
+    if ((contrato.apropriacoes || []).length > 0) {
+      console.warn(
+        `Contrato ${contrato.id}: coluna "apropriacoes" ausente em contratos_obras. Rode a migração do schema.sql para persistir o rateio.`
+      );
+    }
+  } else {
+    console.error('Erro ao salvar apropriações do contrato no Supabase:', error.message);
+  }
 }
 
 /**
@@ -88,6 +172,8 @@ export async function fetchOrcamentoDataFromSupabase(): Promise<{
       saldo_medicao: Number(orc.saldo_medicao) || 0,
       categoria: orc.categoria || 'Projeto',
       status: orc.status || 'A contratar',
+      // undefined = coluna ainda não existe no banco (o app mantém o valor do cache local)
+      origem: orc.origem === undefined ? undefined : orc.origem === 'nao_orcado' ? 'nao_orcado' : 'orcado',
     }));
 
     const contratos: Contrato[] = (ctRes.data || []).map((c: any) => ({
@@ -101,6 +187,7 @@ export async function fetchOrcamentoDataFromSupabase(): Promise<{
       valor_original: c.valor_original !== undefined && c.valor_original !== null ? Number(c.valor_original) : Number(c.valor_contrato) || 0,
       valor_aditivos: Number(c.valor_aditivos) || 0,
       aditivos: Array.isArray(c.aditivos) ? c.aditivos : [],
+      apropriacoes: Array.isArray(c.apropriacoes) ? c.apropriacoes : [],
       valor_medido: 0,
       saldo_a_medir: Number(c.valor_contrato) || 0,
       percentual_medido: 0,
@@ -124,6 +211,9 @@ export async function fetchOrcamentoDataFromSupabase(): Promise<{
       status: m.status || 'A Medir',
       nf: m.nf || null,
       data_pagamento: m.data_pagamento || null,
+      // undefined = coluna ainda não existe no banco (o app mantém o valor do cache local)
+      apropriacao: m.apropriacao === undefined ? undefined : m.apropriacao || null,
+      distribuicao: m.distribuicao === undefined ? undefined : m.distribuicao || null,
     }));
 
     // Reconciliação automática: garante que qualquer Obra presente em orcamentos_base,
@@ -297,6 +387,7 @@ export async function saveContratoSupabase(contrato: Contrato): Promise<boolean>
       const { error } = await supabase.from('contratos_obras').upsert(fullPayload);
       if (!error) {
         hasExtendedContratoCols = true;
+        await saveApropriacoesContrato(contrato);
         return true;
       }
 
@@ -331,6 +422,7 @@ export async function saveContratoSupabase(contrato: Contrato): Promise<boolean>
       console.error('Erro ao salvar colunas base do contrato no Supabase:', baseError.message);
       return false;
     }
+    await saveApropriacoesContrato(contrato);
     return true;
   } catch (err) {
     console.error('Exceção ao salvar contrato no Supabase:', err);
@@ -394,6 +486,45 @@ export async function saveMedicaoSupabase(medicao: Medicao): Promise<boolean> {
     if (error) {
       console.error('Erro ao salvar medição no Supabase:', error.message);
       return false;
+    }
+
+    // Parcela de apropriação: gravada à parte para não quebrar o salvamento se a coluna ainda não existir
+    if (hasMedicaoApropriacaoCol !== false) {
+      const { error: apErr } = await supabase
+        .from('medicoes_contratos')
+        .update({ apropriacao: medicao.apropriacao || null })
+        .eq('id', medicao.id);
+      if (!apErr) {
+        hasMedicaoApropriacaoCol = true;
+      } else if (isColunaAusente(apErr)) {
+        hasMedicaoApropriacaoCol = false;
+      } else {
+        console.error('Erro ao salvar apropriação da medição no Supabase:', apErr.message);
+      }
+    }
+    // Rateio congelado da medição (parcelas existentes quando o rateio do contrato mudou)
+    if (hasMedicaoDistribuicaoCol !== false) {
+      const { error: dsErr } = await supabase
+        .from('medicoes_contratos')
+        .update({ distribuicao: medicao.distribuicao?.length ? medicao.distribuicao : null })
+        .eq('id', medicao.id);
+      if (!dsErr) {
+        hasMedicaoDistribuicaoCol = true;
+      } else if (isColunaAusente(dsErr)) {
+        hasMedicaoDistribuicaoCol = false;
+        if (medicao.distribuicao?.length) {
+          console.warn(
+            `Medição ${medicao.id}: coluna "distribuicao" ausente em medicoes_contratos. Rode a migração do schema.sql para persistir o rateio congelado.`
+          );
+        }
+      } else {
+        console.error('Erro ao salvar rateio congelado da medição no Supabase:', dsErr.message);
+      }
+    }
+    if (hasMedicaoApropriacaoCol === false && medicao.apropriacao) {
+      console.warn(
+        `Medição ${medicao.id}: coluna "apropriacao" ausente em medicoes_contratos. Rode a migração do schema.sql para persistir a parcela medida.`
+      );
     }
     return true;
   } catch (err) {
@@ -462,6 +593,7 @@ export async function saveOrcamentoItemSupabase(item: ItemOrcamento): Promise<{ 
       const { error } = await supabase.from('orcamentos_base').upsert(fullPayload);
       if (!error) {
         hasExtendedOrcamentoCols = true;
+        await saveOrigemOrcamento(item);
         return { success: true };
       }
       if (
@@ -492,6 +624,7 @@ export async function saveOrcamentoItemSupabase(item: ItemOrcamento): Promise<{ 
       console.error('Erro ao salvar item de orçamento base no Supabase:', baseError.message);
       return { success: false, error: baseError.message };
     }
+    await saveOrigemOrcamento(item);
     return { success: true };
   } catch (err: any) {
     console.error('Exceção ao salvar orçamento no Supabase:', err);
